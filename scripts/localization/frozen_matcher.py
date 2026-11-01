@@ -13,7 +13,7 @@ import yaml
 
 from dino_embedder import DinoGlobalEmbedder
 from fine_verify import akaze_rerank
-from region_map import Raster, read_tile_rgb_region
+from region_map import Raster
 from tile_index import Tile
 
 ROOT = Path(__file__).resolve().parents[2]

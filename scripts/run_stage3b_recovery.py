@@ -41,13 +41,11 @@ from project_paths import (  # noqa: E402
     SAT_META,
 )
 from query_select import load_manifest_region  # noqa: E402
-from retrieval import top_k_similar  # noqa: E402
 from tile_index import (  # noqa: E402
     TileSpec,
     build_tiles,
     georef_from_metadata,
     load_sat_memmap,
-    read_tile_rgb,
 )
 
 SPLITS = ROOT / "configs" / "stage3b_splits.yaml"
@@ -429,8 +427,6 @@ def main() -> int:
     best, grid = tune_on_dev(tune_q, embedder, embs, tile_ids, tiles, sat, georef)
     print("Selected on tune:", best, flush=True)
 
-    rotations = tuple(best["rotations"])
-    top_k = int(best["top_k"])
     fine_params = {
         "query_max_long_edge": 768,
         "ratio_test": 0.75,

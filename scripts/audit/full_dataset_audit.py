@@ -7,17 +7,16 @@ Does not load full satellite GeoTIFFs into memory.
 from __future__ import annotations
 
 import csv
+import argparse
 import hashlib
 import math
 import statistics
 import zipfile
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 import tifffile
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]  # repository root
 RAW = ROOT / "datasets" / "raw"
@@ -60,7 +59,7 @@ def sha256_file(path: Path, chunk: int = 8 * 1024 * 1024) -> str:
 
 def find_extract_root() -> Path | None:
     """Locate extracted GitHub-layout tree (01..11 under datasets/full or datasets/raw/UAV_VisLoc_dataset)."""
-    for base in (FULL, FULL_EXTRACT):
+    for base in (FULL_EXTRACT, FULL):
         if not base.is_dir():
             continue
         candidates = [base]
@@ -229,7 +228,6 @@ def parse_ts(s: str):
 def inventory_region(region_id: str, region_dir: Path, range_by_map: dict, issues: list) -> dict:
     drone_dir = region_dir / "drone"
     csv_path = region_dir / f"{region_id}.csv"
-    sat_path = region_dir / f"satellite{region_id}.tif"
     jpgs = {}
     if drone_dir.is_dir():
         for p in drone_dir.iterdir():
@@ -694,7 +692,6 @@ def flatten_issues(issues: list[dict]) -> list[dict]:
 def verify_github_release_layout(root: Path, issues: list) -> dict:
     """Distinguish IntelliSensing GitHub layout from Zenodo tile-release."""
     markers = list(root.rglob("UAV-image")) + list(root.rglob("satellite-tile"))
-    zips = [p for p in root.rglob("*.zip") if p.parent == root]
     ok = (
         (root / "README_dataset.txt").exists()
         and not markers
@@ -731,6 +728,11 @@ def write_csv(path: Path, rows: list[dict], fieldnames: list[str] | None = None)
 
 def main() -> int:
     import shutil
+    global REPORTS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reports-dir', type=Path, default=REPORTS)
+    REPORTS = parser.parse_args().reports_dir
+    REPORTS.mkdir(parents=True, exist_ok=True)
 
     root = find_extract_root()
     if root is None:
@@ -839,7 +841,7 @@ def main() -> int:
     write_csv(REPORTS / "capture_date_comparison.csv", capture_rows)
     write_csv(REPORTS / "sample_vs_full_region03.csv", sample_cmp)
 
-    free = shutil.disk_usage("F:\\").free
+    free = shutil.disk_usage(ROOT).free
     summary = {
         "generated_at": utc_now(),
         "extract_root": str(root),
@@ -853,7 +855,7 @@ def main() -> int:
         "n_issues": len(issues),
         "range_csv": str(range_path) if range_path else "",
         "n_range_rows": len(range_rows),
-        "F_free_bytes": free,
+        "capacity_free_bytes": free,
         "manifest_rows": len(manifest_all),
     }
     (REPORTS / "full_audit_summary.json").write_text(

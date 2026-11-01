@@ -11,6 +11,7 @@ from evaluate_predictors import Data,metrics
 from fitted_predictor import FittedPredictor
 from paired_contrasts import contrast
 from integrity import atomic_json,sha256
+from frame_exclusions import load_frame_exclusions
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--real',required=True);ap.add_argument('--synthetic',required=True)
@@ -20,8 +21,7 @@ def main():
     if not real.df[keys].equals(syn.df[keys]):raise ValueError('real/synthetic sample budgets or ordered keys differ')
     if set(real.df.variant)!= {'prior'} or set(syn.df.variant)!= {'syn_prior'}:raise ValueError('wrong query-source variants')
     scheme=json.loads((ROOT/'configs/splits_v1.json').read_text())['schemes']['primary_7group']
-    pilot=pd.read_csv(ROOT/'results/stage5/pilot/outcomes.csv',dtype={'region':str})
-    excluded=set(zip(pilot.region,pilot.filename))
+    excluded,exclusion_source=load_frame_exclusions('results/stage5/pilot/outcomes.csv',ROOT)
     headline=np.array([(r,f) not in excluded for r,f in zip(real.df.region,real.df.filename)])
     rows=[];predictions=[]
     for fold in scheme['outer_folds']:
@@ -37,6 +37,7 @@ def main():
     paired=contrast(frame,('M2_real_train','raw'),('M2_synthetic_train','raw'),'auroc')
     atomic_json(out/'summary.json',{'scope':'sample diagnostic; no confirmatory H1 claim',
         'real_inputs':real.input_hashes,'synthetic_inputs':syn.input_hashes,
+        'pilot_frame_exclusions':exclusion_source,
         'hypotheses_sha256':sha256(ROOT/'configs/hypothesis_decisions_v1.yaml'),
         'contrast':paired,'excluding_G2':contrast(frame[frame.fold!='G2'],('M2_real_train','raw'),('M2_synthetic_train','raw'),'auroc')})
     print(json.dumps(paired,indent=2));return 0

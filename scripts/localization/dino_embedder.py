@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
-from integrity import sha256, digest
+from integrity import sha256
 from PIL import Image
 from torchvision import transforms
 
@@ -26,7 +27,7 @@ def verify_model_artifacts():
     if not repo.is_dir():
         repo = hub / ('facebookresearch_dinov2_' + pin['revision'])
     if not repo.is_dir():
-        raise RuntimeError('Pinned DINOv2 source absent; restore the verified offline bundle')
+        raise RuntimeError('Pinned DINOv2 source absent; run scripts/localization/download_model_artifacts.py or restore the verified offline bundle')
     actual = {p.relative_to(repo).as_posix() for p in repo.rglob('*.py')}
     if actual != set(pin['python_files']):
         raise RuntimeError('DINOv2 Python source file set differs from pin')
@@ -35,7 +36,7 @@ def verify_model_artifacts():
             raise RuntimeError(f'DINOv2 source digest mismatch: {name}')
     weights = hub/'checkpoints'/pin['weights_file']
     if not weights.is_file() or sha256(weights) != pin['weights_sha256']:
-        raise RuntimeError('DINOv2 weights absent or digest mismatch')
+        raise RuntimeError('DINOv2 weights absent or digest mismatch; run scripts/localization/download_model_artifacts.py to install missing artifacts')
     return repo, pin
 
 
@@ -56,6 +57,10 @@ class EmbedderMeta:
 class DinoGlobalEmbedder:
     def __init__(self, image_size: int = 224, device: str | None = None):
         self.image_size = image_size
+        if os.environ.get('CMBL_EXECUTION_BACKEND') == 'mac-cpu':
+            if device not in (None, 'cpu'):
+                raise ValueError('Mac CPU execution addendum requires the CPU device')
+            device = 'cpu'
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         repo, self.pin = verify_model_artifacts()
         self.model = torch.hub.load(str(repo), DEFAULT_MODEL, source='local', pretrained=True)

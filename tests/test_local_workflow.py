@@ -1,5 +1,4 @@
 import importlib.util
-import json
 from pathlib import Path
 import sys
 import tempfile
@@ -8,12 +7,12 @@ import unittest
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'scripts/protocol'),str(ROOT/'scripts/predictor'),str(ROOT/'scripts/localization')]
-spec=importlib.util.spec_from_file_location('cmbl_launcher',ROOT/'test.py')
+spec=importlib.util.spec_from_file_location('cmbl_launcher',ROOT/'run_study.py')
 launcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(launcher)
 from replay_io import CachedLocalizer,paired_route_interval,paired_h4_interval
 from hypothesis_report import decide
 from route_replay import Fix,replay
-from runtime_config import validate_protocol,load_settings
+from runtime_config import validate_protocol
 from fitted_predictor import FittedPredictor
 from evaluate_predictors import fit_predict
 

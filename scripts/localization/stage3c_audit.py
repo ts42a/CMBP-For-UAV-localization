@@ -21,7 +21,6 @@ import sys
 
 sys.path.insert(0, str(ROOT / "scripts" / "localization"))
 
-from geo_utils import geodesic_m  # noqa: E402
 from project_paths import DATASET_ROOT, MANIFEST  # noqa: E402
 from region_map import load_region  # noqa: E402
 from tile_index import TileSpec  # noqa: E402
@@ -270,7 +269,7 @@ def main() -> int:
         "",
         "## Run identity",
         "",
-        f"- Manifest: `results/stage3c/run_manifest.json`",
+        "- Manifest: `results/stage3c/run_manifest.json`",
         f"- Outcomes: `results/stage3c/outcomes.csv` (n={len(rows)}; expected 6774)",
         f"- Matcher failures (no prediction): {overall['matcher_failures']}",
         "",

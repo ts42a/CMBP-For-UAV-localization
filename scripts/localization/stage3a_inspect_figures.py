@@ -101,7 +101,6 @@ def main() -> int:
 
     ranked = sorted(rows, key=lambda r: float(r["geodesic_error_m"]))
     successes_500 = [r for r in ranked if int(r["success_500m"]) == 1]
-    failures = [r for r in ranked if int(r["success_500m"]) == 0]
 
     panels = []
     for i, r in enumerate(successes_500[:2], start=1):

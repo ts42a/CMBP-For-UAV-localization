@@ -23,6 +23,7 @@ Writes datasets/manifests/frame_quality.csv and reports/frame_quality_audit.md.
 from __future__ import annotations
 
 import sys
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -33,7 +34,20 @@ JUMP_MIN_M, JUMP_MAD_X, SPEED_X, LOW_AGL_M, TURN_DEG = 30.0, 5.0, 3.0, 150.0, 20
 M_LAT, M_LON_EQ = 110_574.0, 111_320.0
 
 
+def timestamps_seconds(dates):
+    # Pandas 3 infers microseconds for these CSV dates; force nanoseconds before
+    # scaling so speed remains in metres/second on every supported pandas version.
+    parsed = pd.to_datetime(dates, errors="coerce", format="ISO8601")
+    seconds = parsed.dt.as_unit("ns").astype("int64").to_numpy(dtype=float) / 1e9
+    seconds[parsed.isna().to_numpy()] = np.nan
+    return seconds
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reports-dir', type=Path, default=ROOT / 'reports')
+    reports = parser.parse_args().reports_dir
+    reports.mkdir(parents=True, exist_ok=True)
     m = pd.read_csv(ROOT / "datasets/manifests/manifest.csv", dtype={"region_folder": str})
     m = m[m.metadata_valid_coords == True].rename(columns={"region_folder": "region"})  # noqa: E712
     agl = pd.read_csv(ROOT / "datasets/manifests/frame_agl.csv", dtype={"region": str})
@@ -41,8 +55,7 @@ def main() -> int:
     out = []
     for reg, g in m.groupby("region"):
         g = g.sort_values("num").reset_index(drop=True)
-        t = pd.to_datetime(g.date, errors="coerce", format="ISO8601").astype("int64").to_numpy() / 1e9
-        t[t < 0] = np.nan  # unparseable dates (region 07, limitation 6): no speed/jump check
+        t = timestamps_seconds(g.date)
         lat0 = g.lat.mean()
         y = (g.lat.to_numpy() - lat0) * M_LAT
         x = (g.lon.to_numpy() - g.lon.mean()) * M_LON_EQ * np.cos(np.radians(lat0))
@@ -97,7 +110,7 @@ def main() -> int:
            "These flags catch position glitches and near-ground frames. They do **not** catch a smooth systematic "
            "offset of a whole track segment (e.g. region 06, `reports/gt_track_offset_audit.md`); that residual "
            "ground-truth noise is bounded separately by the label-noise sensitivity (protocol v5)."]
-    (ROOT / "reports/frame_quality_audit.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (reports / "frame_quality_audit.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(md))
     return 0

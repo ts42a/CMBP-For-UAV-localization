@@ -18,10 +18,14 @@ with ~5-10 m vertical error.
 from __future__ import annotations
 
 import csv
+import argparse
 import gzip
 import json
 import math
+import os
+import shutil
 import sys
+import tempfile
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -44,13 +48,29 @@ def tile_name(lat: float, lon: float) -> tuple[str, str]:
 
 def load_tile(name: str, url: str) -> np.ndarray:
     path = DEM_DIR / f"{name}.hgt.gz"
-    if not path.is_file():
-        DEM_DIR.mkdir(parents=True, exist_ok=True)
-        print(f"download {url}", flush=True)
-        urllib.request.urlretrieve(url, path)
+    if path.is_file():
+        try:
+            return decode_tile(path, name)
+        except (OSError, EOFError, RuntimeError):
+            print(f"Invalid cached terrain tile {name}; downloading a verified replacement", flush=True)
+    DEM_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"download {url}", flush=True)
+    fd, temporary = tempfile.mkstemp(prefix=name + '.', suffix='.tmp', dir=DEM_DIR)
+    try:
+        with os.fdopen(fd, 'wb') as out, urllib.request.urlopen(url, timeout=120) as response:
+            shutil.copyfileobj(response, out)
+        terrain = decode_tile(Path(temporary), name)
+        os.replace(temporary, path)
+        return terrain
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def decode_tile(path: Path, name: str) -> np.ndarray:
     raw = gzip.decompress(path.read_bytes())
     n = int(round(math.sqrt(len(raw) // 2)))
-    if n * n * 2 != len(raw):
+    if n < 2 or n * n * 2 != len(raw):
         raise RuntimeError(f"{name}: unexpected HGT size {len(raw)}")
     z = np.frombuffer(raw, dtype=">i2").reshape(n, n).astype(np.float64)
     z[z == -32768] = np.nan  # voids
@@ -69,6 +89,10 @@ def sample(z: np.ndarray, lat: float, lon: float) -> float:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reports-dir', type=Path, default=ROOT / 'reports')
+    reports = parser.parse_args().reports_dir
+    reports.mkdir(parents=True, exist_ok=True)
     with MANIFEST.open(encoding="utf-8", newline="") as f:
         frames = [r for r in csv.DictReader(f) if r["metadata_valid_coords"] == "True"]
     tiles: dict[str, np.ndarray] = {}
@@ -102,7 +126,7 @@ def main() -> int:
                      "agl_median": round(float(np.median(agl)), 1),
                      "agl_p05_p95": [round(float(np.percentile(agl, 5)), 1), round(float(np.percentile(agl, 95)), 1)],
                      "agl_min": round(float(agl.min()), 1)}
-    (ROOT / "reports" / "agl_height_audit.json").write_text(json.dumps({"tiles": sorted(tiles), "regions": summ}, indent=2), encoding="utf-8")
+    (reports / "agl_height_audit.json").write_text(json.dumps({"tiles": sorted(tiles), "regions": summ}, indent=2), encoding="utf-8")
 
     md = ["# Height above ground (AGL) audit — label-free", "",
           "`scripts/audit/agl_height.py`. AGL = CSV `height` − SRTM 1″ terrain (AWS skadi tiles, EGM96 metres), "
@@ -120,7 +144,7 @@ def main() -> int:
            "- AGL is not a footprint: no focal length or sensor size is published (Stage 2A/2D), so footprint = k × AGL "
            "needs one scale constant k per camera.",
            "- Negative or near-zero AGL would mean a datum mismatch or a wrong CSV height; see the AGL min column."]
-    (ROOT / "reports" / "agl_height_audit.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (reports / "agl_height_audit.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(md))
     return 0

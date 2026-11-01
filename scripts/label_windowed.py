@@ -14,7 +14,6 @@ Examples:
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import subprocess
@@ -31,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "localization"))
 
 from dino_embedder import DinoGlobalEmbedder, load_embedding_cache  # noqa: E402
-from integrity import OUTCOME_FIELDS, read_csv, validate_outcomes, prepare_run, source_identity, digest, append_frame_atomic
+from integrity import OUTCOME_FIELDS, read_csv, validate_outcomes, prepare_run, source_identity, append_frame_atomic
 from patch_verify import PatchVerifier  # noqa: E402
 from geo_utils import geodesic_m  # noqa: E402
 from project_paths import CACHE_EMB, DATASET_ROOT  # noqa: E402
@@ -221,6 +220,7 @@ def main() -> int:
         'control_offset_m': args.control_offset_m,
         'frames': [{k:v for k,v in q.items() if k != 'image_path'} for q in frames],
         'source_sha256': source_identity(ROOT),
+        'coordinate_serialization': 'float64_roundtrip_v1',
         'h1_protocol_sha256': sha256(H1_PROTOCOL) if synth is not None else None,
         'cache_sha256': {p.name: {'data': sha256(p), 'metadata': sha256(p.with_suffix('.meta.json'))}
                          for p in cache_files},
@@ -286,7 +286,7 @@ def main() -> int:
                 "region": region, "group_7": g7[region], "filename": q["filename"], "num": q["num"],
                 "variant": variant, "radius_m": r, "offset_k": k,
                 "offset_east_m": round(e, 3), "offset_north_m": round(n, 3), "offset_dist_m": round(float(np.hypot(e, n)), 3),
-                "center_lat": round(clat, 8), "center_lon": round(clon, 8),
+                "center_lat": clat, "center_lon": clon,
                 "truth_dist_to_center_m": round(dist_c, 3), "truth_within_radius": int(dist_c <= r),
                 **res,
                 "config_path": cfg_rel, "config_sha256": cfg_sha, "prereg_sha256": prereg_sha,

@@ -34,7 +34,6 @@ def pyramid_ncc_predict(
     best_score = -1.0
     second_score = -1.0
     best_loc = (0, 0)
-    best_rot = 0
 
     for rot in rotations:
         if rot == 0:
@@ -52,7 +51,6 @@ def pyramid_ncc_predict(
             second_score = best_score
             best_score = float(max_val)
             best_loc = max_loc
-            best_rot = rot
         elif max_val > second_score:
             second_score = float(max_val)
 

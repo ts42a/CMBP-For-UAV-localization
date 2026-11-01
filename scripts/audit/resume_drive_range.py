@@ -1,30 +1,34 @@
-"""Attempt HTTP Range resume on a previously observed Drive redirect URL (may expire)."""
+"""Diagnose whether the public Drive link accepts resume from the local partial file."""
 from __future__ import annotations
 
+import argparse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]  # repository root
+ROOT = Path(__file__).resolve().parents[2]
+DRIVE_ID = '1xYODANyilEMM3CfWh85APwkTHQeLTcCT'
 
-PART = ROOT / "datasets/raw/UAV_VisLoc_dataset.zipi4suhujo.part"
-DEST = ROOT / "datasets/raw/UAV_VisLoc_dataset.zip"
-TOTAL = 17662427174
-URLS = [
-    "https://drive.google.com/uc?id=1xYODANyilEMM3CfWh85APwkTHQeLTcCT&confirm=t&uuid=37541ffe-e27a-467b-b0fa-d658ec5fec16",
-    "https://drive.google.com/uc?export=download&id=1xYODANyilEMM3CfWh85APwkTHQeLTcCT&confirm=t",
-]
 
-start = PART.stat().st_size if PART.exists() else 0
-print("start", start, "total", TOTAL)
-for url in URLS:
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0", "Range": f"bytes={start}-"},
-    )
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--url', default=f'https://drive.google.com/uc?export=download&id={DRIVE_ID}&confirm=t')
+    args = parser.parse_args()
+    parts = sorted((ROOT / 'datasets/raw').glob('UAV_VisLoc_dataset.zip*.part'))
+    if len(parts) > 1:
+        parser.error('Multiple partial files; inspect them before choosing one to resume')
+    start = parts[0].stat().st_size if parts else 0
+    request = urllib.request.Request(args.url, headers={'User-Agent': 'Mozilla/5.0', 'Range': f'bytes={start}-'})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            print("URL", url[:80], "status", r.status, "len", r.headers.get("Content-Length"), "cr", r.headers.get("Content-Range"))
-            chunk = r.read(4096)
-            print("first_bytes", len(chunk), chunk[:20])
-    except Exception as e:
-        print("FAIL", url[:60], type(e).__name__, e)
+        with urllib.request.urlopen(request, timeout=30) as response:
+            content_range = response.headers.get('Content-Range', '')
+            resumable = response.status == 206 and content_range.startswith(f'bytes {start}-')
+            print('offset', start, 'status', response.status, 'content-range', content_range,
+                  'content-type', response.headers.get('Content-Type'), 'resumable', resumable)
+            return 0 if resumable else 2
+    except OSError as exc:
+        print(type(exc).__name__, str(exc))
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -2,11 +2,12 @@
 """One command that re-checks the frozen pipeline. Run it before every freeze, tag or full run.
 
   py -3 scripts/protocol/verify.py             # everything (~5 min on the PC CPU)
-  py -3 scripts/protocol/verify.py --quick     # skip the two slow checks (labels, predictor_v4)
+  py -3 scripts/protocol/verify.py --quick     # skip labels, predictor_v4, predictor_v5
   py -3 scripts/protocol/verify.py --only splits,frozen
 
 Checks (each re-uses an existing script; nothing is written to reports/ or results/):
   env           installed versions equal the pins in requirements-localization.txt; one OpenCV package
+  frozen_config config hashes match committed producer manifests (no historical outcome CSV required)
   frozen        frozen files still hash to what the committed outputs were produced with
   splits        scripts/protocol/make_splits_v1.py --check
   predictor     protocol v3 on the pilot features reproduces results/stage8/pilot_v3 byte-for-byte
@@ -42,7 +43,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PY = sys.executable
-CHECKS = ("env", "frozen", "splits", "contracts", "full_labels", "predictor", "predictor_v4", "predictor_v5", "labels")
+CHECKS = ("env", "frozen_config", "frozen", "splits", "contracts", "full_labels", "predictor", "predictor_v4", "predictor_v5", "labels")
 SLOW = ("predictor_v4", "predictor_v5", "labels")
 PILOT_OUT = ROOT / "results" / "stage5" / "pilot" / "outcomes.csv"
 V3_DIR = ROOT / "results" / "stage8" / "pilot_v3"
@@ -121,15 +122,15 @@ def _installed(name: str) -> bool:
         return False
 
 
-def check_frozen(tmp: Path) -> str:
-    import csv
+def check_frozen_config(tmp: Path) -> str:
+    """Validate frozen settings using committed producer manifests, without local outcomes."""
     import yaml
     prereg = yaml.safe_load((ROOT / "configs/preregistration_v1.yaml").read_text(encoding="utf-8"))
     matcher = ROOT / prereg["inputs"]["frozen_matcher"]
-    with PILOT_OUT.open(encoding="utf-8", newline="") as f:
-        cfg = {r["config_sha256"] for r in csv.DictReader(f)}
-    if cfg != {sha256(matcher)}:
-        raise Fail(f"{matcher.name} sha256 {sha256(matcher)[:12]} differs from the pilot rows {sorted(c[:12] for c in cfg)}")
+    pilot_manifest = json.loads((ROOT / "results/stage5/pilot/run_manifest.json").read_text(encoding="utf-8"))
+    if (pilot_manifest['config_path'] != prereg['inputs']['frozen_matcher']
+            or pilot_manifest['config_sha256'] != sha256(matcher)):
+        raise Fail(f"{matcher.name} differs from the committed pilot producer manifest")
     v3_manifest = json.loads((V3_DIR / "run_manifest.json").read_text(encoding="utf-8"))
     v3 = ROOT / v3_manifest["protocol_path"]
     if sha256(v3) != v3_manifest["protocol_sha256"]:
@@ -138,7 +139,20 @@ def check_frozen(tmp: Path) -> str:
     feat = ROOT / v4["inputs"]["features_protocol"]
     if sha256(feat) != v4["inputs"]["features_protocol_sha256"]:
         raise Fail(f"{feat.name} no longer matches features_protocol_sha256 in predictor_protocol_v4.yaml")
-    return f"matcher config, predictor v3 and features protocol hashes unchanged"
+    return "matcher config, predictor v3 and features protocol hashes unchanged"
+
+
+def check_frozen(tmp: Path) -> str:
+    import csv
+    import yaml
+    detail = check_frozen_config(tmp)
+    prereg = yaml.safe_load((ROOT / "configs/preregistration_v1.yaml").read_text(encoding="utf-8"))
+    matcher = ROOT / prereg["inputs"]["frozen_matcher"]
+    with PILOT_OUT.open(encoding="utf-8", newline="") as f:
+        cfg = {r["config_sha256"] for r in csv.DictReader(f)}
+    if cfg != {sha256(matcher)}:
+        raise Fail(f"{matcher.name} sha256 {sha256(matcher)[:12]} differs from the pilot rows {sorted(c[:12] for c in cfg)}")
+    return detail + "; local pilot outcome hashes agree"
 
 
 def check_splits(tmp: Path) -> str:
@@ -257,7 +271,7 @@ def check_contracts(tmp: Path) -> str:
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    return 'integrity and replay regression tests passed'
+    return 'dataset setup, integrity, local workflow and replay regression tests passed'
 
 
 def check_full_labels(tmp: Path) -> str:
@@ -295,8 +309,11 @@ def main() -> int:
     skip = set(filter(None, args.skip.split(","))) | (set(SLOW) if args.quick else set())
     sel = [c for c in sel if c not in skip]
     unknown = [c for c in sel if c not in CHECKS]
+    unknown += [c for c in skip if c not in CHECKS]
     if unknown:
-        raise SystemExit(f"unknown check(s): {unknown}")
+        ap.error(f"unknown check(s): {unknown}")
+    if not sel:
+        ap.error("no checks selected")
 
     tmp = ROOT / "build" / "verify" / datetime.now().strftime("%Y%m%d_%H%M%S")
     tmp.mkdir(parents=True, exist_ok=True)
@@ -312,6 +329,8 @@ def main() -> int:
             detail, status = str(e), "SKIP"
         except Fail as e:
             detail, status = str(e), "FAIL"
+        except Exception as e:
+            detail, status = f"{type(e).__name__}: {e}", "FAIL"
         results.append({"check": c, "pass": status == "PASS", "status": status,
                         "seconds": round(time.perf_counter() - t0, 1), "detail": detail})
         print(f"[{c}] {status} ({results[-1]['seconds']} s): {detail}", flush=True)

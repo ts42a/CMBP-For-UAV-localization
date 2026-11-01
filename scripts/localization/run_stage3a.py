@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT / "scripts" / "localization"))
 
 from geo_utils import geodesic_m, pixel_to_lonlat  # noqa: E402
-from matchers import _prep_query, coarse_ncc_scores, precompute_tile_coarse  # noqa: E402
+from matchers import MATCHERS, _prep_query, coarse_ncc_scores, precompute_tile_coarse  # noqa: E402
 from pyramid_ncc import pyramid_ncc_predict  # noqa: E402
 from tile_index import TileSpec, build_tiles, georef_from_metadata, load_sat_memmap  # noqa: E402
 
@@ -78,7 +78,6 @@ def run_one(
     georef,
     cfg: dict,
 ) -> dict:
-    west, north, sx, sy = georef
     params = cfg["matcher_params"].get(matcher_id, {})
     max_long = int(cfg["query_preprocessing"]["max_long_edge_px"])
     t0 = time.perf_counter()
@@ -88,28 +87,22 @@ def run_one(
             "failure_reason": "read_error",
             "runtime_s": time.perf_counter() - t0,
         }
-    fn = MATCHERS[matcher_id]
-    res = fn(bgr, sat, tiles, params, max_long)
-    runtime = time.perf_counter() - t0
-
-    pred_lat, pred_lon = res.pred_lat, res.pred_lon
-    if matcher_id == "akaze_coarse_to_fine" and res.failure_reason is None:
-        # homography path: re-run centre mapping (matchers return tile centre as fallback)
-        res2 = match_akaze_c2f(bgr, sat, tiles, params, max_long)
-        t = tiles[res2.tile_id]
-        # If homography succeeded, fr/fc encoded only in successful branch — compute from tile + offset
-        pred_lat, pred_lon = t.center_lat, t.center_lon
-        res = res2
-
-    # For akaze with homography success, refine using stored tile and re-match once for pixel
-    if matcher_id == "akaze_coarse_to_fine":
+    if matcher_id == "pyramid_ncc_rot4":
+        pred_lat, pred_lon, score, margin, fail = pyramid_ncc_predict(
+            bgr, np.asarray(sat[:, :, :3]), georef,
+            int(params["max_long_edge_px"]), int(params["satellite_max_long_edge_px"]),
+            tuple(int(x) for x in params["rotations_deg"]),
+        )
+        tile_id = -1
+    elif matcher_id == "akaze_coarse_to_fine":
         pred_lat, pred_lon, tile_id, score, margin, fail = _akaze_predict_lonlat(
             bgr, sat, tiles, georef, params, max_long
         )
     else:
+        res = MATCHERS[matcher_id](bgr, sat, tiles, params, max_long)
         tile_id, score, margin, fail = res.tile_id, res.top_score, res.score_margin, res.failure_reason
-        t = tiles[tile_id]
-        pred_lat, pred_lon = t.center_lat, t.center_lon
+        pred_lat, pred_lon = res.pred_lat, res.pred_lon
+    runtime = time.perf_counter() - t0
 
     return {
         "predicted_tile_id": tile_id,

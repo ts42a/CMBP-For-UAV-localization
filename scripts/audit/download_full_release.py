@@ -1,17 +1,19 @@
-"""Download IntelliSensing UAV-VisLoc full release (Google Drive) to F: with resume."""
+"""Download IntelliSensing UAV-VisLoc's full release into datasets/raw with resume."""
 from __future__ import annotations
 
 import hashlib
+import shutil
 import time
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 import gdown
 from gdown.exceptions import FileURLRetrievalError
+from requests.exceptions import RequestException
 
 ROOT = Path(__file__).resolve().parents[2]  # repository root
 RAW = ROOT / "datasets" / "raw"
-RAW.mkdir(parents=True, exist_ok=True)
 DEST = RAW / "UAV_VisLoc_dataset.zip"
 RECORD = RAW / "UAV-VisLoc_full_download_record.txt"
 LOG = RAW / "UAV-VisLoc_full_download.log"
@@ -54,17 +56,13 @@ def sha256_file(path: Path, chunk: int = 8 * 1024 * 1024) -> str:
 
 
 def main() -> int:
+    RAW.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    try:
-        import shutil
-
-        free = shutil.disk_usage("F:\\").free
-    except Exception:
-        free = -1
+    free = shutil.disk_usage(RAW).free
     write_record(
         access_start=datetime.now(timezone.utc).isoformat(),
-        capacity_F_free_bytes_before=free,
-        capacity_F_free_GB_before=round(free / (1024**3), 3) if free >= 0 else "unknown",
+        capacity_free_bytes_before=free,
+        capacity_free_GB_before=round(free / (1024**3), 3),
         status="downloading",
         partial_bytes_before=(
             partials[0].stat().st_size
@@ -77,26 +75,55 @@ def main() -> int:
     if partials and not DEST.exists():
         log(f"PARTIAL present: {partials[0].name} bytes={partials[0].stat().st_size}")
     log(f"START dest={DEST} resume={DEST.exists() or bool(partials)}")
+    last_progress = time.monotonic()
+    def progress(downloaded, total):
+        nonlocal last_progress
+        now = time.monotonic()
+        if now - last_progress >= 30 or downloaded == total:
+            log(f"PROGRESS bytes={downloaded} total={total}")
+            last_progress = now
     try:
-        out = gdown.download(
+        out = str(DEST) if DEST.exists() else gdown.download(
             id=DRIVE_ID,
             output=str(DEST),
-            quiet=False,
+            quiet=True,
             resume=True,
             retries=10,
+            use_cookies=False,
+            timeout=(30, 120),
+            progress=progress,
         )
     except FileURLRetrievalError as e:
         write_record(
-            status="blocked_drive_quota",
+            status="blocked_drive_access",
             access_end=datetime.now(timezone.utc).isoformat(),
             error=str(e).split("\n")[0][:200],
         )
-        log(f"BLOCKED quota: {e}")
+        log(f"BLOCKED Drive access: {e}")
         return 2
+    except (OSError, RuntimeError, RequestException) as e:
+        write_record(status="download_failed", error=str(e),
+                     access_end=datetime.now(timezone.utc).isoformat())
+        log(f"FAIL download: {e}")
+        return 1
+    except KeyboardInterrupt:
+        write_record(status="interrupted", access_end=datetime.now(timezone.utc).isoformat())
+        log("INTERRUPTED; rerun the command to resume")
+        return 130
     log(f"gdown returned: {out!r}")
-    if not DEST.exists():
+    if not out or not DEST.is_file():
         write_record(status="failed_missing_file", access_end=datetime.now(timezone.utc).isoformat())
         log("FAIL missing dest")
+        return 1
+    try:
+        with zipfile.ZipFile(DEST) as archive:
+            bad = archive.testzip()
+            if bad is not None:
+                raise zipfile.BadZipFile(f"CRC check failed: {bad}")
+    except (OSError, zipfile.BadZipFile) as e:
+        write_record(status="invalid_archive", error=str(e),
+                     access_end=datetime.now(timezone.utc).isoformat())
+        log(f"FAIL archive integrity: {e}; preserve this file for inspection")
         return 1
     size = DEST.stat().st_size
     log(f"SIZE_BYTES={size} SIZE_GB={size/(1024**3):.3f}")
@@ -110,7 +137,7 @@ def main() -> int:
         size_gb=round(size / (1024**3), 3),
         sha256_local=digest,
         elapsed_sec=round(time.time() - t0, 1),
-        capacity_F_free_bytes_after=shutil.disk_usage("F:\\").free,
+        capacity_free_bytes_after=shutil.disk_usage(RAW).free,
     )
     log(f"SHA256={digest}")
     log("END ok")

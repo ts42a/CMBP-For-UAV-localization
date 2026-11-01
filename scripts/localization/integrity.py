@@ -121,7 +121,8 @@ def validate_outcomes(rows, expected=None, tolerance=100, allow_unlabelled=False
             number(row, "pred_lat", -90, 90)
             number(row, "pred_lon", -180, 180)
             err = number(row, "geodesic_error_m", 0)
-            # The producer rounds error to 3 decimals after classifying at full precision.
+            # The current producer rounds error to 3 decimals before classification.
+            # Keep the half-unit tolerance for historical producers that classified first.
             if outcome == "accepted_correct" and err > tolerance + .0005:
                 raise ValueError(f"row {i}: correct label exceeds tolerance")
             if outcome == "accepted_incorrect" and err < tolerance - .0005:

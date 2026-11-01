@@ -1,0 +1,91 @@
+{
+  "schema_version": "mac_cpu_execution_v1",
+  "declared_date": "2026-10-16",
+  "status": "author_requested_execution_addendum",
+  "authorization": "Author requested a complete validated Mac CPU study path on 2026-10-16.",
+  "chronology": "Declared after historical pilot/full-region evidence and the Mac 2 percent development run were available, before the new 180-attempt Mac benchmark and any new 100 percent Mac study. Does not claim pre-data preregistration or historical blinding.",
+  "backend": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "default_threads": 6,
+    "mps_used": false
+  },
+  "benchmark": {
+    "frames_per_region": 2,
+    "regions": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "08",
+      "09",
+      "10",
+      "11"
+    ],
+    "select_seed": 20260927,
+    "radii_m": [
+      100,
+      300,
+      1000
+    ],
+    "offsets": [
+      0,
+      1,
+      2
+    ],
+    "attempts": 180,
+    "independent_runs": 2
+  },
+  "reference": {
+    "public_primary_labels": "results/stage8/pilot_v3/predictions.csv",
+    "sha256": "381eeb513d3ba5ee3b014cfab869217bbc42f00087382d35147615cb45329dcc",
+    "limitation": "Public predictions retain binary accepted_correct labels, not accepted/rejected distinctions or predicted positions. Public-label agreement and independent Mac repeatability do not prove historical position agreement."
+  },
+  "acceptance": {
+    "primary_label_disagreements_max": 0,
+    "repeat_outcome_disagreements_max": 0,
+    "repeat_position_tolerance_m": 5.0,
+    "repeat_position_fraction_min": 0.95,
+    "requires_both_accepted": true
+  },
+  "full_study": {
+    "eligible_frames": 6744,
+    "real_attempts": 60696,
+    "synthetic_attempts": 60696,
+    "replay_levels": [
+      "L0",
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "replay_budgets": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "replay_seeds": [
+      91001,
+      91002,
+      91003,
+      91004,
+      91005
+    ],
+    "replay_cells": 80,
+    "outcome_source": "A_live",
+    "hybrid_activation": "Requires separate recorded 2000-attempt fidelity PASS; this execution path continues to use live matching regardless of fidelity status."
+  },
+  "unchanged_science": [
+    "frozen matcher and acceptance rule",
+    "model source and weights",
+    "dataset and geographic splits",
+    "real/synthetic label grids",
+    "predictor and calibration protocols",
+    "hypothesis effect-size and uncertainty rules"
+  ],
+  "reporting": "Report CPU backend, runtime and this addendum. Do not describe public-label validation as T4 position equivalence, and do not claim submission readiness merely because computation completed."
+}

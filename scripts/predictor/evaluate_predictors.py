@@ -227,8 +227,8 @@ def main() -> int:
     excl = proto.get("evaluation", {}).get("headline_exclude_frames")
     in_head = np.ones(len(d.y), bool)
     if excl:
-        ex = pd.read_csv(ROOT / excl, usecols=["region", "filename"], dtype=str).drop_duplicates()
-        keys = set(zip(ex["region"], ex["filename"]))
+        from frame_exclusions import load_frame_exclusions
+        keys, exclusion_source = load_frame_exclusions(excl, ROOT)
         in_head = np.array([(r, f) not in keys for r, f in zip(d.df["region"].astype(str), d.df["filename"].astype(str))])
     fold_rows_all: list[dict] = []
     # v5: label-free frame-quality flags; the sensitivity set is the headline rows minus flagged frames.
@@ -426,6 +426,8 @@ def main() -> int:
         pfa = pd.DataFrame(fold_rows_all)
         summary["headline_rows"] = int(in_head.sum())
         summary["headline_excluded"] = {"frames_from": excl, "rows_excluded": int((~in_head).sum())}
+        if exclusion_source['source'] != exclusion_source['requested']:
+            summary['headline_excluded'].update(frames_from=exclusion_source['source'], reference=exclusion_source)
         summary["sensitivity_all_frames"] = {
             f"{m}|{v}": {k: (float(g[k].dropna().mean()) if g[k].notna().any() else None) for k in METRIC_KEYS}
             for (m, v), g in pfa.groupby(["model", "variant"], sort=False)}
@@ -436,6 +438,7 @@ def main() -> int:
                     "cal_v1_registered": summary_models[f"{m}|cal_v1_registered"]["macro"][k]}
                 for k in ("brier", "log_loss", "ece")}
             for m in CALIBRATED}
+    (ROOT / args.reports_dir).mkdir(parents=True, exist_ok=True)
     (ROOT / args.reports_dir / f"{args.name}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (out_dir / "run_manifest.json").write_text(json.dumps({
         "created_at": datetime.now(timezone.utc).isoformat(), "git_commit": git("rev-parse", "HEAD"),

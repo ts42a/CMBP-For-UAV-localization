@@ -28,8 +28,10 @@ if __name__=='__main__':
     h2=next(c for c in paired if c['metric']=='auroc')
     b=next(c for c in paired if c['metric']=='brier');l=next(c for c in paired if c['metric']=='log_loss')
     plan=json.loads((run/'run_plan.json').read_text());frames=json.loads((run/'frames.json').read_text())
-    full=plan['identity']['mode']=='full' and frames['selected_frames']==frames['eligible_frames']
-    report={'scope':'full-data registered decisions' if full else 'local development sample; not confirmatory',
+    from full_study_report import full_scope
+    scope=full_scope(run)
+    full=scope['full_data']
+    report={'scope':scope['scope'],'execution_validation':scope,
         'protocol_sha256':sha256(protocol),'chronology':p['chronology'],
         'H1':decide([h1],'H1',full),'H2':decide([h2],'H2',full),'H3':decide([b,l],'H3',full),
         'inputs':{str(path.relative_to(run)):sha256(path) for path in (run/'h1/summary.json',run/'reports/paired.json')}}

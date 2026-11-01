@@ -22,13 +22,11 @@ sys.path.insert(0, str(ROOT / "scripts" / "localization"))
 from dino_embedder import DinoGlobalEmbedder, load_embedding_cache  # noqa: E402
 from geo_utils import geodesic_m  # noqa: E402
 from project_paths import CACHE_EMB, DATASET_ROOT, MATCHER_PROTOCOL, SAT_META  # noqa: E402
-from retrieval import top_k_similar  # noqa: E402
 from tile_index import (  # noqa: E402
     TileSpec,
     build_tiles,
     georef_from_metadata,
     load_sat_memmap,
-    read_tile_rgb,
 )
 
 STAGE3A = ROOT / "reports" / "stage3a_pilot_results.csv"
@@ -236,7 +234,6 @@ def main() -> int:
         w.writerows(rows)
 
     # Aggregate Stage 3A stats for narrative
-    errs = [float(r["geodesic_error_m"]) for r in pilot]
     n_on = sum(1 for r in rows if int(r["gt_on_map"]))
     n_dino_hit = sum(1 for r in rows if r["dino_recall_at_20"] == 1)
 
@@ -280,7 +277,7 @@ See `reports/stage3b_diagnosis_sample.csv`. Panels: `figures/stage3b/diag_*.png`
     for c, n in codes.most_common():
         md += f"- `{c}`: {n}\n"
 
-    md += f"""
+    md += """
 ## Interpretation
 
 1. **Not a coverage bug.** GT centres are on-map; nearest tile centres are within ~half-tile of GT.

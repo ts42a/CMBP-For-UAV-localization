@@ -18,7 +18,6 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "localization"))
 
-from project_paths import MANIFEST  # noqa: E402
 from query_select import load_manifest_region, select_queries  # noqa: E402
 
 OUT = ROOT / "configs" / "stage3b_splits.yaml"

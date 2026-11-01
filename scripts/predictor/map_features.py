@@ -32,6 +32,7 @@ from region_map import load_region, read_tile_rgb_region  # noqa: E402
 from tile_index import TileSpec  # noqa: E402
 from windowed_matcher import M_PER_DEG_LAT, M_PER_DEG_LON_EQ, RegionIndex  # noqa: E402
 from integrity import read_csv, validate_outcomes, encoded_keys
+from prior_centres import PriorCentres
 
 PROTOCOL = ROOT / "configs" / "predictor_protocol_v1.yaml"
 TEX = ("entropy", "edge_density", "grad_mean", "lap_var", "valid_frac")
@@ -136,6 +137,7 @@ def main() -> int:
         raise ValueError('no feature rows remain after protocol exclusions')
     rows.sort(key=lambda r: (r["region"], int(r["num"]), int(r["radius_m"]), int(r["offset_k"])))
 
+    centres = PriorCentres(source_manifest)
     out_rows, emb_near, emb_win = [], [], []
     for region in sorted({r["region"] for r in rows}):
         rasters, tiles = load_region(region, spec)
@@ -145,10 +147,12 @@ def main() -> int:
         idx = RegionIndex(tiles, rasters, embs)
         service = MapFeatureService(idx, ext_add, excl_m)
         for r in (r for r in rows if r["region"] == region):
-            features, near, window = service.extract(float(r["center_lat"]),float(r["center_lon"]),float(r["radius_m"]))
+            lat, lon = centres.get(r)
+            features, near, window = service.extract(lat, lon, float(r["radius_m"]))
             if features['n_window_tiles'] != int(r['n_window_tiles']):
-                raise RuntimeError('feature/localizer window mismatch')
+                raise RuntimeError(f"feature/localizer window mismatch: {r['region']}/{r['filename']} R={r['radius_m']} k={r['offset_k']}")
             row={k:r[k] for k in KEEP}
+            row.update(center_lat=lat, center_lon=lon)
             row['label']=int(r['outcome_primary']==proto['label']['positive'].split('==')[1].strip())
             row.update(features)
             out_rows.append(row);emb_near.append(near);emb_win.append(window)
@@ -175,6 +179,7 @@ def main() -> int:
         "outcomes_sha256": sha256(outcomes_path),
         "excluded_regions": sorted(excluded),
         "n_rows": len(out_rows),
+        "prior_coordinates": centres.report(),
         "embeddings_row_order": "same as features.csv",
         "features_csv_sha256": sha256(out_dir/'features.csv'),
         "embeddings_npz_sha256": sha256(out_dir/'embeddings.npz'),
