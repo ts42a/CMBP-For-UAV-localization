@@ -1,0 +1,185 @@
+schema_version: crop_policy_v1_derive_v1
+provenance:
+  generated_utc: '2026-11-18T13:44:32+00:00'
+  generator: experiments/crop_policy_v1/a2_map.py
+  generator_sha256: 81c146b5547a92328a57d8183d41bd78a82f2de1246914df7222e6cc9d8109ab
+  sources:
+    reports/agl_height_audit.md: {sha256: ce5b9d6fc1a2e24339600ed45623c8b0078ab03b753bf3734c7a0ad9266f5cfb,
+      last_commit: db32112}
+    datasets/manifests/satellite_metadata.csv: {sha256: fbcb2439ffd5db6f7e19232cc24d3d03e94552cfd3d4b48c8f400762921c3033}
+    geotiff_header_values_sha256: 9d906ede48378f72f1f370397c992b2ce74b29d89cf1b22483e025be61ea9d93
+    region_csv_sha256: {'01': bc1997645eb86687b4c10774198afdf8b1cfc43a951cf62841198b1e8263e69b,
+      '02': 895c45edbd2bc55e20f6cc4d104cc44c27839beb698913dcf5364bca46e90492, '03': 4de9e8bcfe27097729b9ae9f19cd68af9422979e6724a20bd2710b53b16626a8,
+      '04': ea0329e3eae8ad3e6df5530d5a9ac54790d8fabbd4e5b1fa8a2fb74282de72fb, '05': 68933641c8500c4e86cf744717d0e74442fb8399b8c819ccbbd7a2a5455f548e,
+      '06': c8b32740409fc20213c93ef4e779b1b46382c91e27c84a072c478464e8478e5f, 08: 50c2694b095f032c0fc1c4d0a8645fa21a4ed0b71afe2e2b450044e0e1fdc6f0,
+      09: 2b2dc07c44e919631cab0d597a7a0fa861862ba8ed7b321f07f861f35de415a3, '10': 8462817fd289d600074f3a9027cc56fea7427d442d5dc2f2ed1972cc22dfaee9,
+      '11': 3a28bc97dd12c1894ca8dd7cd4c591651cbe9f06c82eba7c949f3912a20119a0}
+    satellite_tifs:
+      '01': {satellite01.tif: 805142910}
+      '02': {satellite02.tif: 1185594870}
+      '03': {satellite03.tif: 2577636150}
+      '04': {satellite04.tif: 2107920526}
+      '05': {satellite05.tif: 174595398}
+      '06': {satellite06.tif: 245377158}
+      08: {satellite08.tif: 2139182470}
+      09: {satellite09_01-01.tif: 1966160390, satellite09_01-02.tif: 1474620390, satellite09_02-01.tif: 589848390,
+        satellite09_02-02.tif: 442386390}
+      '10': {satellite10.tif: 102240710}
+      '11': {satellite11.tif: 1482485030}
+  constants:
+    k_footprint: 1.076
+    k_note: cancels in b_r (anchored at region 03 = 2 tiles)
+    m_per_deg_lat: 110574.0
+    m_per_deg_lon_equator: 111320.0
+    anchor_region: '03'
+    excluded_regions: ['07']
+    rung_rule: b=2*(AGL/AGL03)*(g03/g); j=nearest log rung of 2*1.5**j tiles, j in
+      -2..2; then clamp j<=1
+    protocol: reports/crop_policy_v1/PROTOCOL.md section 3.3
+banks:
+  A0: [S2, S3]
+  K2: [S2]
+ladder:
+  S0.89: {j: -2, tiles: 0.8888888888888888, extent_px: 910}
+  S1.33: {j: -1, tiles: 1.3333333333333333, extent_px: 1366}
+  S2: {j: 0, tiles: 2.0, extent_px: 2048}
+  S3: {j: 1, tiles: 3.0, extent_px: 3072}
+  S4.5: {j: 2, tiles: 4.5, extent_px: 4608}
+a2:
+  default_bank: A0
+  fallback: {bank: A0, max_abs_dev_m: 50, rule: strictly greater than max_abs_dev_m
+      from the region median CSV height}
+  region_median_height_m: {'01': 405.82, '02': 405.8, '03': 466.14, '04': 543.5, '05': 2312.99,
+    '06': 839.46, 08: 551.48, 09: 546.47, '10': 773.08, '11': 2573.47}
+  region_bank:
+    '01': &id001 [S2, S3]
+    '02': &id002 [S2, S3]
+    '03': &id003 [S2, S3]
+    '04': &id004 [S2, S3]
+    '05': &id005 [S1.33, S2]
+    '06': &id006 [S1.33, S2]
+    08: &id007 [S2, S3]
+    09: &id008 [S2, S3]
+    '10': &id009 [S1.33, S2]
+    '11': &id010 [S3, S4.5]
+  regions:
+    '01':
+      g_m_per_px: 0.27729615947346103
+      m_x: 0.25926130382304824
+      m_y: 0.29658556415813014
+      anisotropy: 1.143963868825394
+      agl_median_m: 386.9
+      b_tiles: 1.6509129424322226
+      j_real: -0.4730832404095774
+      j_nearest: 0
+      j: 0
+      clamped: false
+      bank: *id001
+    '02':
+      g_m_per_px: 0.27724533628998194
+      m_x: 0.2591734762930347
+      m_y: 0.29657732571228745
+      anisotropy: 1.1443197427230634
+      agl_median_m: 389.2
+      b_tiles: 1.66103154161594
+      j_real: -0.4580131726786369
+      j_nearest: 0
+      j: 0
+      clamped: false
+      bank: *id002
+    '03':
+      g_m_per_px: 0.2735628546172542
+      m_x: 0.25232263101223323
+      m_y: 0.2965910553727252
+      anisotropy: 1.1754437332192598
+      agl_median_m: 462.4
+      b_tiles: 2.0
+      j_real: 0.0
+      j_nearest: 0
+      j: 0
+      clamped: false
+      bank: *id003
+    '04':
+      g_m_per_px: 0.2737366352540763
+      m_x: 0.2526512246147911
+      m_y: 0.29658176244532025
+      anisotropy: 1.1738781907647926
+      agl_median_m: 539.2
+      b_tiles: 2.330699355449471
+      j_real: 0.37739670189696817
+      j_nearest: 0
+      j: 0
+      clamped: false
+      bank: *id004
+    '05':
+      g_m_per_px: 0.2836691650322855
+      m_x: 0.2713590471536376
+      m_y: 0.2965377275390958
+      anisotropy: 1.0927873260521974
+      agl_median_m: 375.3
+      b_tiles: 1.5654374932378752
+      j_real: -0.6041995780658876
+      j_nearest: -1
+      j: -1
+      clamped: false
+      bank: *id005
+    '06':
+      g_m_per_px: 0.2735012974360033
+      m_x: 0.25220672162168084
+      m_y: 0.29659383865028105
+      anisotropy: 1.1759949804001755
+      agl_median_m: 307.9
+      b_tiles: 1.3320471424219509
+      j_real: -1.0023802510546571
+      j_nearest: -1
+      j: -1
+      clamped: false
+      bank: *id006
+    08:
+      g_m_per_px: 0.2756223823146976
+      m_x: 0.25613126504103884
+      m_y: 0.29659673769485867
+      anisotropy: 1.157987243952183
+      agl_median_m: 548.6
+      b_tiles: 2.3551068643068773
+      j_real: 0.40308998292475384
+      j_nearest: 0
+      j: 0
+      clamped: false
+      bank: *id007
+    09:
+      g_m_per_px: 0.2755925009635586
+      m_x: 0.2560281619799308
+      m_y: 0.29658257961273193
+      anisotropy: 1.158398268843488
+      agl_median_m: 542.5
+      b_tiles: 2.3291724456486316
+      j_real: 0.37578042435798675
+      j_nearest: 0
+      j: 0
+      clamped: false
+      bank: *id008
+    '10':
+      g_m_per_px: 0.25980034325041657
+      m_x: 0.22757274823100637
+      m_y: 0.2965918321842283
+      anisotropy: 1.3032836070651197
+      agl_median_m: 292.6
+      b_tiles: 1.3326125484060798
+      j_real: -1.0013336162727124
+      j_nearest: -1
+      j: -1
+      clamped: false
+      bank: *id009
+    '11':
+      g_m_per_px: 0.2626520219735589
+      m_x: 0.23260533198486755
+      m_y: 0.29657997973703737
+      anisotropy: 1.2750351731246288
+      agl_median_m: 777.8
+      b_tiles: 3.503938601225696
+      j_real: 1.382956162358221
+      j_nearest: 1
+      j: 1
+      clamped: false
+      bank: *id010

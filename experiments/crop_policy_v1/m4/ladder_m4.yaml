@@ -1,0 +1,43 @@
+# M4 five-rung single-scale ladder (PROTOCOL v3 section 3.2 / section 10): ladder.yaml MINUS A0_direct.
+# Draft kept in experiments/crop_policy_v1/m4/ (worker-m4 may not write configs/); identical arm definitions to
+# configs/crop_policy_v1/ladder.yaml rungs. The orchestrator may copy it to configs/crop_policy_v1/ladder_m4.yaml
+# and pass ARMS=... to run_m4.sh; any change of path/content starts a new run identity (resume requires equal manifest).
+schema_version: crop_policy_v1_arms_v1
+frozen_matcher: configs/matcher_stage4_frozen.yaml
+preregistration: configs/preregistration_v1.yaml
+arms:
+  - id: S0.89
+    kind: extent_px
+    params:
+      extents_px: [910]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: S1.33
+    kind: extent_px
+    params:
+      extents_px: [1366]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: S2
+    kind: extent_px
+    params:
+      extents_px: [2048]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: S3
+    kind: extent_px
+    params:
+      extents_px: [3072]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: S4.5
+    kind: extent_px
+    params:
+      extents_px: [4608]
+    canvas_px: 448
+    tolerance:
+      px: 14

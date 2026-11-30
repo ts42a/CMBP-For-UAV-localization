@@ -1,0 +1,20 @@
+# crop_policy_v1 M3 pilot part 2 (PROTOCOL v3 §9): S2 and S3 rungs only on pilot frames of
+# 06, 10, 04 and 11, enough to derive A0 for G-repro. Copied from the locked protocol.
+schema_version: crop_policy_v1_arms_v1
+frozen_matcher: configs/matcher_stage4_frozen.yaml
+preregistration: configs/preregistration_v1.yaml
+arms:
+  - id: S2
+    kind: extent_px
+    params:
+      extents_px: [2048]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: S3
+    kind: extent_px
+    params:
+      extents_px: [3072]
+    canvas_px: 448
+    tolerance:
+      px: 14

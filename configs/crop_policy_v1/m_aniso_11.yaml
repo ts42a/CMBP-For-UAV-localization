@@ -1,0 +1,36 @@
+# M-ANISO ground-square crop arms (PROTOCOL v3 section 6): window = extent_px rows x even(extent_px * a_r) columns,
+# a_r = m_y/m_x from the GeoTIFF header, resized to a 448 x 448 canvas; tolerance 14 px and acceptance unchanged.
+# One arms YAML runs on ALL frames of a run, so per-region rung sets need one YAML per region:
+# this file: region 11 -> rungs S1.33, S2, S3, S4.5 (the H4/H5 bank members)
+schema_version: crop_policy_v1_arms_v1
+frozen_matcher: configs/matcher_stage4_frozen.yaml
+preregistration: configs/preregistration_v1.yaml
+arms:
+  - id: AN_S1.33
+    kind: extent_px_aniso
+    params:
+      extents_px: [1366]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: AN_S2
+    kind: extent_px_aniso
+    params:
+      extents_px: [2048]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: AN_S3
+    kind: extent_px_aniso
+    params:
+      extents_px: [3072]
+    canvas_px: 448
+    tolerance:
+      px: 14
+  - id: AN_S4.5
+    kind: extent_px_aniso
+    params:
+      extents_px: [4608]
+    canvas_px: 448
+    tolerance:
+      px: 14

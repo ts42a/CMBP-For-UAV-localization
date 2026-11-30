@@ -1,0 +1,15 @@
+# crop_policy_v1 baseline arm: frozen-equivalent verifier (configs/matcher_stage4_frozen.yaml).
+# Extents 2048 / 3072 px == context scales 2 / 3 of the 1,024-px tile; canvas 448 px; RANSAC
+# tolerance 14 canvas px; accept rule patch_20 and the 100 m scoring tolerance come from the
+# preregistration, not from here. Later arms are additional entries under `arms:`.
+schema_version: crop_policy_v1_arms_v1
+frozen_matcher: configs/matcher_stage4_frozen.yaml
+preregistration: configs/preregistration_v1.yaml
+arms:
+  - id: baseline
+    kind: extent_px
+    params:
+      extents_px: [2048, 3072]
+    canvas_px: 448
+    tolerance:
+      px: 14
