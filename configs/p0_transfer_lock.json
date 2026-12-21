@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "date": "2026-12-20",
+  "scope": "two-site descriptive transfer",
+  "outcome_access": false,
+  "flights": [
+    "14",
+    "21"
+  ],
+  "forecast_support_labels": 0,
+  "sha256": {
+    "reports/p0/transfer.md": "1e39a49683c46eb9970da5afb5d69dbb8a2cba56cf56a0ee8d201125c8fd4ac3",
+    "scripts/p0/transfer.py": "807dd6b0112365201819463c79905c7596eed2ec5768acd1125305afd3675a6f",
+    "scripts/predictor/evaluate_predictors.py": "6118016005d4299252c07fc2466aeabab4e8bbfc4b55ed645f5167614527a42d",
+    "scripts/predictor/map_features.py": "09b5692a2f7dd5051be74ba9b5eb654320ca0370000366b674c37694728562ec",
+    "scripts/predictor/runtime_config.py": "16540910101c76de9f4f454d53af9b17fa572320349bc2cba5014d960a573127",
+    "scripts/localization/patch_verify.py": "933f28c3f9376514bd434b5cc6c292b340c02bdb57e2b30d8871d7261e7fbd62",
+    "scripts/localization/windowed_matcher.py": "49803fabb70b7c573798c2f8a0018074bc0927eb6a8becbcaf5928fe85774478",
+    "scripts/label_windowed.py": "06eef83c2d30f559118fe24ca0623b2a6c3b7dd6a89dfbd8ea39a6cc4b5add7c",
+    "configs/splits_v1.json": "b46407a738e649ed994c4fe6382110d065282f8ecc882ffddd4fad35875553b7",
+    "configs/preregistration_v1.yaml": "763ed630c06a56b81f81bb0e52e25cd9f93d3b3ffb2082474be5ce8f16ec57b5",
+    "configs/matcher_stage4_frozen.yaml": "abfc07a4d6d3269ff40d20261ebfbfb0523b380943fd34ed71e3f43415a27f97",
+    "configs/runtime_settings_v1.json": "2b910c666f95abb69143c72521ece785bc6bc9a8d97cef2090e2b091b816bffd",
+    "configs/predictor_protocol_v1.yaml": "90efed076da2a50e8d8dfe30354315c3c4cf87c3705bcb8b32338c38e496baec",
+    "configs/predictor_protocol_v4.yaml": "0b94ba828645737e727481914e11431ae924c01819c8ac065b349b8203cdcc54",
+    "configs/dinov2_artifacts_v1.json": "40aea609fb3aa4bf36f45c1878e55b07df66bc79769998268dd2cd1c6e43e428",
+    "build/p0/quarantine/features.csv": "24b7a26070ce45f2fd88fe77f44cda6ec43b8db7c2df92b1720af242351b94a0",
+    "build/p0/transfer/frozen_model.json": "b92889d8889820eb0fceff9961932df75754c74bb628ab4353a524964c87a9b3",
+    "build/p0/transfer/selection.json": "76310e24890356ec224ced8a7350e5bb34f282835d7e5540d5f11346db7ff2a6"
+  }
+}

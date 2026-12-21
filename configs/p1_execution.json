@@ -1,0 +1,26 @@
+{
+  "accept_rule": "patch_20",
+  "attempts": 1215,
+  "attempts_sha256": "1b5c96719853666ab7a080a2a3a4c05ac4ed540e468b9d4b849ac0c587b7ec9e",
+  "code_sha256": {
+    "scripts/p1/broker.py": "527be475e6d7d7585e135b301a13773a76e143cacfe5d15cd470122be3b18c9a",
+    "scripts/p1/inference.py": "348f825b1123040c2084fec843796cea5ab589cf375c387143793fa30ac75002",
+    "scripts/p1/isolate.py": "1d6cf2685667915219e88f589a1819e8dffc9450da4c20ab1d17833992a451f1",
+    "scripts/p1/prepare.py": "2f534df5679c202348935133b0c63011e416aa978fc2030a250f80357fa5066c",
+    "scripts/p1/score.py": "272adb9cd55437e48765854e922de51f73e20376cb541beed2cfca244192ea43",
+    "scripts/p1/worker.py": "cfb464a7ad69748882c6df423341e1967202b52265932ed80f9ba9fff1dfc2de"
+  },
+  "endpoint_m": 100,
+  "label_budget": 0,
+  "map_receipt_sha256": "575ec19c90dbeb8356029333919062c813c275c6f169e89a34e41587f7450451",
+  "matcher_workers": 5,
+  "p0_lock_sha256": "1cf658f72d1dc8e5c25e87f68b666c71c2ff116615f74577803282471aa1f4e7",
+  "photos_sha256": "8515744d12ecca91e11d5fc448d62f43779a5e9e54390c39102cdf9945dd6e08",
+  "pinned_utc": "2026-12-20T21:09:10.225642Z",
+  "procedure_sha256": "370723c88f1e93110e57eac68b011f341f8ae9b8605b8884cf472e947ad08e4e",
+  "sites": [
+    "yverdon",
+    "vufflens"
+  ],
+  "threads_per_matcher": 2
+}

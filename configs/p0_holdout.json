@@ -1,0 +1,53 @@
+{
+  "doi": "10.5281/zenodo.24082148",
+  "version": "v1.1",
+  "record": "https://zenodo.org/records/24082148",
+  "approved_for_evaluation": false,
+  "files": {
+    "README.md": {
+      "size": 8850,
+      "md5": "cebd7a3398583173a362c1c62747ba34",
+      "sha256": "2d6a5f26375cbab99aa36a67324954967d8cc6007b6af8884b279de3027e4bc2"
+    },
+    "UAV-VisLoc_processing_scripts.zip": {
+      "size": 9816,
+      "md5": "67ee5a87a73d98f8514d52da4e43d42a",
+      "sha256": "e28e4fb1c5a56ae4553350acbe9504f44cdd35cbe1eb67601e53afdb0313d4f9"
+    },
+    "updated_v1.1.zip": {
+      "size": 87776456,
+      "md5": "2cdf5dec1f90be136727ba310b616c33",
+      "sha256": "c0ac8ffac1ce218b77bf6c4993cc2869e2b3468f3f030a4b1f5b5b3ced5542f2"
+    },
+    "14.zip": {
+      "size": 9416828133,
+      "md5": "accc7a48ec3a472d859c8fdaef6b5dbe",
+      "tail_sha256": "674ae5110abf516d308076b4935f79cfc2ebc5f24e0ab56a02f467dd2fd515fb",
+      "ranges_sha256": "a4760b2465ca1860bf5d7eaf63f271a8152491093da5f43610c566c0bc61bd45",
+      "sha256": "a9ca7c973e11984a99c6b513307527ffb6db208562f6159bdadaeafde0792598"
+    },
+    "18.zip": {
+      "size": 199351774,
+      "md5": "cd024e2929612015e1f0d0f0e125b9d4",
+      "sha256": "14a97ea3a4aaec4abc9790a3dba62cfc50a6f4e963898a8a59a1968df24da21b"
+    },
+    "19.zip": {
+      "size": 264849047,
+      "md5": "f499e866cc2832b6b4971ed7ae05dfeb",
+      "sha256": "768e749e33e773b0421c84163cf9306232c67fc6c32710b9c6505e473bb2ef0e"
+    },
+    "20.zip": {
+      "size": 248240985,
+      "md5": "2978179cebb0e7e22633e7ffff0dd695",
+      "sha256": "235fc852ad7bd9729e897c58b0c3954ee68010170ad2aa8c2eaececc020b10ed"
+    },
+    "21.zip": {
+      "size": 9229895140,
+      "md5": "ea4d3f6674f6ec833b56c9f7b6f31a1c",
+      "tail_sha256": "a57d44f2e4e8d185b02b3a6c3228cf311c48f38002314219f3a2f9d677983011",
+      "ranges_sha256": "9fc45767be1940325c26a2270a90221977f986d7b13832361741aa94a3671395",
+      "sha256": "1c97de4c42a61c1dfb1aec14752b617050f2413b62beff1cc8f896569d0a6056"
+    }
+  },
+  "development_extents_sha256": "da813a195cd1e5adf5de58d2ffab05e7f0ce3481b4024b2a6a8e6f0c38665e40"
+}

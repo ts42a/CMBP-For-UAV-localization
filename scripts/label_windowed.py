@@ -109,6 +109,14 @@ def shift(lat: float, lon: float, east_m: float, north_m: float) -> tuple[float,
 
 
 def pick_frames(args) -> list[dict]:
+    if getattr(args, 'p0_association_06', False):
+        from p0.alignment import adjusted_photos
+        if (args.set != 'full' or args.regions != '06' or args.query_source != 'real'
+                or args.frames_json or args.zero_offset or args.control_offset_m is not None
+                or args.max_frames or args.matcher_config or args.accept_rule or args.radii or args.k
+                or not (ROOT / args.out).resolve().is_relative_to(ROOT / "build/p0")):
+            raise ValueError("Use the full frozen region 06 sensitivity in a separate build/p0 directory")
+        return adjusted_photos(load_manifest_region("06"))
     if getattr(args, 'frames_json', None):
         selection=json.loads(Path(args.frames_json).read_text(encoding='utf-8'))
         keys=[(r['region'],r['filename']) for r in selection['frames']]
@@ -145,6 +153,8 @@ def done_keys(path: Path) -> set[tuple]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--p0-association-06", action="store_true",
+                    help="Rebuild only the affected development photos with the P0 sensitivity alignment")
     ap.add_argument("--set", choices=["tune", "stage4", "pilot", "full"], required=True,
                     help="full: every manifest frame of --regions (Stage 11); pilot: --per-region frames each")
     ap.add_argument("--out", required=True)
