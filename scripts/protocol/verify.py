@@ -10,6 +10,8 @@ Checks (each re-uses an existing script; nothing is written to reports/ or resul
   frozen_config config hashes match committed producer manifests (no historical outcome CSV required)
   frozen        frozen files still hash to what the committed outputs were produced with
   splits        scripts/protocol/make_splits_v1.py --check
+  contracts     all active tests, including controlled P1 fixtures
+  workflow      explicit Mac launcher tests only (use --only workflow)
   predictor     protocol v3 on the pilot features reproduces results/stage8/pilot_v3 byte-for-byte
                 (the run itself asserts no test-group row in any fit and fe_platt monotonicity;
                 the leakage control must PASS)
@@ -44,6 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PY = sys.executable
 CHECKS = ("env", "frozen_config", "frozen", "splits", "contracts", "full_labels", "predictor", "predictor_v4", "predictor_v5", "labels")
+AVAILABLE = (*CHECKS, "workflow")
 SLOW = ("predictor_v4", "predictor_v5", "labels")
 PILOT_OUT = ROOT / "results" / "stage5" / "pilot" / "outcomes.csv"
 V3_DIR = ROOT / "results" / "stage8" / "pilot_v3"
@@ -257,21 +260,44 @@ def check_labels(tmp: Path) -> str:
             f"config hash {'matches' if a['config_sha256_matches_reference'] else 'DIFFERS'}")
 
 
+def require_tests(summary: str) -> int:
+    """A zero exit code also covers empty and skipped unittest runs."""
+    result = re.search(r"^Ran (\d+) tests? in .*?\n\s*OK(?: \((.*)\))?\s*\Z", summary, re.M)
+    if not result or not int(result[1]):
+        raise Fail("Empty or unrecognized test result")
+    if result[2]:
+        raise Skip(f"Incomplete contract suite: {result[2]}")
+    return int(result[1])
+
+
+def check_workflow(tmp: Path) -> str:
+    # Running Chinese development checks should not require private Swiss inputs.
+    modules = ("data_setup", "integrity", "local_workflow", "mac_cpu", "paper_workflow",
+               "precision_recovery", "replay", "workflow_guards")
+    return test_suite(tmp, "workflow", [f"tests.test_{name}" for name in modules])
+
+
 def check_contracts(tmp: Path) -> str:
+    return test_suite(tmp, "contracts", ["discover", "-s", "tests"])
+
+
+def test_suite(tmp: Path, name: str, args: list[str]) -> str:
     import os
-    scratch = tmp / 'test-tmp'
+    scratch = tmp / f"{name}-tmp"
+    log = tmp / f"{name}.log"
     scratch.mkdir()
     old = {k: os.environ.get(k) for k in ('TEMP', 'TMP')}
     try:
         os.environ.update(TEMP=str(scratch.resolve()), TMP=str(scratch.resolve()))
-        run([PY, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], tmp/'contracts.log')
+        run([PY, '-m', 'unittest', *args, '-v'], log)
     finally:
         for k, v in old.items():
             if v is None:
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    return 'dataset setup, integrity, local workflow and replay regression tests passed'
+    count = require_tests(log.read_text(encoding="utf-8", errors="replace"))
+    return f"{count} {name} tests passed"
 
 
 def check_full_labels(tmp: Path) -> str:
@@ -301,23 +327,23 @@ def check_full_labels(tmp: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default=None, help=f"comma list of {','.join(CHECKS)}")
+    ap.add_argument("--only", default=None, help=f"comma list of {','.join(AVAILABLE)}")
     ap.add_argument("--skip", default="", help="comma list to skip")
     ap.add_argument("--quick", action="store_true", help=f"skip {', '.join(SLOW)}")
     args = ap.parse_args()
     sel = args.only.split(",") if args.only else list(CHECKS)
     skip = set(filter(None, args.skip.split(","))) | (set(SLOW) if args.quick else set())
     sel = [c for c in sel if c not in skip]
-    unknown = [c for c in sel if c not in CHECKS]
-    unknown += [c for c in skip if c not in CHECKS]
+    unknown = [c for c in sel if c not in AVAILABLE]
+    unknown += [c for c in skip if c not in AVAILABLE]
     if unknown:
         ap.error(f"unknown check(s): {unknown}")
     if not sel:
         ap.error("no checks selected")
 
-    tmp = ROOT / "build" / "verify" / datetime.now().strftime("%Y%m%d_%H%M%S")
+    tmp = ROOT / "build" / "verify" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     tmp.mkdir(parents=True, exist_ok=True)
-    fns = {c: globals()[f"check_{c}"] for c in CHECKS}
+    fns = {c: globals()[f"check_{c}"] for c in AVAILABLE}
     results = []
     for c in sel:
         t0 = time.perf_counter()

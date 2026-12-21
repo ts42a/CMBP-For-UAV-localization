@@ -11,7 +11,6 @@ Writes reports/<name>.{md,json}.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import sys
 from pathlib import Path
@@ -22,15 +21,16 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "localization"))
 from geo_utils import geodesic_m  # noqa: E402
 
-KEY = ("region", "filename", "variant", "radius_m", "offset_k")
+from integrity import KEY, key, read_csv, validate_outcomes  # noqa: E402
 MAX_OUTCOME_DIFF_FRAC = 0.03   # >= 97% identical outcome_primary
 POS_TOL_M = 5.0
 POS_FRAC = 0.95
 
 
 def rows(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+    records = read_csv(path)
+    validate_outcomes(records, expected={"variant": "prior"})
+    return records
 
 
 def timing(rs: list[dict]) -> dict:
@@ -62,24 +62,28 @@ def main() -> int:
 
     run_dir = ROOT / args.run_dir
     run = rows(run_dir / "outcomes.csv")
-    ref = {tuple(r[k] for k in KEY): r for r in rows(ROOT / args.reference)}
-    keys = [tuple(r[k] for k in KEY) for r in run]
-    n_frames = len({(r["region"], r["filename"]) for r in run})
+    ref = {key(r): r for r in rows(ROOT / args.reference)}
+    keys = [key(r) for r in run]
+    frames = {k[:2] for k in keys}
+    n_frames = len(frames)
+    expected = {(r, f, "prior", str(radius), str(draw)) for r, f in frames
+                for radius in (100, 300, 1000) for draw in range(3)}
     missing = [k for k in keys if k not in ref]
+    if missing:
+        raise ValueError(f"{len(missing)} attempt keys absent from the reference")
     checks = {
         "n_attempts": len(run), "n_frames": n_frames, "expected_frames": args.expect_frames,
         "expected_attempts": args.expect_frames * 9,
         "no_duplicate_keys": len(set(keys)) == len(keys),
         "all_keys_in_reference": not missing,
-        "config_sha256_matches_reference": {r["config_sha256"] for r in run} == {ref[k]["config_sha256"] for k in keys if k in ref},
+        "config_sha256_matches_reference": run[0]["config_sha256"] == ref[keys[0]]["config_sha256"],
+        "same_protocol": all(run[0][name] == ref[keys[0]][name] for name in ("prereg_sha256", "accept_rule")),
     }
-    checks["complete"] = checks["n_attempts"] == checks["expected_attempts"] and checks["n_frames"] == args.expect_frames
+    checks["complete"] = n_frames == args.expect_frames and set(keys) == expected
 
     diffs, pos = [], []
     for r, k in zip(run, keys):
-        p = ref.get(k)
-        if p is None:
-            continue
+        p = ref[k]
         same = r["outcome_primary"] == p["outcome_primary"]
         d_m = None
         if r["pred_lat"] and p["pred_lat"]:
@@ -98,22 +102,25 @@ def main() -> int:
         "outcome_criterion_pass": n_out_diff <= MAX_OUTCOME_DIFF_FRAC * len(run),
         "both_accepted": len(pos), "position_within_5m": pos_ok,
         "position_max_diff_m": round(max(pos), 3) if pos else None,
-        "position_criterion_pass": (pos_ok >= POS_FRAC * len(pos)) if pos else True,
+        "position_criterion_pass": (pos_ok >= POS_FRAC * len(pos)) if pos else None,
     })
     checks["agreement_pass"] = all(checks[c] for c in ("complete", "no_duplicate_keys", "all_keys_in_reference",
-                                                       "config_sha256_matches_reference", "outcome_criterion_pass",
+                                                       "config_sha256_matches_reference", "same_protocol", "outcome_criterion_pass",
                                                        "position_criterion_pass"))
 
     env = json.loads((run_dir / "env.json").read_text(encoding="utf-8")) if (run_dir / "env.json").is_file() else None
     tim = json.loads((run_dir / "timing.json").read_text(encoding="utf-8")) if (run_dir / "timing.json").is_file() else None
+    device = (env or {}).get("gpu") or "CPU"
+    bundle = ((env or {}).get("bundle_commit") or "unknown")[:7]
     summary = {"run_dir": args.run_dir, "checks": checks, "disagreements": diffs,
-               "timing_run": timing(run), "timing_pc_reference_same_keys": timing([ref[k] for k in keys if k in ref]),
+               "timing_run": timing(run), "timing_pc_reference_same_keys": timing([ref[k] for k in keys]),
                "env": env, "runner_timing": tim}
+    (ROOT / args.reports_dir).mkdir(parents=True, exist_ok=True)
     (ROOT / args.reports_dir / f"{args.name}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     t_run, t_pc = summary["timing_run"], summary["timing_pc_reference_same_keys"]
     md = [f"# {args.name} — Stage 10 benchmark vs PC reference", "",
-          f"Run `{args.run_dir}` ({env['gpu'] if env and env.get('gpu') else 'CPU'}; bundle `{env['bundle_commit'][:7] if env else '?'}`) "
+          f"Run `{args.run_dir}` ({device}, bundle `{bundle}`) "
           f"vs `{args.reference}` on the same attempt keys. Criteria frozen in `configs/stage10_benchmark.yaml`.", "",
           f"**Agreement: {'PASS' if checks['agreement_pass'] else 'FAIL'}**", "", "```json", json.dumps(checks, indent=2), "```", "",
           "## Timing (wall seconds)", "",
