@@ -69,6 +69,18 @@ class WorkflowGuards(unittest.TestCase):
         changed = [row | {"prereg_sha256": "d" * 64} for row in rows]
         self.assertEqual(self.report(rows, changed), 1)
 
+    def test_same_key_must_describe_the_same_prior(self):
+        rows = benchmark_fixture()[0]
+        precise = [rows[0] | {"center_lat": "1.000000004"}, *rows[1:]]
+        self.assertEqual(self.report(precise, rows), 0)
+        self.assertEqual(self.report(rows, precise), 0)
+        for field in ("center_lat", "center_lon", "offset_east_m", "offset_north_m"):
+            changed = [rows[0] | {field: "3"}, *rows[1:]]
+            with self.subTest(field=field):
+                self.assertEqual(self.report(rows, changed), 1)
+        distinct = [rows[0] | {"center_lat": "1.000000003"}, *rows[1:]]
+        self.assertEqual(self.report(precise, distinct), 1)
+
     def test_skipped_or_empty_suite_is_not_a_pass(self):
         for summary, error in (
             ("Ran 2 tests in 0.01s\n\nOK (skipped=1)", verify.Skip),

@@ -33,6 +33,18 @@ def rows(path: Path) -> list[dict]:
     return records
 
 
+def same_prior(a: dict, b: dict) -> bool:
+    # Offsets were recorded to the nearest millimetre. Legacy centres alone were rounded.
+    for field in ("offset_east_m", "offset_north_m"):
+        if float(a[field]) != float(b[field]):
+            return False
+    for field in ("center_lat", "center_lon"):
+        x, y = float(a[field]), float(b[field])
+        if x != y and x != round(y, 8) and y != round(x, 8):
+            return False
+    return True
+
+
 def timing(rs: list[dict]) -> dict:
     by_r = {}
     for R in sorted({int(r["radius_m"]) for r in rs}):
@@ -72,6 +84,7 @@ def main() -> int:
     if missing:
         raise ValueError(f"{len(missing)} attempt keys absent from the reference")
     checks = {
+        "same_priors": all(same_prior(row, ref[k]) for row, k in zip(run, keys)),
         "n_attempts": len(run), "n_frames": n_frames, "expected_frames": args.expect_frames,
         "expected_attempts": args.expect_frames * 9,
         "no_duplicate_keys": len(set(keys)) == len(keys),
@@ -105,7 +118,7 @@ def main() -> int:
         "position_criterion_pass": (pos_ok >= POS_FRAC * len(pos)) if pos else None,
     })
     checks["agreement_pass"] = all(checks[c] for c in ("complete", "no_duplicate_keys", "all_keys_in_reference",
-                                                       "config_sha256_matches_reference", "same_protocol", "outcome_criterion_pass",
+                                                       "same_priors", "config_sha256_matches_reference", "same_protocol", "outcome_criterion_pass",
                                                        "position_criterion_pass"))
 
     env = json.loads((run_dir / "env.json").read_text(encoding="utf-8")) if (run_dir / "env.json").is_file() else None
