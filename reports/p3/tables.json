@@ -1,0 +1,348 @@
+[
+  [
+    [
+      "Study",
+      "Inputs",
+      "Timing",
+      "Reference",
+      "Separation",
+      "Labels used",
+      "Output"
+    ],
+    [
+      "Li et al.",
+      "Reference patch",
+      "Pre-query",
+      "Simulated warps",
+      "Regional 80/20 split",
+      "Simulated source pairs",
+      "Match fraction"
+    ],
+    [
+      "Yang et al.",
+      "Reference image",
+      "Map preparation",
+      "Unverified",
+      "Unverified",
+      "Level masks",
+      "Matchability map"
+    ],
+    [
+      "Ye et al.",
+      "Query vehicles and map",
+      "Post-query",
+      "Refined poses",
+      "Across datasets",
+      "No local refit stated",
+      "Scale and fixes"
+    ],
+    [
+      "Günel (day)",
+      "Frames and true tiles",
+      "Trial matches",
+      "Benchmark track",
+      "10 flights",
+      "Known positions",
+      "Flight error"
+    ],
+    [
+      "Günel (night)",
+      "Paired map tile",
+      "Pre-match",
+      "Aligned pairs",
+      "One dataset",
+      "No labels to score",
+      "Fix ranking"
+    ],
+    [
+      "This study",
+      "Noisy prior and map",
+      "Pre-query",
+      "Checked projections",
+      "China to two Swiss sites",
+      "Zero target labels",
+      "Fix probability"
+    ]
+  ],
+  [
+    [
+      "Site",
+      "Trials",
+      "Rejected",
+      "Correct",
+      "Wrong",
+      "Mean p",
+      "Brier",
+      "Reduction"
+    ],
+    [
+      "Yverdon",
+      "225",
+      "220",
+      "2",
+      "3",
+      "0.6596",
+      "0.452895",
+      "-0.202895"
+    ],
+    [
+      "Vufflens",
+      "990",
+      "960",
+      "5",
+      "25",
+      "0.6701",
+      "0.466717",
+      "-0.216717"
+    ],
+    [
+      "Both",
+      "1,215",
+      "1,180",
+      "7",
+      "28",
+      "0.6648",
+      "0.459806",
+      "-0.209806"
+    ]
+  ],
+  [
+    [
+      "Group",
+      "Trials",
+      "Observed",
+      "Raw p",
+      "Cal. p",
+      "Raw loss",
+      "Cal. loss",
+      "AUROC"
+    ],
+    [
+      "G1",
+      "16,812",
+      "0.1977",
+      "0.6500",
+      "0.6383",
+      "0.3792",
+      "0.3438",
+      "0.7306"
+    ],
+    [
+      "G2",
+      "13,374",
+      "0.8732",
+      "0.4497",
+      "0.4022",
+      "0.3025",
+      "0.3420",
+      "0.4801"
+    ],
+    [
+      "G3",
+      "4,167",
+      "0.1797",
+      "0.5043",
+      "0.4934",
+      "0.2583",
+      "0.2465",
+      "0.5578"
+    ],
+    [
+      "G4",
+      "2,205",
+      "0.1497",
+      "0.3946",
+      "0.4271",
+      "0.1932",
+      "0.2055",
+      "0.5557"
+    ],
+    [
+      "G5",
+      "1,206",
+      "0.0066",
+      "0.2664",
+      "0.3364",
+      "0.0988",
+      "0.1267",
+      "0.5802"
+    ],
+    [
+      "G6",
+      "16,011",
+      "0.4845",
+      "0.4131",
+      "0.4642",
+      "0.2378",
+      "0.2336",
+      "0.6514"
+    ],
+    [
+      "G7",
+      "5,220",
+      "0.8900",
+      "0.3530",
+      "0.4175",
+      "0.4225",
+      "0.3338",
+      "0.4966"
+    ]
+  ],
+  [
+    [
+      "Population",
+      "Radius",
+      "Trials",
+      "Empty",
+      "Correct",
+      "Wrong",
+      "Rejected"
+    ],
+    [
+      "Original",
+      "Inside",
+      "51,782",
+      "227",
+      "26,151",
+      "766",
+      "24,865"
+    ],
+    [
+      "Original",
+      "Outside",
+      "8,014",
+      "113",
+      "2,347",
+      "131",
+      "5,536"
+    ],
+    [
+      "Original",
+      "All",
+      "59,796",
+      "340",
+      "28,498",
+      "897",
+      "30,401"
+    ],
+    [
+      "Retained",
+      "Inside",
+      "51,082",
+      "174",
+      "26,145",
+      "686",
+      "24,251"
+    ],
+    [
+      "Retained",
+      "Outside",
+      "7,913",
+      "101",
+      "2,347",
+      "125",
+      "5,441"
+    ],
+    [
+      "Retained",
+      "All",
+      "58,995",
+      "275",
+      "28,492",
+      "811",
+      "29,692"
+    ]
+  ],
+  [
+    [
+      "Region",
+      "Policy",
+      "Trials",
+      "Correct",
+      "Correct %",
+      "Wrong",
+      "Over 500 m",
+      "Precision %"
+    ],
+    [
+      "06",
+      "A0",
+      "3,006",
+      "336",
+      "11.2",
+      "122",
+      "26",
+      "73.36"
+    ],
+    [
+      "06",
+      "S1.33",
+      "3,006",
+      "1,300",
+      "43.2",
+      "223",
+      "0",
+      "85.36"
+    ],
+    [
+      "06",
+      "A1",
+      "3,006",
+      "1,321",
+      "43.9",
+      "236",
+      "7",
+      "84.84"
+    ],
+    [
+      "06 retained",
+      "A0",
+      "2,205",
+      "330",
+      "15.0",
+      "36",
+      "22",
+      "90.16"
+    ],
+    [
+      "06 retained",
+      "A1",
+      "2,205",
+      "1,320",
+      "59.9",
+      "13",
+      "4",
+      "99.02"
+    ],
+    [
+      "11",
+      "A0",
+      "5,220",
+      "4,646",
+      "89.0",
+      "65",
+      "13",
+      "98.62"
+    ],
+    [
+      "11",
+      "A1",
+      "5,220",
+      "3,805",
+      "72.9",
+      "54",
+      "12",
+      "98.60"
+    ],
+    [
+      "11",
+      "A2",
+      "5,220",
+      "4,641",
+      "88.9",
+      "77",
+      "13",
+      "98.37"
+    ]
+  ]
+]

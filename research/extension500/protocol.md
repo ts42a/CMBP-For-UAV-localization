@@ -1,0 +1,17 @@
+# RootSIFT extension protocol, 27 December 2026
+
+This additional development experiment was specified locally after the initial 48-photo comparison and previous DINOv2 results were known. It does not amend the original evaluation. The study uses no Swiss photographs or reserved flights. Local checksums provide integrity checks without external timestamping.
+
+## Selection and exclusions
+
+Use exactly 100 additional photographs in each of regions 01, 05, 08, 10 and 11 (G1, G3, G6, G5 and G7 in that order). These are five convenience groups with suitable single rasters. Remove historical pilots. Recreate the initial three regions' 16-photo subsets with the original SHA-256 ordering of UTF-8 `second-matcher-v1|RR|filename` and verify the complete selection digest. Remove those 48 photographs. Rank the remainder in each region by ascending SHA-256 of UTF-8 `second-matcher-extension-v1|RR|filename`, breaking ties by filename. Use the first 100. Verify image, raster, manifest and geographic metadata hashes. Use nine historical priors per photo, including empty windows, for exactly 4,500 attempts. Never substitute a photograph. Stop on missing inputs.
+
+## Locked procedure
+
+Use the [initial RootSIFT matcher](../second_matcher/protocol.md) unchanged. The extensions retain the prior seed 20260927, radii 100, 300 and 1,000 m, three offsets each, 1,024 pixel tiles, stride 512, grayscale RootSIFT, distance ratio below 0.80, similarity transform with RANSAC seed 20261226, and the original geometric acceptance tests. The original prediction protocol for M1 texture remains fixed. Record the protocol, matcher, scorer and sample digests before any real query matching. Execute independent photographs concurrently with one OpenCV thread per query. Require positive, empty and blank controls. Seal all estimates before reading the reference predictions and outcomes for scoring. Check the complete key sequence, prior centres, tile counts and DINOv2 outcome identities. No parameter tuning or post hoc exclusions.
+
+## Estimation
+
+A correct accept is an accepted fix within 100 m of the recorded image centre using WGS84 geodesic distance. Report accepted, correct and incorrect counts, rejection reasons, numbers of photos with any accept or success and the paired correctness table. Evaluate the same DINOv2-trained M1_texture group-held-out probability against both sets of outcomes. Report both correct-accept proportions, both Brier reductions relative to a constant probability 0.5 (0.25 minus mean squared error), and their paired changes (RootSIFT minus DINOv2). Report all five regions, the equal-region average and each leave-one-region-out average for this extension alone. Do not combine with the original 48 photographs.
+
+Resample each region's photographs with replacement, preserving all nine attempts and both matchers per photograph. Use NumPy default_rng(20261227), integer indices from 0 through 99 in one array of shape (10000, 5, 100) in region and selection order. Use the 2.5th and 97.5th percentiles with linear interpolation for each region and the equal-region mean. Hold fitted forecasts fixed. Omission averages are influence checks. Intervals condition on these five groups, omit spatial dependence and do not measure uncertainty across new sites. An unchanged forecast trained for DINOv2 cannot identify the effect of the matcher alone. No claims about Swiss failure, flight safety or a separately trained RootSIFT model follow from this experiment.

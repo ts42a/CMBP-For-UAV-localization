@@ -1,0 +1,213 @@
+{
+  "changed_fresh_sha256_by_record": {
+    "112": "aba5ec33c19e2cf8c0c6e03a6f354539e037df90b00b991b8b6926978956133b",
+    "113": "9a2a5bb1ae567b239a9011e16916f22d2344f896acef69959c05acc7a972750b",
+    "131": "9a871d18b29ac6eec574b83b7acee77e915359c1285f42d7113eed0ff632aa7b",
+    "161": "88857664eaf24d79fcc72b2bb5b5359d8dd48698a6e92160e954502a94c710d0",
+    "176": "033a912c07b0e51517eef0a8c23746258ff592ef68b41818808d97cd02e4c03c",
+    "35": "8b83c9f6c2e9374a54d32980e01ec4e9628f6e28401e9c0dc6d2d3dcfe997043",
+    "37": "c5543fccdf38f3136964e9569d33f063b854fd05bc0117502781522896c5f2dc",
+    "47": "27e5dccac4a5cc52a9809a49edbdf5842ba4d217bb195298eb6d5f55d462dfc1",
+    "58": "7b1fa754a4a7a70733ae3e6e7d2ceae0a9fc732afaacee0eb117599b44b02450",
+    "64": "94564a17bdfe5f341b8b9a7f45d7c737952ee8087401d53ef267175df6a1124b",
+    "71": "c92fce0c436e5483da61e71c0be502b7bf9de93fbfc709e8379eac3c3ebee091",
+    "8": "1494f1668e60b15c0318d37e66ecddcc6d76f4aaca16fb53c6daa5dda833da2f"
+  },
+  "comparison_counts": {
+    "byte-identical": 168,
+    "same cohort, new prediction manifest digest": 1,
+    "same contrasts, new absolute input path": 1,
+    "same fields except execution times": 1,
+    "same scientific inputs, new provenance": 6,
+    "same values, new manifest digests": 1,
+    "same values, new paired-source digest": 1,
+    "same windows, new timings": 1
+  },
+  "group_intervals": {
+    "G1": {
+      "accepted_correct": 3324,
+      "attempts": 16812,
+      "blocks": 147,
+      "brier": 0.3437937105,
+      "brier_ci95": [
+        0.3261624515,
+        0.360572432
+      ],
+      "frames": 1868,
+      "observed": 0.1977159172,
+      "observed_ci95": [
+        0.1648793151,
+        0.2314382864
+      ],
+      "positive_blocks": 104
+    },
+    "G2": {
+      "accepted_correct": 11678,
+      "attempts": 13374,
+      "blocks": 153,
+      "brier": 0.3420092622,
+      "brier_ci95": [
+        0.3325455972,
+        0.3518295918
+      ],
+      "frames": 1486,
+      "observed": 0.8731867803,
+      "observed_ci95": [
+        0.8546488561,
+        0.8919477548
+      ],
+      "positive_blocks": 153
+    },
+    "G3": {
+      "accepted_correct": 749,
+      "attempts": 4167,
+      "blocks": 29,
+      "brier": 0.2465055179,
+      "brier_ci95": [
+        0.2388938475,
+        0.254145046
+      ],
+      "frames": 463,
+      "observed": 0.1797456204,
+      "observed_ci95": [
+        0.1176996518,
+        0.2427867302
+      ],
+      "positive_blocks": 22
+    },
+    "G4": {
+      "accepted_correct": 330,
+      "attempts": 2205,
+      "blocks": 16,
+      "brier": 0.2054569532,
+      "brier_ci95": [
+        0.190739027,
+        0.2191693612
+      ],
+      "frames": 245,
+      "observed": 0.1496598639,
+      "observed_ci95": [
+        0.09489927686,
+        0.2066783715
+      ],
+      "positive_blocks": 16
+    },
+    "G5": {
+      "accepted_correct": 8,
+      "attempts": 1206,
+      "blocks": 9,
+      "brier": 0.1266512057,
+      "brier_ci95": [
+        0.09982102025,
+        0.1534333306
+      ],
+      "frames": 134,
+      "observed": 0.006633499171,
+      "observed_ci95": [
+        0.0,
+        0.02067183463
+      ],
+      "positive_blocks": 1
+    },
+    "G6": {
+      "accepted_correct": 7757,
+      "attempts": 16011,
+      "blocks": 166,
+      "brier": 0.2336045305,
+      "brier_ci95": [
+        0.2250805658,
+        0.2416394901
+      ],
+      "frames": 1779,
+      "observed": 0.4844794204,
+      "observed_ci95": [
+        0.4392732653,
+        0.5348736573
+      ],
+      "positive_blocks": 139
+    },
+    "G7": {
+      "accepted_correct": 4646,
+      "attempts": 5220,
+      "blocks": 76,
+      "brier": 0.3337785334,
+      "brier_ci95": [
+        0.3176444429,
+        0.3492536869
+      ],
+      "frames": 580,
+      "observed": 0.8900383142,
+      "observed_ci95": [
+        0.8624417883,
+        0.916236964
+      ],
+      "positive_blocks": 76
+    }
+  },
+  "half_budget_texture_minus_geometry": {
+    "final_delta": 0.004413942087487973,
+    "max_leave_one_out": 0.011480290493325959,
+    "min_leave_one_out": -0.003841994204299167,
+    "wrong_delta": 0.00020781628257632165,
+    "wrong_upper95": 0.003143558063547329
+  },
+  "jobs_passed": 45,
+  "reference_registry_sha256": "bfe201455ee5c55e8a3670b1892dc990fe1b649787201bbc7f87cf76555cb852",
+  "region_06_A1_minus_A0": {
+    "original": {
+      "correct_delta": 0.3276779773785762,
+      "correct_level": 0.96,
+      "correct_lower": 0.19692863636752872,
+      "correct_upper": 0.4550827415539913,
+      "wrong_delta": 0.03792415169660678,
+      "wrong_one_sided_level": 0.98,
+      "wrong_one_sided_upper": 0.08393285302106972
+    },
+    "quarantine": {
+      "correct_delta": 0.4489795918367347,
+      "correct_level": 0.96,
+      "correct_lower": 0.33208489464740354,
+      "correct_upper": 0.5671957669160805,
+      "wrong_delta": -0.010430839002267574,
+      "wrong_one_sided_level": 0.98,
+      "wrong_one_sided_upper": 0.0036231876014311565
+    }
+  },
+  "replay_receipt_sha256": "7a9c67b5712d7a19396b36488d79bfedff5cee18f020da4ab8abe1bcbff81aa8",
+  "replay_registry_sha256": "7d6c7d027cf9bcf34af3c1891eb60aadd68e221377261a1846be77854a77f4b0",
+  "scope": "Frozen evidence replay only",
+  "source_commit": "3c8995a407da0cb734ac59f854f5e9cdcbb0aec8",
+  "swiss": {
+    "equal_site": {
+      "accepted": 35,
+      "accepted_correct": 7,
+      "attempts": 1215,
+      "comparator_brier": 0.25,
+      "photos": 135,
+      "point_contrast": -0.20980600843952896,
+      "texture_brier": 0.45980600843952896
+    },
+    "vufflens": {
+      "accepted": 30,
+      "accepted_correct": 5,
+      "attempts": 990,
+      "comparator_brier": 0.25,
+      "photos": 110,
+      "point_contrast": -0.21671681286980488,
+      "texture_brier": 0.4667168128698049
+    },
+    "yverdon": {
+      "accepted": 5,
+      "accepted_correct": 2,
+      "attempts": 225,
+      "comparator_brier": 0.25,
+      "photos": 25,
+      "point_contrast": -0.20289520400925304,
+      "texture_brier": 0.45289520400925304
+    }
+  },
+  "test_counts": {
+    "scoring-tests": 6,
+    "tests": 623
+  }
+}

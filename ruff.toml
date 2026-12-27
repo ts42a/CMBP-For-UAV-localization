@@ -1,0 +1,5 @@
+target-version = "py314"
+
+[lint]
+# Check correctness across both the preserved historical runners and current pipeline.
+select = ["E9", "F"]

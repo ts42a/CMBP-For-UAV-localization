@@ -1,0 +1,59 @@
+{
+  "scope": "superseded historical audit",
+  "exposure": {
+    "eval": 3203,
+    "future_in_pool": 1389,
+    "future_in_every_draw": 1389,
+    "cross_region_within_300m": 22,
+    "budget": 20,
+    "draws": 200,
+    "archived_split_sha256": "0de1f909db7cecf550fda816faca874a1d518011a133c105870d0e92d5c5e5a0"
+  },
+  "primary": {
+    "archived_rule": "G1",
+    "verified_prospective": false,
+    "contrasts": {
+      "RI-SO": {
+        "original": [
+          -0.1201479543028054,
+          -0.1346684089017343,
+          -0.1063886337920363
+        ],
+        "replayed": [
+          -0.12014795430280542,
+          -0.13466840890173432,
+          -0.10638863379203634
+        ],
+        "logloss": -0.2727344763728964
+      },
+      "RI-TF": {
+        "original": [
+          -0.0063100817430719,
+          -0.0087892997513432,
+          -0.0039110382765587
+        ],
+        "replayed": [
+          -0.0063100817430719065,
+          -0.008789299751343278,
+          -0.0039110382765587355
+        ],
+        "logloss": -0.019207061075475207
+      }
+    },
+    "original_failures": 53,
+    "replayed_failures": 53,
+    "max_abs_brier_difference": 5.551115123125783e-16
+  },
+  "reviewer": {
+    "false": {
+      "geometry": 0.14162868655568916,
+      "texture": 0.13700050757057222,
+      "delta": -0.004628178985116943
+    },
+    "true": {
+      "geometry": 0.15183922353957333,
+      "texture": 0.14425585866771223,
+      "delta": -0.007583364871861074
+    }
+  }
+}

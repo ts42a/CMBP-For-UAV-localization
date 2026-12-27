@@ -1,0 +1,87 @@
+{
+  "checked_utc": "2026-12-21T05:33:32.017834+00:00",
+  "scope": "Local manuscript and aggregate supplement. Author sign-off pending. No upload or submission.",
+  "delivery_sha256": {
+    "UAV_Localization_Transfer.docx": "ae710a908c17966cb4b7c17b5138a42cc43a3dbe285f5b9c5948e3c7b381c481",
+    "UAV_Localization_Transfer.pdf": "8d08c588230bfc6fa8e8092ec40392793f28b5587b3148a710724c8afb5c7cd0",
+    "UAV_Study_Supplement_dfbbb14f1e55403f.zip": "dfbbb14f1e55403f5bdf30374373b92e49c9ae772304552fc22a12b5a14dbf68"
+  },
+  "article": {
+    "tables": 5,
+    "cells": 266,
+    "equations": 6,
+    "references": 19,
+    "figures": {
+      "groups": "2c7856f209af3b6ce3e4f24f8aa4a3d6beb43f913444b5ef739c39a424ef3d65",
+      "timing": "f1edec9d0ea82ce77289d1f101bbe029dd94133599bfde9306b8965b9d454f25",
+      "transfer": "e8a027e59a1d8b4ebb2821a6508b82b211b216ddc83b8afd203eadd7bb575bee",
+      "reliability": "419f84733a66b7d5e607a1dfd632ef0ee6106fdb148154836de9354fb67aebd2",
+      "cases": "93e296553870058907e46bcda2cc19d23f92bf489c202c3f6f4d1fc8141bccb7",
+      "navigation": "29e5ab291fa2e21116e207a188eac59874e2386784b9bea04e207737ef4fd58d"
+    },
+    "docx_sha256": "ae710a908c17966cb4b7c17b5138a42cc43a3dbe285f5b9c5948e3c7b381c481"
+  },
+  "pdf": {
+    "table_extractor": "pdfplumber 0.11.9",
+    "cells_equal": 266,
+    "tables": 5,
+    "links_matching_sources": 19,
+    "figures": 6,
+    "render_dpi": 88,
+    "all_pages_inspected": true,
+    "matching_rebuilt_page_sha256": {
+      "page-1.png": "7cf12dc8f11e33876d3dc1bd3ddf3271074d922996e07f9e4d7917e391e38a54",
+      "page-2.png": "9215affa6c79bf30fb13c2ff2f785b5f939c4c7345f85d6d1c1c3dca30fd8578",
+      "page-3.png": "f8f2b8c91911ced66af3f3842dc149887faa582318b804f43ac74c0e8fca2f95",
+      "page-4.png": "c23ed622d2147714e93c9ef494664b1bf54652a084fb100943e8ecffcbf214c2",
+      "page-5.png": "dba680e7229bafdea026cb3b8120fdfaae2468e9fe0387bd69e922fcefd9ffb6",
+      "page-6.png": "09fb0057ec0aec2c5ad695f2f106bf512d1046233a4d13e59c46aa7bd8afa181",
+      "page-7.png": "ffe3b7ccd885c7ee4ea9cb1b60a35875ffb472e282a2ac5b7e6a14450c5c5530",
+      "page-8.png": "0a14703750a43ea3298ae1b0a08652ab06622439e13c2a31341fa87d556a2c7a",
+      "page-9.png": "41b2f55ab0ebe9cccb4fd84f3b903a8c521061781009bf39a6d81c91a2a66bee",
+      "page-10.png": "cc0df1a509bdefd0f37bb7b3d196f7a506aadadaabcbf8f8709314afa8bfa258",
+      "page-11.png": "2ceafeca031e869120793de63e00a31dc1f7c89a4ac2da744af141b57f3703ef",
+      "page-12.png": "820fa8bdb4b18cb43036a5a71904f62f94c8169d6555c98d8dcc5602ad5049a6",
+      "page-13.png": "85b2096f0acd85a638e4838f4920ca5ff3994b414f802bfeeb97a794a7a20420",
+      "page-14.png": "e2dbd071c1ff555d5af3d66f2f1f655f94bcd90dc924dd38b9290d71bff3d91b",
+      "page-15.png": "2cffebd440ff0b17839479e3139c9cdde89e870a078db86ef29e13d91a998a8b",
+      "page-16.png": "77e97519157fc984637eaa275941ca9051c910d2f873344b441be2e5b34af391"
+    }
+  },
+  "aggregate_rebuild": {
+    "input": "Fresh extraction of delivered supplement",
+    "ordered_entries_excluding_manifest": 468,
+    "identical_zip": true,
+    "identical_docx": true,
+    "identical_rendered_pages": 16,
+    "identical_figure_files": 6,
+    "pdf_metadata_expected_to_vary": true
+  },
+  "private_replay": {
+    "receipt_sha256": "5b8e94f10b7f991e1042dda49b4121ccb0f843b48c203bdb231cc90172feebd5",
+    "comparisons": {
+      "byte-identical": 168,
+      "same cohort, new prediction manifest digest": 1,
+      "same contrasts, new absolute input path": 1,
+      "same fields except execution times": 1,
+      "same scientific inputs, new provenance": 6,
+      "same values, new manifest digests": 1,
+      "same values, new paired-source digest": 1,
+      "same windows, new timings": 1
+    },
+    "inference_repeated_in_switzerland": false
+  },
+  "tests": {
+    "release-suite": {
+      "passed": 631,
+      "skipped": 0
+    },
+    "extra-suite": {
+      "passed": 6,
+      "skipped": 0
+    }
+  },
+  "independent_scientific_review_sha256": "54a8dca61576c2e5c41283bebab26e23af1f1677c388ea92ed88ba844a778a83",
+  "editorial_review_sha256": "f0ead1098a934d9785591233c9a105dec2b4c735489d10bd8edcabb3b65fa063",
+  "independent_release_review_sha256": "2d8908d61e4e5dc80c89ccab3e9d17eb45fb2796b45c3fe315003aba827bd6d8"
+}

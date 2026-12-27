@@ -1,0 +1,16 @@
+{
+  "fixes_started": false,
+  "forecasts": {
+    "completed_utc": "2026-12-20T21:09:53.194963Z",
+    "count": 1215,
+    "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+    "p0_lock_sha256": "1cf658f72d1dc8e5c25e87f68b666c71c2ff116615f74577803282471aa1f4e7",
+    "sha256": "af11b7fa85b4a9ff3e1e5a05d0066fc40c58a1dd690d763021576536ce60e610"
+  },
+  "forecasts_start": {
+    "forecasts_sha256": null,
+    "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+    "started_utc": "2026-12-20T21:09:40.301871Z"
+  },
+  "verified_utc": "2026-12-20T21:10:03.469847Z"
+}

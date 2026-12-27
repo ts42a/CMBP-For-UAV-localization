@@ -1,0 +1,9 @@
+# Additional geospatial dependencies, separate from existing localization pins.
+rasterio==1.5.2
+affine==3.0.1
+attrs==26.1.0
+certifi==2026.11.20
+click==8.5.1
+click-plugins==1.1.1.2
+cligj==0.7.2
+pyparsing==3.3.4

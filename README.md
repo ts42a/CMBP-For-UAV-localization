@@ -1,0 +1,53 @@
+# Can a map predict whether a UAV will localize successfully?
+
+A logistic forecast based on map texture and search geometry overestimated success at two Swiss surveys. It assigned mean probabilities of 0.660 and 0.670. The frozen DINOv2 localizer accepted 35 of 1,215 attempts. Seven were within 100 m of the projected image centre, all on two photographs. The constant forecast of 0.5 had lower mean Brier loss on every one of the 135 photographs when averaged over its nine priors. The constant also greatly overestimated success.
+
+## Swiss transfer and error bars
+
+| Survey | Successes / attempts | Model loss | Reduction from 0.25 | Conditional 95% range for reduction |
+|---|---:|---:|---:|---:|
+| Yverdon | 2 / 225 | 0.452895 | −0.202895 | −0.212319 to −0.192400 |
+| Vufflens | 5 / 990 | 0.466717 | −0.216717 | −0.220464 to −0.212652 |
+| Total counts with equally weighted surveys | 7 / 1,215 | 0.459806 | −0.209806 | −0.214974 to −0.204211 |
+
+[The primary analysis](reports/p1/evaluation.md) used sealed predictions and outcomes. The [post hoc error bars](research/swiss_sensitivity/README.md) resample whole photographs 10,000 times within each site. They ignore possible dependence between nearby photographs. Two deliberately selected surveys with later aerial maps cannot establish variation across new sites or performance in flight. Neither site remains untouched.
+
+[The label sensitivity calculation](research/README.md) shows that even counting all accepted fixes as correct cannot reverse the comparison. Replacing each forecast with the mean for its site preserves 90.44% of the excess loss. [Independent numerical review](research/independent.md) covers these calculations and [the decision analysis](research/utility.md).
+
+## Changing the matcher in development
+
+[The initial comparison](research/second_matcher/README.md) used 48 Chinese photographs. RootSIFT accepted fixes only in region 11. Omitting region 01 changed its average Brier reduction from −0.101485 to +0.000287. We kept the [500 additional photographs](research/extension500/README.md) separate from that first sample.
+
+Across 4,500 additional attempts in five groups, DINOv2 returned 1,639 correct fixes and RootSIFT returned 349. Region 11 supplied 315 of the 349 RootSIFT fixes. The learned forecast lost to the constant on average with both matchers. Mean Brier reductions were −0.01239 for DINOv2 and −0.02937 for RootSIFT. Three of the five groups favoured the learned forecast with both matchers. Omitting region 01 reversed both averages to +0.01554 and +0.03943, respectively.
+
+The probabilities in both comparisons were fitted to DINOv2 outcomes with the target group held out. Both the search and the acceptance rules changed. The comparisons cannot isolate the cause of the Swiss failure. No Swiss images or reserve flights were used for these checks.
+
+## Reproduction
+
+The [frozen replay](research/replay/README.md) passed 45 jobs and 180 comparisons. Twelve comparisons allowed recorded differences in timing, location of files or provenance. The [fresh Mac analysis](research/mac/final_run/README.md) reproduced 59,868 attempts across 6,652 Chinese development photographs. Excluding 97 pilot photographs left 58,995 attempts for scoring. Both predictor refits reproduced the archived prediction and fold metric tables byte for byte. The six earlier checks that require missing pilot and regional GPU files remain unresolved.
+
+Use Python 3.10 or newer and a clean Git checkout. The following checks use the standard library. The first rebuilds Tables 1–5. The two matcher commands print Tables 6 and 7. The study environment is required for image processing, controlled resampling and rendering.
+
+```sh
+python3 -B study.py check
+python3 -B research/swiss_sensitivity/audit.py
+python3 -B research/second_matcher/table.py
+python3 -B research/extension500/table.py
+python3 -B research/mac/final_run/audit.py
+python3 -B research/check_distribution.py
+```
+
+See the [verification record](research/verification.md) for the scope of each test, the [Swiss analysis](research/swiss_sensitivity/README.md) for instructions to draw Figure 4 and the [controlled replay](reports/p3/reproduction.md) for the original workflow.
+
+| Stage | Evidence |
+|---|---|
+| P0 | [Development audit](reports/p0/README.md) and [Swiss reference checks](reports/p0_next/README.md). We excluded 92 disputed photos from flight 06. Flights 14 and 21 remain closed. |
+| P1 | [Transfer evaluation](reports/p1/README.md), [frozen procedure](reports/p1/procedure.md) and [development decisions](reports/p1/dev_navigation.md). The historical early-label split included future observations. |
+| P2 | [Crop, map and label controls](reports/p2/README.md). Label delivery was simulated. Absolute Chinese survey accuracy and image footprints remain unverified. |
+| P3 | [Study record](reports/p3/README.md), [cohorts](reports/p3/cohorts.md), [custody](reports/p3/custody.md) and [numerical review](reports/p3/independent.md). |
+
+## What this repository contains
+
+The public release contains source, protocols and aggregate evidence. Earlier commits retain selected source code and configurations only. Five historical tags point to these filtered revisions. Original commit identifiers inside frozen receipts refer to the controlled archive. Historical instructions and relative links can require restricted records.
+
+Do not merge or push an older clone into this history. Use a fresh clone. The [distribution record](research/distribution.md) and [data statement](DATA_STATEMENT.md) describe the restrictions. Keep the full archive, manuscript drafts, source imagery, individual location records and private evaluation files outside this repository.

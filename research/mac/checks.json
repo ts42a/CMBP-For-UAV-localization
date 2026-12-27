@@ -1,0 +1,67 @@
+{
+  "historical_v3_comparison": {
+    "same_primary_labels": 900,
+    "same_input_bytes": false,
+    "same_prediction_bytes": false,
+    "max_prediction_delta_by_model": {
+      "M0_constant": 0.0,
+      "M1_texture": 1.795230630818878e-13,
+      "M2_dino": 7.77749207325762e-06,
+      "M3_dino_distinct": 1.2360902427011045e-05
+    },
+    "macro_brier_change": {
+      "M0_constant|raw": 0.0,
+      "M1_texture|raw": 4.440892098500626e-16,
+      "M1_texture|cal_v1_registered": -3.774758283725532e-15,
+      "M1_texture|cal_v2_fe": 3.146927163300006e-13,
+      "M2_dino|raw": -4.3937776972313713e-08,
+      "M2_dino|cal_v1_registered": -1.3058824632761201e-08,
+      "M2_dino|cal_v2_fe": -8.089161546154244e-08,
+      "M3_dino_distinct|raw": 3.1115099607958996e-08,
+      "M3_dino_distinct|cal_v1_registered": 6.25109390917089e-08,
+      "M3_dino_distinct|cal_v2_fe": 1.4990644225942873e-08
+    }
+  },
+  "v3": {
+    "distinct_predictions": 3600,
+    "leakage_macro_auroc": 0.5056084545964195,
+    "leakage_pass": true,
+    "raw_fold_n_brier_auc": true,
+    "headline_attempts": 900,
+    "registered_prediction_rows": 3600,
+    "same_registered_predictions_across_mac_protocols": true,
+    "prediction_sha256": "c5e7e36c0e964a21a2f4dcc83e0eb4f8402ec5a248f9d0109e0489311f42f27f"
+  },
+  "v4": {
+    "distinct_predictions": 3600,
+    "leakage_macro_auroc": 0.5012706030350673,
+    "leakage_pass": true,
+    "raw_fold_n_brier_auc": true,
+    "headline_attempts": 450,
+    "registered_prediction_rows": 3600,
+    "same_registered_predictions_across_mac_protocols": true,
+    "prediction_sha256": "f8414bfe65bc7bdb6a3f1079021e41420e7b93d355f979171f3823a8b06196f3"
+  },
+  "v5": {
+    "distinct_predictions": 5400,
+    "leakage_macro_auroc": 0.5056084545964195,
+    "leakage_pass": true,
+    "raw_fold_n_brier_auc": true,
+    "headline_attempts": 900,
+    "registered_prediction_rows": 3600,
+    "same_registered_predictions_across_mac_protocols": true,
+    "prediction_sha256": "7d1c28be50a473e0582c7d5b09c5766122302bb57986e4d043553dd40fa60f5f"
+  },
+  "source": {
+    "scope": "Mac feature subset for functional checks, distinct from the frozen GPU pilot",
+    "n_rows": 900,
+    "parent_manifest_sha256": "3571ae0cf7b85362529fc118c668f5868439ca30a9fda05ca538a0e41b883fbf",
+    "protocol_sha256": "90efed076da2a50e8d8dfe30354315c3c4cf87c3705bcb8b32338c38e496baec",
+    "public_reference_sha256": "381eeb513d3ba5ee3b014cfab869217bbc42f00087382d35147615cb45329dcc",
+    "full_mac_grid": 60696,
+    "pilot_primary_disagreements": 0,
+    "features_csv_sha256": "c37a9ca18e91fff1347cb898832710e04e97ccf81d4913038bce3b039fd95b5f",
+    "embeddings_npz_sha256": "7ba6ea7d09c3119b8149306bca63275ae6675a56eb6a8f2ff2d51cf1423aaf8c"
+  },
+  "scope": "Development Mac pilot function checks only. These do not recover the missing historical GPU artifacts or their positions."
+}

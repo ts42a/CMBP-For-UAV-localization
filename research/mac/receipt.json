@@ -1,0 +1,35 @@
+{
+  "source_manifest_sha256": "59e4cd7ddf5fd85698339c42260620b49ef6cdfa5694dc4fc3445d774b97f8cb",
+  "source_files_verified": 334,
+  "original_verifier": {
+    "env": "PASS",
+    "frozen_config": "PASS",
+    "frozen": "SKIP",
+    "splits": "PASS",
+    "contracts": "PASS",
+    "full_labels": "SKIP",
+    "predictor": "SKIP",
+    "predictor_v4": "SKIP",
+    "predictor_v5": "SKIP",
+    "labels": "SKIP"
+  },
+  "original_checks_complete": false,
+  "tests_passed": 631,
+  "tests_skipped": 0,
+  "fresh_mac_benchmark": {
+    "attempts_per_run": 180,
+    "independent_runs": 2,
+    "primary_label_disagreements": 0,
+    "repeat_outcome_disagreements": 0,
+    "both_accepted": 105,
+    "repeat_positions_within_5m": 105,
+    "repeat_position_max_difference_m": 1.164581668081912e-10,
+    "threads": 6
+  },
+  "retained_mac_scientific_field_disagreements": 0,
+  "historical_gpu_position_agreement": "unknown",
+  "aggregate_sha256": {
+    "checks.json": "284b229ac056257bb6ecab74923c70b10571bbf1dd9666a9480eff8c1818e8e3",
+    "geometry.json": "b3d99b5f1234fcd3ff1fff8189d3317e6c1f56571edb219e4b254046dd0ac33f"
+  }
+}

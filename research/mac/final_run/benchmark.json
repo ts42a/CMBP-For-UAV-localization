@@ -1,0 +1,35 @@
+{
+  "attempts_per_run": 180,
+  "backend": "mac-cpu",
+  "both_accepted": 105,
+  "checked_utc": "2026-12-26T02:26:48.613653+00:00",
+  "execution_addendum_sha256": "30fd5d3e18430689ae506384d63ad2bea747f69bc0d7600ed9a5e11026d37a39",
+  "historical_position_agreement": "not established; private historical positions unavailable",
+  "independent_runs": 2,
+  "pass": true,
+  "primary_label_disagreements": 0,
+  "receipt_sha256": "c677a4c0f307bab3fbe5e9e3a448bfafddc115cef5323ff1ad3ceaaf900a76df",
+  "repeat_outcome_disagreements": 0,
+  "repeat_position_max_difference_m": 1.164581668081912e-10,
+  "repeat_positions_within_5m": 105,
+  "runs": {
+    "first": {
+      "counts": {
+        "accepted_correct": 96,
+        "accepted_incorrect": 9,
+        "rejected": 75
+      },
+      "outcomes_sha256": "bdd8395f65c736ff4d4fcc6c2064f2e8cc11c054779508937796b3cc80adc5f0"
+    },
+    "repeat": {
+      "counts": {
+        "accepted_correct": 96,
+        "accepted_incorrect": 9,
+        "rejected": 75
+      },
+      "outcomes_sha256": "146bac04586469e9615d296dd0959d3117ede1d377b25292f752f341f2b575d3"
+    }
+  },
+  "threads": 6,
+  "validation_scope": "public primary labels and independent Mac CPU repeatability"
+}

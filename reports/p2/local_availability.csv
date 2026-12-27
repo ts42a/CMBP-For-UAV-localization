@@ -1,0 +1,127 @@
+source,group,mode,area,photos,status
+p1,G1,later_flight,all,1061,scored
+p1,G1,later_flight,screened_apart,1061,scored
+p1,G1,later_flight,possible_overlap,0,no photos
+p1,G1,continuation,all,1745,scored
+p1,G1,continuation,screened_apart,1061,scored
+p1,G1,continuation,possible_overlap,684,scored
+p1,G1,same_flight,all,684,scored
+p1,G1,same_flight,screened_apart,0,no photos
+p1,G1,same_flight,possible_overlap,684,scored
+earlier,G1,later_flight,all,1061,scored
+earlier,G1,later_flight,screened_apart,1061,scored
+earlier,G1,later_flight,possible_overlap,0,no photos
+earlier,G1,continuation,all,1745,scored
+earlier,G1,continuation,screened_apart,1061,scored
+earlier,G1,continuation,possible_overlap,684,scored
+earlier,G1,same_flight,all,684,scored
+earlier,G1,same_flight,screened_apart,0,no photos
+earlier,G1,same_flight,possible_overlap,684,scored
+p1,G2,later_flight,all,728,scored
+p1,G2,later_flight,screened_apart,728,scored
+p1,G2,later_flight,possible_overlap,0,no photos
+p1,G2,continuation,all,1378,scored
+p1,G2,continuation,screened_apart,753,scored
+p1,G2,continuation,possible_overlap,625,scored
+p1,G2,same_flight,all,650,scored
+p1,G2,same_flight,screened_apart,25,scored
+p1,G2,same_flight,possible_overlap,625,scored
+earlier,G2,later_flight,all,728,scored
+earlier,G2,later_flight,screened_apart,728,scored
+earlier,G2,later_flight,possible_overlap,0,no photos
+earlier,G2,continuation,all,1378,scored
+earlier,G2,continuation,screened_apart,753,scored
+earlier,G2,continuation,possible_overlap,625,scored
+earlier,G2,same_flight,all,650,scored
+earlier,G2,same_flight,screened_apart,25,scored
+earlier,G2,same_flight,possible_overlap,625,scored
+p1,G3,later_flight,all,0,no photos
+p1,G3,later_flight,screened_apart,0,no photos
+p1,G3,later_flight,possible_overlap,0,no photos
+p1,G3,continuation,all,357,scored
+p1,G3,continuation,screened_apart,0,no photos
+p1,G3,continuation,possible_overlap,357,scored
+p1,G3,same_flight,all,357,scored
+p1,G3,same_flight,screened_apart,0,no photos
+p1,G3,same_flight,possible_overlap,357,scored
+earlier,G3,later_flight,all,0,insufficient sources
+earlier,G3,later_flight,screened_apart,0,insufficient sources
+earlier,G3,later_flight,possible_overlap,0,insufficient sources
+earlier,G3,continuation,all,357,insufficient sources
+earlier,G3,continuation,screened_apart,0,insufficient sources
+earlier,G3,continuation,possible_overlap,357,insufficient sources
+earlier,G3,same_flight,all,357,insufficient sources
+earlier,G3,same_flight,screened_apart,0,insufficient sources
+earlier,G3,same_flight,possible_overlap,357,insufficient sources
+p1,G4,later_flight,all,0,no photos
+p1,G4,later_flight,screened_apart,0,no photos
+p1,G4,later_flight,possible_overlap,0,no photos
+p1,G4,continuation,all,152,scored
+p1,G4,continuation,screened_apart,0,no photos
+p1,G4,continuation,possible_overlap,152,scored
+p1,G4,same_flight,all,152,scored
+p1,G4,same_flight,screened_apart,0,no photos
+p1,G4,same_flight,possible_overlap,152,scored
+earlier,G4,later_flight,all,0,no photos
+earlier,G4,later_flight,screened_apart,0,no photos
+earlier,G4,later_flight,possible_overlap,0,no photos
+earlier,G4,continuation,all,152,scored
+earlier,G4,continuation,screened_apart,0,no photos
+earlier,G4,continuation,possible_overlap,152,scored
+earlier,G4,same_flight,all,152,scored
+earlier,G4,same_flight,screened_apart,0,no photos
+earlier,G4,same_flight,possible_overlap,152,scored
+p1,G5,later_flight,all,0,no photos
+p1,G5,later_flight,screened_apart,0,no photos
+p1,G5,later_flight,possible_overlap,0,no photos
+p1,G5,continuation,all,62,scored
+p1,G5,continuation,screened_apart,0,no photos
+p1,G5,continuation,possible_overlap,62,scored
+p1,G5,same_flight,all,62,scored
+p1,G5,same_flight,screened_apart,0,no photos
+p1,G5,same_flight,possible_overlap,62,scored
+earlier,G5,later_flight,all,0,insufficient sources
+earlier,G5,later_flight,screened_apart,0,insufficient sources
+earlier,G5,later_flight,possible_overlap,0,insufficient sources
+earlier,G5,continuation,all,62,insufficient sources
+earlier,G5,continuation,screened_apart,0,insufficient sources
+earlier,G5,continuation,possible_overlap,62,insufficient sources
+earlier,G5,same_flight,all,62,insufficient sources
+earlier,G5,same_flight,screened_apart,0,insufficient sources
+earlier,G5,same_flight,possible_overlap,62,insufficient sources
+p1,G6,later_flight,all,756,scored
+p1,G6,later_flight,screened_apart,551,scored
+p1,G6,later_flight,possible_overlap,205,scored
+p1,G6,continuation,all,1684,scored
+p1,G6,continuation,screened_apart,916,scored
+p1,G6,continuation,possible_overlap,768,scored
+p1,G6,same_flight,all,928,scored
+p1,G6,same_flight,screened_apart,365,scored
+p1,G6,same_flight,possible_overlap,563,scored
+earlier,G6,later_flight,all,756,scored
+earlier,G6,later_flight,screened_apart,551,scored
+earlier,G6,later_flight,possible_overlap,205,scored
+earlier,G6,continuation,all,1684,scored
+earlier,G6,continuation,screened_apart,916,scored
+earlier,G6,continuation,possible_overlap,768,scored
+earlier,G6,same_flight,all,928,scored
+earlier,G6,same_flight,screened_apart,365,scored
+earlier,G6,same_flight,possible_overlap,563,scored
+p1,G7,later_flight,all,0,no photos
+p1,G7,later_flight,screened_apart,0,no photos
+p1,G7,later_flight,possible_overlap,0,no photos
+p1,G7,continuation,all,519,scored
+p1,G7,continuation,screened_apart,12,scored
+p1,G7,continuation,possible_overlap,507,scored
+p1,G7,same_flight,all,519,scored
+p1,G7,same_flight,screened_apart,12,scored
+p1,G7,same_flight,possible_overlap,507,scored
+earlier,G7,later_flight,all,0,no photos
+earlier,G7,later_flight,screened_apart,0,no photos
+earlier,G7,later_flight,possible_overlap,0,no photos
+earlier,G7,continuation,all,519,scored
+earlier,G7,continuation,screened_apart,12,scored
+earlier,G7,continuation,possible_overlap,507,scored
+earlier,G7,same_flight,all,519,scored
+earlier,G7,same_flight,screened_apart,12,scored
+earlier,G7,same_flight,possible_overlap,507,scored

@@ -1,0 +1,63 @@
+{
+  "excess_brier_over_half": {
+    "equal_sites": {
+      "site_mean": 0.189752471,
+      "site_mean_percent": 90.441867,
+      "within_site": 0.020053537
+    },
+    "vufflens": {
+      "site_mean": 0.19726063,
+      "site_mean_percent": 91.022301,
+      "within_site": 0.019456182
+    },
+    "yverdon": {
+      "site_mean": 0.182244312,
+      "site_mean_percent": 89.821893,
+      "within_site": 0.020650892
+    }
+  },
+  "sites": {
+    "vufflens": {
+      "acceptance_count_reduction_upper": -0.194269,
+      "accepted": 30,
+      "attempts": 990,
+      "auroc": {
+        "max_wins": 2161,
+        "min_wins": 1180,
+        "pairs": 4925
+      },
+      "band_reweighting_reduction_upper": -0.030416,
+      "necessary_successes_for_site_tie": 298,
+      "one_extra_top_success": {
+        "max_wins": 3145,
+        "min_wins": 1967,
+        "pairs": 5904
+      },
+      "reduction_upper_below_necessary_count": -0.000222,
+      "successes": 5
+    },
+    "yverdon": {
+      "acceptance_count_reduction_upper": -0.186929,
+      "accepted": 5,
+      "attempts": 225,
+      "auroc": {
+        "max_wins": 222,
+        "min_wins": 134,
+        "pairs": 446
+      },
+      "band_reweighting_reduction_upper": -0.023733,
+      "necessary_successes_for_site_tie": 63,
+      "one_extra_top_success": {
+        "max_wins": 444,
+        "min_wins": 312,
+        "pairs": 666
+      },
+      "reduction_upper_below_necessary_count": -0.003003,
+      "successes": 2
+    }
+  },
+  "source_sha256": {
+    "p1/evaluation.json": "3add7ebe334eceee6e4b0488786fa7832fc79abfdbf36a7d7776df8208a843a8",
+    "p3/calibration.csv": "613f30ec94bf1020bd8d31d7cd4d40fa9cea1dc30ed2cf84bb613bf68d56bb5b"
+  }
+}

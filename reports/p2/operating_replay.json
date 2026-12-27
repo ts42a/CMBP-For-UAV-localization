@@ -1,0 +1,2074 @@
+{
+  "scope": "Development data and historical decisions only. Additional intervals are descriptive.",
+  "historical": {
+    "P": {
+      "alpha_family": 0.04,
+      "ci_level": 0.96,
+      "hypotheses": [
+        {
+          "name": "H1: AC(A1) - AC(A0), 06",
+          "outcome": "ac",
+          "kind": "two_sided",
+          "components": [
+            {
+              "region": "06",
+              "x": "A1",
+              "y": "A0",
+              "n_attempts": 3006,
+              "n_frames": 334,
+              "n_blocks": 22,
+              "count_x": 1321,
+              "count_y": 336,
+              "rate_x": 0.4394544244843646,
+              "rate_y": 0.11177644710578842,
+              "estimate": 0.3276779773785762,
+              "blocks_with_any_x": 17,
+              "blocks_with_any_y": 16,
+              "identical_by_construction": false,
+              "empirically_zero": false
+            }
+          ],
+          "estimate": 0.3276779773785762,
+          "n_blocks": 22,
+          "n_attempts": 3006,
+          "identical_by_construction": false,
+          "empirically_zero": false,
+          "status": "tested",
+          "mode": "mc",
+          "n_flips": 200000,
+          "inference": {
+            "test": "two-sided cluster sign-flip, H0: contrast = 0",
+            "alpha": 0.04,
+            "p_value": 1.9999900000499998e-05,
+            "rejected": true,
+            "direction": "+",
+            "ci": {
+              "lower": 0.19692863636752872,
+              "upper": 0.4550827415539913,
+              "lower_clipped": false,
+              "upper_clipped": false,
+              "level": 0.96
+            },
+            "p_ci_consistent": true
+          },
+          "rejected": true,
+          "sensitivity": {
+            "sign_flip_500m": {
+              "n_blocks": 40,
+              "mode": "mc",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.04,
+              "p_value": 4.9999750001249995e-06,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.22681359082004338,
+                "upper": 0.42592592507144733,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.96
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 29,
+                  "y": 25
+                }
+              ]
+            },
+            "sign_flip_2000m": {
+              "n_blocks": 12,
+              "mode": "exact",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.04,
+              "p_value": 0.00390625,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.14896214943668148,
+                "upper": 0.5044699867322141,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.96
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 10,
+                  "y": 10
+                }
+              ]
+            },
+            "sign_flip_grid_1km": {
+              "n_blocks": 9,
+              "mode": "exact",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.04,
+              "p_value": 0.015625,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.062222223098485616,
+                "upper": 0.5044444435193233,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.96
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 8,
+                  "y": 7
+                }
+              ]
+            },
+            "wild_cluster_bootstrap_t": {
+              "reps": 9999,
+              "p_value": 0.0001,
+              "ci": {
+                "lower": 0.19520063059025733,
+                "lower_clipped": false,
+                "upper": 0.46007877377433104,
+                "upper_clipped": false,
+                "level": 0.96
+              }
+            },
+            "percentile_block_bootstrap": {
+              "lower": 0.2101370914452745,
+              "upper": 0.4456983288023926,
+              "level": 0.96,
+              "reps": 9999
+            },
+            "n_blocks_primary": 22
+          },
+          "id": "H1",
+          "in_sequence": true,
+          "formally_rejected": true,
+          "label": "rejected"
+        },
+        {
+          "name": "H2: AI(A1) - AI(A0) < +0.01, 06",
+          "outcome": "ai",
+          "kind": "ni_upper",
+          "components": [
+            {
+              "region": "06",
+              "x": "A1",
+              "y": "A0",
+              "n_attempts": 3006,
+              "n_frames": 334,
+              "n_blocks": 22,
+              "count_x": 236,
+              "count_y": 122,
+              "rate_x": 0.07850964737192283,
+              "rate_y": 0.04058549567531603,
+              "estimate": 0.03792415169660679,
+              "blocks_with_any_x": 11,
+              "blocks_with_any_y": 12,
+              "identical_by_construction": false,
+              "empirically_zero": false
+            }
+          ],
+          "estimate": 0.03792415169660678,
+          "n_blocks": 22,
+          "n_attempts": 3006,
+          "identical_by_construction": false,
+          "empirically_zero": false,
+          "status": "tested",
+          "mode": "mc",
+          "n_flips": 200000,
+          "inference": {
+            "test": "one-sided cluster sign-flip non-inferiority, H0: theta >= 0.01",
+            "alpha_one_sided": 0.02,
+            "p_value": 0.8934755326223369,
+            "rejected": false,
+            "margin": 0.01,
+            "bound": {
+              "side": "upper",
+              "value": 0.08393285302106972,
+              "clipped": false,
+              "level": 0.98
+            }
+          },
+          "rejected": false,
+          "sensitivity": {
+            "sign_flip_500m": {
+              "n_blocks": 40,
+              "mode": "mc",
+              "test": "one-sided cluster sign-flip non-inferiority, H0: theta >= 0.01",
+              "alpha_one_sided": 0.02,
+              "p_value": 0.9475102624486877,
+              "rejected": false,
+              "margin": 0.01,
+              "bound": {
+                "side": "upper",
+                "value": 0.07323232296888466,
+                "clipped": false,
+                "level": 0.98
+              },
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 15,
+                  "y": 19
+                }
+              ]
+            },
+            "sign_flip_2000m": {
+              "n_blocks": 12,
+              "mode": "exact",
+              "test": "one-sided cluster sign-flip non-inferiority, H0: theta >= 0.01",
+              "alpha_one_sided": 0.02,
+              "p_value": 0.784912109375,
+              "rejected": false,
+              "margin": 0.01,
+              "bound": {
+                "side": "upper",
+                "value": 0.10394265202467079,
+                "clipped": false,
+                "level": 0.98
+              },
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 7,
+                  "y": 7
+                }
+              ]
+            },
+            "sign_flip_grid_1km": {
+              "n_blocks": 9,
+              "mode": "exact",
+              "test": "one-sided cluster sign-flip non-inferiority, H0: theta >= 0.01",
+              "alpha_one_sided": 0.02,
+              "p_value": 0.81640625,
+              "rejected": false,
+              "margin": 0.01,
+              "bound": {
+                "side": "upper",
+                "value": 0.11246612385694618,
+                "clipped": false,
+                "level": 0.98
+              },
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 6,
+                  "y": 7
+                }
+              ]
+            },
+            "wild_cluster_bootstrap_t": {
+              "reps": 9999,
+              "p_value": 0.8901
+            },
+            "percentile_block_bootstrap": {
+              "reps": 9999,
+              "one_sided_level": 0.98,
+              "bound": 0.08341038591552526
+            },
+            "n_blocks_primary": 22
+          },
+          "id": "H2",
+          "in_sequence": true,
+          "formally_rejected": false,
+          "label": "not rejected"
+        },
+        {
+          "name": "H3: AC(S1.33) - AC(S2), 06",
+          "outcome": "ac",
+          "kind": "two_sided",
+          "components": [
+            {
+              "region": "06",
+              "x": "S1.33",
+              "y": "S2",
+              "n_attempts": 3006,
+              "n_frames": 334,
+              "n_blocks": 22,
+              "count_x": 1300,
+              "count_y": 336,
+              "rate_x": 0.4324683965402528,
+              "rate_y": 0.11177644710578842,
+              "estimate": 0.3206919494344644,
+              "blocks_with_any_x": 16,
+              "blocks_with_any_y": 16,
+              "identical_by_construction": false,
+              "empirically_zero": false
+            }
+          ],
+          "estimate": 0.3206919494344644,
+          "n_blocks": 22,
+          "n_attempts": 3006,
+          "identical_by_construction": false,
+          "empirically_zero": false,
+          "status": "tested",
+          "mode": "mc",
+          "n_flips": 200000,
+          "inference": {
+            "test": "two-sided cluster sign-flip, H0: contrast = 0",
+            "alpha": 0.04,
+            "p_value": 1.9999900000499998e-05,
+            "rejected": true,
+            "direction": "+",
+            "ci": {
+              "lower": 0.18900343663234026,
+              "upper": 0.44897959095973305,
+              "lower_clipped": false,
+              "upper_clipped": false,
+              "level": 0.96
+            },
+            "p_ci_consistent": true
+          },
+          "rejected": true,
+          "sensitivity": {
+            "sign_flip_500m": {
+              "n_blocks": 40,
+              "mode": "mc",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.04,
+              "p_value": 4.9999750001249995e-06,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.2190775685979775,
+                "upper": 0.4197530856801921,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.96
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 28,
+                  "y": 25
+                }
+              ]
+            },
+            "sign_flip_2000m": {
+              "n_blocks": 12,
+              "mode": "exact",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.04,
+              "p_value": 0.00390625,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.14619883114833138,
+                "upper": 0.495906432695573,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.96
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 9,
+                  "y": 10
+                }
+              ]
+            },
+            "sign_flip_grid_1km": {
+              "n_blocks": 9,
+              "mode": "exact",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.04,
+              "p_value": 0.015625,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.05777777821559208,
+                "upper": 0.48796296269435224,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.96
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "06",
+                  "x": 7,
+                  "y": 7
+                }
+              ]
+            },
+            "wild_cluster_bootstrap_t": {
+              "reps": 9999,
+              "p_value": 0.0001,
+              "ci": {
+                "lower": 0.18744271850062116,
+                "lower_clipped": false,
+                "upper": 0.45313903212002693,
+                "upper_clipped": false,
+                "level": 0.96
+              }
+            },
+            "percentile_block_bootstrap": {
+              "lower": 0.20234563375692405,
+              "upper": 0.4399213752325609,
+              "level": 0.96,
+              "reps": 9999
+            },
+            "n_blocks_primary": 22
+          },
+          "id": "H3",
+          "in_sequence": false,
+          "formally_rejected": false,
+          "label": "outside the sequence (estimate only)"
+        }
+      ]
+    },
+    "H": {
+      "alpha_family": 0.01,
+      "ci_level": 0.99,
+      "hypotheses": [
+        {
+          "name": "H4: pooled AC(A2) - AC(A1), 11+04 (equal region weights)",
+          "outcome": "ac",
+          "kind": "two_sided",
+          "components": [
+            {
+              "region": "11",
+              "x": "A2",
+              "y": "A1",
+              "n_attempts": 5220,
+              "n_frames": 580,
+              "n_blocks": 76,
+              "count_x": 4641,
+              "count_y": 3805,
+              "rate_x": 0.889080459770115,
+              "rate_y": 0.7289272030651341,
+              "estimate": 0.16015325670498085,
+              "blocks_with_any_x": 76,
+              "blocks_with_any_y": 76,
+              "identical_by_construction": false,
+              "empirically_zero": false
+            },
+            {
+              "region": "04",
+              "x": "A2",
+              "y": "A1",
+              "n_attempts": 6552,
+              "n_frames": 728,
+              "n_blocks": 82,
+              "count_x": 5804,
+              "count_y": 5731,
+              "rate_x": 0.8858363858363858,
+              "rate_y": 0.8746947496947497,
+              "estimate": 0.011141636141636142,
+              "blocks_with_any_x": 82,
+              "blocks_with_any_y": 82,
+              "identical_by_construction": false,
+              "empirically_zero": false
+            }
+          ],
+          "estimate": 0.0856474464233085,
+          "n_blocks": 158,
+          "n_attempts": 11772,
+          "identical_by_construction": false,
+          "empirically_zero": false,
+          "status": "tested",
+          "mode": "mc",
+          "n_flips": 200000,
+          "inference": {
+            "test": "two-sided cluster sign-flip, H0: contrast = 0",
+            "alpha": 0.01,
+            "p_value": 4.9999750001249995e-06,
+            "rejected": true,
+            "direction": "+",
+            "ci": {
+              "lower": 0.057022517948882204,
+              "upper": 0.1143806875045463,
+              "lower_clipped": false,
+              "upper_clipped": false,
+              "level": 0.99
+            },
+            "p_ci_consistent": true
+          },
+          "rejected": true,
+          "sensitivity": {
+            "sign_flip_500m": {
+              "n_blocks": 135,
+              "mode": "mc",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.01,
+              "p_value": 3.4999825000875e-05,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.004801097660796231,
+                "upper": 0.11816479185177532,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.99
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "11",
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "region": "04",
+                  "x": 134,
+                  "y": 134
+                }
+              ]
+            },
+            "sign_flip_2000m": {
+              "n_blocks": 79,
+              "mode": "mc",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.01,
+              "p_value": 4.9999750001249995e-06,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.04821963575436318,
+                "upper": 0.12374963644100878,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.99
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "11",
+                  "x": 38,
+                  "y": 38
+                },
+                {
+                  "region": "04",
+                  "x": 41,
+                  "y": 41
+                }
+              ]
+            },
+            "sign_flip_grid_1km": {
+              "n_blocks": 81,
+              "mode": "mc",
+              "test": "two-sided cluster sign-flip, H0: contrast = 0",
+              "alpha": 0.01,
+              "p_value": 4.9999750001249995e-06,
+              "rejected": true,
+              "direction": "+",
+              "ci": {
+                "lower": 0.04678344514919956,
+                "upper": 0.12723788335873334,
+                "lower_clipped": false,
+                "upper_clipped": false,
+                "level": 0.99
+              },
+              "p_ci_consistent": true,
+              "blocks_with_any_outcome_by_component": [
+                {
+                  "region": "11",
+                  "x": 47,
+                  "y": 46
+                },
+                {
+                  "region": "04",
+                  "x": 34,
+                  "y": 34
+                }
+              ]
+            },
+            "wild_cluster_bootstrap_t": {
+              "reps": 9999,
+              "p_value": 0.0001,
+              "ci": {
+                "lower": 0.05692617335504535,
+                "lower_clipped": false,
+                "upper": 0.11430763579408423,
+                "upper_clipped": false,
+                "level": 0.99
+              }
+            },
+            "percentile_block_bootstrap": {
+              "lower": 0.06298261466220996,
+              "upper": 0.11112898672493006,
+              "level": 0.99,
+              "reps": 9999
+            },
+            "n_blocks_primary": 158
+          },
+          "id": "H4",
+          "in_sequence": true,
+          "formally_rejected": true,
+          "label": "rejected"
+        },
+        {
+          "id": "H5",
+          "name": "H5: AC(A2) - AC(A0) > -0.02 in each of 11 and 04 (intersection-union)",
+          "components": [
+            {
+              "name": "H5 component: AC(A2) - AC(A0) > -0.02, 11",
+              "outcome": "ac",
+              "kind": "ni_lower",
+              "components": [
+                {
+                  "region": "11",
+                  "x": "A2",
+                  "y": "A0",
+                  "n_attempts": 5220,
+                  "n_frames": 580,
+                  "n_blocks": 76,
+                  "count_x": 4641,
+                  "count_y": 4646,
+                  "rate_x": 0.889080459770115,
+                  "rate_y": 0.8900383141762452,
+                  "estimate": -0.0009578544061302681,
+                  "blocks_with_any_x": 76,
+                  "blocks_with_any_y": 76,
+                  "identical_by_construction": false,
+                  "empirically_zero": false
+                }
+              ],
+              "estimate": -0.0009578544061302687,
+              "n_blocks": 76,
+              "n_attempts": 5220,
+              "identical_by_construction": false,
+              "empirically_zero": false,
+              "status": "tested",
+              "mode": "mc",
+              "n_flips": 200000,
+              "inference": {
+                "test": "one-sided cluster sign-flip non-inferiority, H0: theta <= -0.02",
+                "alpha_one_sided": 0.005,
+                "p_value": 2.4999875000624998e-05,
+                "rejected": true,
+                "margin": 0.02,
+                "bound": {
+                  "side": "lower",
+                  "value": -0.012685914174807026,
+                  "clipped": false,
+                  "level": 0.995
+                }
+              },
+              "rejected": true,
+              "sensitivity": {
+                "sign_flip_500m": {
+                  "n_blocks": 1,
+                  "mode": "exact",
+                  "test": "one-sided cluster sign-flip non-inferiority, H0: theta <= -0.02",
+                  "alpha_one_sided": 0.005,
+                  "p_value": 0.5,
+                  "rejected": false,
+                  "margin": 0.02,
+                  "bound": {
+                    "side": "lower",
+                    "value": -1.0,
+                    "clipped": true,
+                    "level": 0.995
+                  },
+                  "blocks_with_any_outcome_by_component": [
+                    {
+                      "region": "11",
+                      "x": 1,
+                      "y": 1
+                    }
+                  ]
+                },
+                "sign_flip_2000m": {
+                  "n_blocks": 38,
+                  "mode": "mc",
+                  "test": "one-sided cluster sign-flip non-inferiority, H0: theta <= -0.02",
+                  "alpha_one_sided": 0.005,
+                  "p_value": 0.0004949975250123749,
+                  "rejected": true,
+                  "margin": 0.02,
+                  "bound": {
+                    "side": "lower",
+                    "value": -0.016081871167910055,
+                    "clipped": false,
+                    "level": 0.995
+                  },
+                  "blocks_with_any_outcome_by_component": [
+                    {
+                      "region": "11",
+                      "x": 38,
+                      "y": 38
+                    }
+                  ]
+                },
+                "sign_flip_grid_1km": {
+                  "n_blocks": 47,
+                  "mode": "mc",
+                  "test": "one-sided cluster sign-flip non-inferiority, H0: theta <= -0.02",
+                  "alpha_one_sided": 0.005,
+                  "p_value": 0.00072999635001825,
+                  "rejected": true,
+                  "margin": 0.02,
+                  "bound": {
+                    "side": "lower",
+                    "value": -0.015515515462648823,
+                    "clipped": false,
+                    "level": 0.995
+                  },
+                  "blocks_with_any_outcome_by_component": [
+                    {
+                      "region": "11",
+                      "x": 47,
+                      "y": 47
+                    }
+                  ]
+                },
+                "wild_cluster_bootstrap_t": {
+                  "reps": 9999,
+                  "p_value": 0.0001
+                },
+                "percentile_block_bootstrap": {
+                  "reps": 9999,
+                  "one_sided_level": 0.995,
+                  "bound": -0.013508371385083713
+                },
+                "n_blocks_primary": 76
+              }
+            },
+            {
+              "name": "H5 component: AC(A2) - AC(A0) > -0.02, 04",
+              "outcome": "ac",
+              "kind": "ni_lower",
+              "components": [
+                {
+                  "region": "04",
+                  "x": "A2",
+                  "y": "A0",
+                  "n_attempts": 6552,
+                  "n_frames": 728,
+                  "n_blocks": 82,
+                  "count_x": 5804,
+                  "count_y": 5804,
+                  "rate_x": 0.8858363858363858,
+                  "rate_y": 0.8858363858363858,
+                  "estimate": 0.0,
+                  "blocks_with_any_x": 82,
+                  "blocks_with_any_y": 82,
+                  "identical_by_construction": true,
+                  "empirically_zero": true
+                }
+              ],
+              "estimate": 0.0,
+              "n_blocks": 82,
+              "n_attempts": 6552,
+              "identical_by_construction": true,
+              "empirically_zero": true,
+              "status": "identical_by_construction",
+              "rejected": true,
+              "note": "0 by construction; not tested. For a non-inferiority component this is 'pass (identical by construction)'.",
+              "label": "pass (identical by construction)"
+            }
+          ],
+          "rejected": true,
+          "estimate": null,
+          "alpha_one_sided": 0.005,
+          "note": "IUT: rejected only if every regional non-inferiority test is rejected; a component identical to A0 holds by construction",
+          "in_sequence": true,
+          "formally_rejected": true,
+          "label": "rejected"
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "Q_policy_06": "P1",
+    "Q_policy_region10_descriptive": "P0",
+    "Q_height_11_04": "Q1"
+  },
+  "controls": {
+    "06": [
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-GSD - S2",
+        "outcome": "AC",
+        "x": "M-GSD",
+        "y": "S2",
+        "estimate": 0.16134397870924816,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 821,
+        "count_y": 336,
+        "rate_x": 0.2731204258150366,
+        "rate_y": 0.11177644710578842,
+        "ci95_sign_flip": {
+          "lower": 0.08573928338911871,
+          "upper": 0.23575498563673847,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 7.999960000199999e-05,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.09401304969128316,
+          "upper": 0.2322029201544165,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 16,
+          "S2": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-TOL - S2",
+        "outcome": "AC",
+        "x": "M-TOL",
+        "y": "S2",
+        "estimate": 0.45143047238855616,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 1693,
+        "count_y": 336,
+        "rate_x": 0.5632069194943446,
+        "rate_y": 0.11177644710578842,
+        "ci95_sign_flip": {
+          "lower": 0.31881313134699113,
+          "upper": 0.5800139761117009,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 4.9999750001249995e-06,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.3306750047492158,
+          "upper": 0.5684811354353738,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 21,
+          "S2": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-GSD - S1.33",
+        "outcome": "AC",
+        "x": "M-GSD",
+        "y": "S1.33",
+        "estimate": -0.15934797072521625,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 821,
+        "count_y": 1300,
+        "rate_x": 0.2731204258150366,
+        "rate_y": 0.4324683965402528,
+        "ci95_sign_flip": {
+          "lower": -0.22031745982281148,
+          "upper": -0.09761904788128309,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.9999900000499998e-05,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.21572459639126307,
+          "upper": -0.1028315384512732,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 16,
+          "S1.33": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-TOL - S1.33",
+        "outcome": "AC",
+        "x": "M-TOL",
+        "y": "S1.33",
+        "estimate": 0.13073852295409183,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 1693,
+        "count_y": 1300,
+        "rate_x": 0.5632069194943446,
+        "rate_y": 0.4324683965402528,
+        "ci95_sign_flip": {
+          "lower": 0.08673835129271483,
+          "upper": 0.17410323662291513,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 4.9999750001249995e-06,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.09293521636114227,
+          "upper": 0.1722104926966037,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 21,
+          "S1.33": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-GSD - S2",
+        "outcome": "AI",
+        "x": "M-GSD",
+        "y": "S2",
+        "estimate": 0.0003326679973386559,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 107,
+        "count_y": 106,
+        "rate_x": 0.03559547571523619,
+        "rate_y": 0.03526280771789754,
+        "ci95_sign_flip": {
+          "lower": -0.013687600442907927,
+          "upper": 0.015594541242577916,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.0,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.012199333344768245,
+          "upper": 0.01661857126411886,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 16,
+          "S2": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-TOL - S2",
+        "outcome": "AI",
+        "x": "M-TOL",
+        "y": "S2",
+        "estimate": 0.1912840984697272,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 681,
+        "count_y": 106,
+        "rate_x": 0.22654690618762474,
+        "rate_y": 0.03526280771789754,
+        "ci95_sign_flip": {
+          "lower": 0.1111111114854742,
+          "upper": 0.2693032005662849,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 4.9999750001249995e-06,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.12123708623234242,
+          "upper": 0.2682457605534529,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 21,
+          "S2": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-GSD - S1.33",
+        "outcome": "AI",
+        "x": "M-GSD",
+        "y": "S1.33",
+        "estimate": -0.038589487691284105,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 107,
+        "count_y": 223,
+        "rate_x": 0.03559547571523619,
+        "rate_y": 0.0741849634065203,
+        "ci95_sign_flip": {
+          "lower": -0.06899055828607172,
+          "upper": -0.007070707936645414,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.011764941175294124,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.06801677662949336,
+          "upper": -0.012778372998636909,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 16,
+          "S1.33": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "M-TOL - S1.33",
+        "outcome": "AI",
+        "x": "M-TOL",
+        "y": "S1.33",
+        "estimate": 0.15236194278110443,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 681,
+        "count_y": 223,
+        "rate_x": 0.22654690618762474,
+        "rate_y": 0.0741849634065203,
+        "ci95_sign_flip": {
+          "lower": 0.10691823912967617,
+          "upper": 0.19651741267551362,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 4.9999750001249995e-06,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.11181434599156118,
+          "upper": 0.19480266165438082,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 21,
+          "S1.33": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "S1.33 - S2",
+        "outcome": "AC",
+        "x": "S1.33",
+        "y": "S2",
+        "estimate": 0.3206919494344644,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 1300,
+        "count_y": 336,
+        "rate_x": 0.4324683965402528,
+        "rate_y": 0.11177644710578842,
+        "ci95_sign_flip": {
+          "lower": 0.19581958252925186,
+          "upper": 0.44265232903498936,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.9999900000499998e-05,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.2071113717812396,
+          "upper": 0.4345571458495956,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "S1.33": 16,
+          "S2": 16
+        },
+        "label_sparse": false
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "06",
+        "contrast": "S1.33 - S2",
+        "outcome": "AI",
+        "x": "S1.33",
+        "y": "S2",
+        "estimate": 0.038922155688622756,
+        "n_attempts": 3006,
+        "n_blocks": 22,
+        "count_x": 223,
+        "count_y": 106,
+        "rate_x": 0.0741849634065203,
+        "rate_y": 0.03526280771789754,
+        "ci95_sign_flip": {
+          "lower": -0.0019323670164553889,
+          "upper": 0.08037825043044411,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.06905465472672637,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.004261698785747977,
+          "upper": 0.08077616614972934,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "S1.33": 16,
+          "S2": 16
+        },
+        "label_sparse": false
+      }
+    ],
+    "10": [
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-GSD - S2",
+        "outcome": "AC",
+        "x": "M-GSD",
+        "y": "S2",
+        "estimate": 0.00746268656716418,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 17,
+        "count_y": 8,
+        "rate_x": 0.014096185737976783,
+        "rate_y": 0.006633499170812604,
+        "ci95_sign_flip": {
+          "lower": -0.020671833963536505,
+          "upper": 0.04197530844674183,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.75,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.016239316239316244,
+          "upper": 0.03209876543209877,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 2,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-TOL - S2",
+        "outcome": "AC",
+        "x": "M-TOL",
+        "y": "S2",
+        "estimate": 0.3383084577114428,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 416,
+        "count_y": 8,
+        "rate_x": 0.3449419568822554,
+        "rate_y": 0.006633499170812604,
+        "ci95_sign_flip": {
+          "lower": 0.2063492072613084,
+          "upper": 0.47803617511104013,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.00390625,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.24115226337448561,
+          "upper": 0.43868524570321943,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 9,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-GSD - S1.33",
+        "outcome": "AC",
+        "x": "M-GSD",
+        "y": "S1.33",
+        "estimate": -0.023217247097844115,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 17,
+        "count_y": 45,
+        "rate_x": 0.014096185737976783,
+        "rate_y": 0.03731343283582089,
+        "ci95_sign_flip": {
+          "lower": -0.05185185155188467,
+          "upper": -8.856676867139048e-11,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.25,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.046107732940237026,
+          "upper": 0.0,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 2,
+          "S1.33": 3
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-TOL - S1.33",
+        "outcome": "AC",
+        "x": "M-TOL",
+        "y": "S1.33",
+        "estimate": 0.30762852404643454,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 416,
+        "count_y": 45,
+        "rate_x": 0.3449419568822554,
+        "rate_y": 0.03731343283582089,
+        "ci95_sign_flip": {
+          "lower": 0.2058287803940907,
+          "upper": 0.41343669245768955,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.00390625,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.23186044822200436,
+          "upper": 0.3859649122807017,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 9,
+          "S1.33": 3
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-GSD - S2",
+        "outcome": "AI",
+        "x": "M-GSD",
+        "y": "S2",
+        "estimate": -0.003316749585406302,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 0,
+        "count_y": 4,
+        "rate_x": 0.0,
+        "rate_y": 0.003316749585406302,
+        "ci95_sign_flip": {
+          "lower": -0.007407406819598197,
+          "upper": -1.2652395586438764e-11,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.25,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.0066859066859066745,
+          "upper": -0.0008107361566580904,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 2,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-TOL - S2",
+        "outcome": "AI",
+        "x": "M-TOL",
+        "y": "S2",
+        "estimate": 0.11857379767827529,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 147,
+        "count_y": 4,
+        "rate_x": 0.12189054726368159,
+        "rate_y": 0.003316749585406302,
+        "ci95_sign_flip": {
+          "lower": 0.05555555579595102,
+          "upper": 0.18650793597631,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.0078125,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.0710671829118121,
+          "upper": 0.17061726185741918,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 9,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-GSD - S1.33",
+        "outcome": "AI",
+        "x": "M-GSD",
+        "y": "S1.33",
+        "estimate": 0.0,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 0,
+        "count_y": 0,
+        "rate_x": 0.0,
+        "rate_y": 0.0,
+        "ci95_sign_flip": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.0,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-GSD": 2,
+          "S1.33": 3
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "M-TOL - S1.33",
+        "outcome": "AI",
+        "x": "M-TOL",
+        "y": "S1.33",
+        "estimate": 0.1218905472636816,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 147,
+        "count_y": 0,
+        "rate_x": 0.12189054726368159,
+        "rate_y": 0.0,
+        "ci95_sign_flip": {
+          "lower": 0.05797101544147697,
+          "upper": 0.19121446942096926,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.00390625,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.07326892109500806,
+          "upper": 0.17473058892373636,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "M-TOL": 9,
+          "S1.33": 3
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "S1.33 - S2",
+        "outcome": "AC",
+        "x": "S1.33",
+        "y": "S2",
+        "estimate": 0.030679933665008294,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 45,
+        "count_y": 8,
+        "rate_x": 0.03731343283582089,
+        "rate_y": 0.006633499170812604,
+        "ci95_sign_flip": {
+          "lower": -0.020671833874969747,
+          "upper": 0.08196721279403668,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.25,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.0066833751044277365,
+          "upper": 0.07078189300411522,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "S1.33": 3,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive mechanism control; outside hypothesis families; no decision row",
+        "region": "10",
+        "contrast": "S1.33 - S2",
+        "outcome": "AI",
+        "x": "S1.33",
+        "y": "S2",
+        "estimate": -0.003316749585406302,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 0,
+        "count_y": 4,
+        "rate_x": 0.0,
+        "rate_y": 0.003316749585406302,
+        "ci95_sign_flip": {
+          "lower": -0.007407406819598197,
+          "upper": -1.2652395586438764e-11,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.25,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.0066859066859066745,
+          "upper": -0.0008107361566580904,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "S1.33": 3,
+          "S2": 1
+        },
+        "label_sparse": true
+      }
+    ]
+  },
+  "enlarged_square": {
+    "11": [
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2 - A1",
+        "outcome": "AC",
+        "x": "A2",
+        "y": "A1",
+        "estimate": 0.16015325670498082,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 4641,
+        "count_y": 3805,
+        "rate_x": 0.889080459770115,
+        "rate_y": 0.7289272030651341,
+        "ci95_sign_flip": {
+          "lower": 0.12310151891964144,
+          "upper": 0.19762845831173131,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 4.9999750001249995e-06,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.12504836008104803,
+          "upper": 0.1982764491951339,
+          "reps": 9999
+        },
+        "version": "square-pixel",
+        "blocks_with_any_ac": {
+          "A2": 76,
+          "A1": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2 - A0",
+        "outcome": "AC",
+        "x": "A2",
+        "y": "A0",
+        "estimate": -0.0009578544061302687,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 4641,
+        "count_y": 4646,
+        "rate_x": 0.889080459770115,
+        "rate_y": 0.8900383141762452,
+        "ci95_sign_flip": {
+          "lower": -0.009966776983034567,
+          "upper": 0.008138711794126077,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.8709906450467748,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.010292286188751231,
+          "upper": 0.007602339181286548,
+          "reps": 9999
+        },
+        "version": "square-pixel",
+        "blocks_with_any_ac": {
+          "A2": 76,
+          "A0": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2 - A1",
+        "outcome": "AI",
+        "x": "A2",
+        "y": "A1",
+        "estimate": 0.004406130268199232,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 77,
+        "count_y": 54,
+        "rate_x": 0.01475095785440613,
+        "rate_y": 0.010344827586206896,
+        "ci95_sign_flip": {
+          "lower": -0.005870020435230943,
+          "upper": 0.01504629559717872,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.5954320228398858,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.005401234567901233,
+          "upper": 0.01715265866209262,
+          "reps": 9999
+        },
+        "version": "square-pixel",
+        "blocks_with_any_ac": {
+          "A2": 76,
+          "A1": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2 - A0",
+        "outcome": "AI",
+        "x": "A2",
+        "y": "A0",
+        "estimate": 0.0022988505747126436,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 77,
+        "count_y": 65,
+        "rate_x": 0.01475095785440613,
+        "rate_y": 0.012452107279693486,
+        "ci95_sign_flip": {
+          "lower": -0.0015987209890080596,
+          "upper": 0.006424791851262936,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.5764071179644101,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.0013816109681864435,
+          "upper": 0.00788354979344826,
+          "reps": 9999
+        },
+        "version": "square-pixel",
+        "blocks_with_any_ac": {
+          "A2": 76,
+          "A0": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2g - A1g",
+        "outcome": "AC",
+        "x": "A2g",
+        "y": "A1g",
+        "estimate": 0.028544061302681993,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 4789,
+        "count_y": 4640,
+        "rate_x": 0.9174329501915709,
+        "rate_y": 0.8888888888888888,
+        "ci95_sign_flip": {
+          "lower": 0.007142857193490089,
+          "upper": 0.05006858694507703,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.008319958400208,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.005467664017453649,
+          "upper": 0.048268421155691306,
+          "reps": 9999
+        },
+        "version": "ground-square",
+        "blocks_with_any_ac": {
+          "A2g": 76,
+          "A1g": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2g - A0g",
+        "outcome": "AC",
+        "x": "A2g",
+        "y": "A0g",
+        "estimate": -0.017816091954022988,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 4789,
+        "count_y": 4882,
+        "rate_x": 0.9174329501915709,
+        "rate_y": 0.9352490421455939,
+        "ci95_sign_flip": {
+          "lower": -0.034013604580670945,
+          "upper": -0.0020576137893501384,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.016679916600416997,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.03621560553002749,
+          "upper": -0.00345334116767268,
+          "reps": 9999
+        },
+        "version": "ground-square",
+        "blocks_with_any_ac": {
+          "A2g": 76,
+          "A0g": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2g - A1g",
+        "outcome": "AI",
+        "x": "A2g",
+        "y": "A1g",
+        "estimate": 0.0028735632183908046,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 42,
+        "count_y": 27,
+        "rate_x": 0.008045977011494253,
+        "rate_y": 0.005172413793103448,
+        "ci95_sign_flip": {
+          "lower": -0.003717471670830387,
+          "upper": 0.00973882238892303,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.5518822405887971,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.0032233598786499803,
+          "upper": 0.011261390256235616,
+          "reps": 9999
+        },
+        "version": "ground-square",
+        "blocks_with_any_ac": {
+          "A2g": 76,
+          "A1g": 76
+        }
+      },
+      {
+        "tag": "descriptive mechanism control (§6 prespecified recomputation); CIs descriptive; label rule = sign of 11 A2−A1 point estimate only",
+        "region": "11",
+        "contrast": "A2g - A0g",
+        "outcome": "AI",
+        "x": "A2g",
+        "y": "A0g",
+        "estimate": 0.0036398467432950193,
+        "n_attempts": 5220,
+        "n_blocks": 76,
+        "count_x": 42,
+        "count_y": 23,
+        "rate_x": 0.008045977011494253,
+        "rate_y": 0.004406130268199234,
+        "ci95_sign_flip": {
+          "lower": -0.001410934506704981,
+          "upper": 0.008830021799752539,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.2798686006569967,
+        "mode": "mc",
+        "n_flips": 200000,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.000954562810232913,
+          "upper": 0.009620826259196379,
+          "reps": 9999
+        },
+        "version": "ground-square",
+        "blocks_with_any_ac": {
+          "A2g": 76,
+          "A0g": 76
+        }
+      }
+    ],
+    "10": [
+      {
+        "tag": "descriptive; not prespecified (D34, fixed blind to aniso outcomes); no label; no decision row",
+        "region": "10",
+        "contrast": "AN_S1.33 - S1.33",
+        "outcome": "AC",
+        "x": "AN_S1.33",
+        "y": "S1.33",
+        "estimate": -0.01658374792703151,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 25,
+        "count_y": 45,
+        "rate_x": 0.020729684908789386,
+        "rate_y": 0.03731343283582089,
+        "ci95_sign_flip": {
+          "lower": -0.07168458754189971,
+          "upper": 0.024904213842072503,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.5625,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.058888949413516294,
+          "upper": 0.020050125313283207,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "AN_S1.33": 3,
+          "S1.33": 3
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive; not prespecified (D34, fixed blind to aniso outcomes); no label; no decision row",
+        "region": "10",
+        "contrast": "AN_S2 - S2",
+        "outcome": "AC",
+        "x": "AN_S2",
+        "y": "S2",
+        "estimate": -0.006633499170812605,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 0,
+        "count_y": 8,
+        "rate_x": 0.0,
+        "rate_y": 0.006633499170812604,
+        "ci95_sign_flip": {
+          "lower": -0.020671834017309192,
+          "upper": -2.5304792040239267e-11,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.0,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.020671834625323002,
+          "upper": 0.0,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "AN_S2": 0,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive; not prespecified (D34, fixed blind to aniso outcomes); no label; no decision row",
+        "region": "10",
+        "contrast": "AN_S1.33 - AN_S2",
+        "outcome": "AC",
+        "x": "AN_S1.33",
+        "y": "AN_S2",
+        "estimate": 0.02072968490878939,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 25,
+        "count_y": 0,
+        "rate_x": 0.020729684908789386,
+        "rate_y": 0.0,
+        "ci95_sign_flip": {
+          "lower": 7.907747122261989e-11,
+          "upper": 0.04814814766208531,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.25,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.0,
+          "upper": 0.042929292929292935,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "AN_S1.33": 3,
+          "AN_S2": 0
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive; not prespecified (D34, fixed blind to aniso outcomes); no label; no decision row",
+        "region": "10",
+        "contrast": "AN_S1.33 - S1.33",
+        "outcome": "AI",
+        "x": "AN_S1.33",
+        "y": "S1.33",
+        "estimate": 0.0,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 0,
+        "count_y": 0,
+        "rate_x": 0.0,
+        "rate_y": 0.0,
+        "ci95_sign_flip": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.0,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "AN_S1.33": 3,
+          "S1.33": 3
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive; not prespecified (D34, fixed blind to aniso outcomes); no label; no decision row",
+        "region": "10",
+        "contrast": "AN_S2 - S2",
+        "outcome": "AI",
+        "x": "AN_S2",
+        "y": "S2",
+        "estimate": 0.0,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 4,
+        "count_y": 4,
+        "rate_x": 0.003316749585406302,
+        "rate_y": 0.003316749585406302,
+        "ci95_sign_flip": {
+          "lower": -0.0038314170837402345,
+          "upper": 0.005050504684448242,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 1.0,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.003341687552213868,
+          "upper": 0.0042087542087542095,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "AN_S2": 0,
+          "S2": 1
+        },
+        "label_sparse": true
+      },
+      {
+        "tag": "descriptive; not prespecified (D34, fixed blind to aniso outcomes); no label; no decision row",
+        "region": "10",
+        "contrast": "AN_S1.33 - AN_S2",
+        "outcome": "AI",
+        "x": "AN_S1.33",
+        "y": "AN_S2",
+        "estimate": -0.0033167495854063023,
+        "n_attempts": 1206,
+        "n_blocks": 9,
+        "count_x": 0,
+        "count_y": 4,
+        "rate_x": 0.0,
+        "rate_y": 0.003316749585406302,
+        "ci95_sign_flip": {
+          "lower": -0.009876543057696342,
+          "upper": -1.2652396020119633e-11,
+          "lower_clipped": false,
+          "upper_clipped": false
+        },
+        "p_value_sign_flip": 0.5,
+        "mode": "exact",
+        "n_flips": 512,
+        "sensitivity_percentile_block_bootstrap_ci95": {
+          "lower": -0.008481764206955046,
+          "upper": 0.0,
+          "reps": 9999
+        },
+        "blocks_with_any_ac": {
+          "AN_S1.33": 3,
+          "AN_S2": 0
+        },
+        "label_sparse": true
+      }
+    ]
+  },
+  "a2": {
+    "n_attempts": 19125,
+    "n_fallback_frames": 8,
+    "fallback_frames": [
+      [
+        "06",
+        "06_0093.JPG"
+      ],
+      [
+        "06",
+        "06_0094.JPG"
+      ],
+      [
+        "06",
+        "06_0095.JPG"
+      ],
+      [
+        "06",
+        "06_0096.JPG"
+      ],
+      [
+        "06",
+        "06_0097.JPG"
+      ],
+      [
+        "06",
+        "06_0098.JPG"
+      ],
+      [
+        "11",
+        "11_0001.JPG"
+      ],
+      [
+        "11",
+        "11_0002.JPG"
+      ]
+    ],
+    "attempts_per_bank": {
+      "S2,S3": 6624,
+      "S1.33,S2": 7299,
+      "S3,S4.5": 5202
+    }
+  },
+  "changed_accepted_errors_11_fixed_vs_override": 1,
+  "shape": {
+    "original": {
+      "regions": [
+        "06",
+        "10",
+        "05",
+        "04",
+        "11"
+      ],
+      "winners": [
+        "S1.33",
+        "S1.33",
+        "S1.33",
+        "S2",
+        "S3"
+      ],
+      "proxy_m": [
+        307.9,
+        292.6,
+        375.3,
+        539.2,
+        777.8
+      ],
+      "nominal_widths_m": [
+        373.60277229758054,
+        354.88726888006903,
+        387.492079434102,
+        560.6126290003483,
+        806.867011502773
+      ],
+      "tied_rho": 0.8944271909999159,
+      "tied_p": 0.1,
+      "metres_rho": 1.0,
+      "metres_p": 0.016666666666666666
+    },
+    "quarantine": {
+      "regions": [
+        "06",
+        "10",
+        "05",
+        "04",
+        "11"
+      ],
+      "winners": [
+        "S1.33",
+        "S1.33",
+        "S1.33",
+        "S2",
+        "S3"
+      ],
+      "proxy_m": [
+        307.9,
+        292.6,
+        375.3,
+        539.2,
+        777.8
+      ],
+      "nominal_widths_m": [
+        373.60277229758054,
+        354.88726888006903,
+        387.492079434102,
+        560.6126290003483,
+        806.867011502773
+      ],
+      "tied_rho": 0.8944271909999159,
+      "tied_p": 0.1,
+      "metres_rho": 1.0,
+      "metres_p": 0.016666666666666666
+    }
+  },
+  "terrain": {
+    "negatives": 6,
+    "minimum_m": -2.35,
+    "minimum_photo": "06_0096.JPG",
+    "minimum_quarantine_m": 256.23,
+    "region_median_m": 307.875,
+    "region_median_quarantine_m": 309.095
+  }
+}

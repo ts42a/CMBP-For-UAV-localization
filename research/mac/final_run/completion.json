@@ -1,0 +1,70 @@
+{
+  "workflow_sha256": "e06ea6edbc0dc6f8ddf4fee525d04246a6c2d7e03cc59077715a37fbf1932c83",
+  "run_id": "20261226T021109Z",
+  "source_commit": "3c8995a407da0cb734ac59f854f5e9cdcbb0aec8",
+  "started_utc": "2026-12-26T02:28:01.706975+00:00",
+  "completed_utc": "2026-12-26T22:12:23.050236+00:00",
+  "status": "matched",
+  "receipts_sha256": {
+    "status.json": "915f79af94550a2b6470b2b3e6bc8b2e5beaf1d58cd45748e62d4364a20e1f5d",
+    "development/comparison.json": "0dfcfb6f989e08236cd421d33a6e18e9564c62cd56c20e36c995e61a16aa2780",
+    "development/v4/comparison.json": "c295602f46c87e2481852d76c67adf8588a5d32f029ed3a4ec3e2d3ba6cd1fa7",
+    "development/v5/comparison.json": "8b56a46e01de7dd45354d59d4a569c29c38189c7c7fd28d828af6c09d3116b1b",
+    "development/reconciliation.json": "837c39f09b58018756e959aba8da43e9032851b9254e76fca843ba164eefa2b6"
+  },
+  "replay_receipt_sha256": "7a9c67b5712d7a19396b36488d79bfedff5cee18f020da4ab8abe1bcbff81aa8",
+  "all": {
+    "attempts": 59868,
+    "rejected": 30120,
+    "accepted_correct": 28934,
+    "accepted_incorrect": 814
+  },
+  "scored": {
+    "attempts": 58995,
+    "rejected": 29692,
+    "accepted_correct": 28492,
+    "accepted_incorrect": 811
+  },
+  "changed_attempts": 0,
+  "changed_scored_attempts": 0,
+  "prior_centers_verified": 59868,
+  "flagged_frames": 0,
+  "fresh_outcomes_sha256": "70708a5ca4a060496134a50c448249c631ce9eee1558f5e573e9933677d2a8d8",
+  "retained_outcomes_sha256": "4fecf6bcc4888984b1ebf57d962c62bca78f448564e082f864e20d7faf106724",
+  "features_sha256": "24b7a26070ce45f2fd88fe77f44cda6ec43b8db7c2df92b1720af242351b94a0",
+  "embeddings_sha256": "e67465c70b8ef5b0fe2619c99771af4bf1f1d7b4b7f9d21154ea36252ee129f4",
+  "tables": {
+    "v4": {
+      "predictions.csv": {
+        "rows": 239472,
+        "sha256": "170e8c18a6f87ade9c4984b0c6d904c4d6fb9b50ae6dc4228500bc4c23e2ef5d"
+      },
+      "metrics_per_fold.csv": {
+        "rows": 70,
+        "sha256": "a276545e47a88fcd4547264fbddcb35ea4e3134c0a979043a7022cc993f2bf78"
+      },
+      "metrics_per_fold_all_frames.csv": {
+        "rows": 70,
+        "sha256": "35f473949b1ad368ae7db951b4c6906de51ed01ae41680193955c39107d6d607"
+      }
+    },
+    "v5": {
+      "predictions.csv": {
+        "rows": 359208,
+        "sha256": "6f7a8a3ee8efda90f45fa9a3d4a52dbdabfba9b79bc21c55766f20cff4304a20"
+      },
+      "metrics_per_fold.csv": {
+        "rows": 112,
+        "sha256": "b91ea60129f3a644821e2562e4f1c7322e23609a225e02480a9042c7c87d3fa4"
+      },
+      "metrics_per_fold_all_frames.csv": {
+        "rows": 112,
+        "sha256": "b04a82e0e107c246ae1158c3996bad55a439fc99c8bc7d170fb841d735a65fc2"
+      },
+      "metrics_per_fold_quality_excluded.csv": {
+        "rows": 112,
+        "sha256": "b91ea60129f3a644821e2562e4f1c7322e23609a225e02480a9042c7c87d3fa4"
+      }
+    }
+  }
+}

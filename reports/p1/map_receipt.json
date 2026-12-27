@@ -1,0 +1,28 @@
+{
+  "completed_utc": "2026-12-20T21:08:23.090482Z",
+  "inputs": {
+    "build/p0_next/maps/vufflens.check.json": "c52deee8a9c7d9ae8d9e1d42a58b8512b19c41a8bd4475bfbe6f46bb71467f9f",
+    "build/p0_next/maps/vufflens.json": "753ebd5339f4c2413f55474dd5ad6da3dc4140bf4739540a23e69f695e94250c",
+    "build/p0_next/maps/yverdon.check.json": "57facab6c34069b3cc9841a9d1e8d05346a00f59af32471c39dad97c8024b76a",
+    "build/p0_next/maps/yverdon.json": "08554cb3a96480abc041889d4d808c014599610919bce3011a60d02461d655f7",
+    "scripts/p1/isolate.py": "1d6cf2685667915219e88f589a1819e8dffc9450da4c20ab1d17833992a451f1",
+    "scripts/p1/prepare.py": "2f534df5679c202348935133b0c63011e416aa978fc2030a250f80357fa5066c",
+    "scripts/p1/worker.py": "cfb464a7ad69748882c6df423341e1967202b52265932ed80f9ba9fff1dfc2de"
+  },
+  "p0_lock_sha256": "1cf658f72d1dc8e5c25e87f68b666c71c2ff116615f74577803282471aa1f4e7",
+  "sites": {
+    "vufflens": {
+      "embedding_sha256": "de614c9ef7b5ac0ca735f87e26c4d903b2f0b0290e56c59ee035c64e6f5ea24e",
+      "map_sha256": "9282a5512d40dc4e3a2ce7cd04cdaa32051752341fbe1159193b3552e4dcbee2",
+      "texture_sha256": "7c2ff8434fa0fc205fcf07e2e671947f2aa8511a5c5dd662657ca01ee6938ef5",
+      "tiles": 25821
+    },
+    "yverdon": {
+      "embedding_sha256": "c6e3e1d9558a36eb2d504044fbd2f0da526e7580027e5364975356fd807af55f",
+      "map_sha256": "ef0c0a9666ea904568b736829431d76cf2de0ced5258e9e7846779c2154114fd",
+      "texture_sha256": "b6ff97205ba5389ac7bfbebcb244882fb30fd4f738e90d58a42a073489dfe9bb",
+      "tiles": 17424
+    }
+  },
+  "started_utc": "2026-12-20T20:55:18.003936Z"
+}

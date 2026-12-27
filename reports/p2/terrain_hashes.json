@@ -1,0 +1,19 @@
+{
+  "build/p0/quarantine/features.csv": "24b7a26070ce45f2fd88fe77f44cda6ec43b8db7c2df92b1720af242351b94a0",
+  "build/p2/local/roles.csv": "575891a5f53a8321dafa2159dc9639f4f2c44f53cebb26cac5fc1497d1495a78",
+  "build/p2/terrain/strata.csv": "9f34c44e45e120ed9aadc2786e42a6decfa51076fb1947d132a37e043eae2078",
+  "configs/matcher_stage4_frozen.yaml": "abfc07a4d6d3269ff40d20261ebfbfb0523b380943fd34ed71e3f43415a27f97",
+  "datasets/cache/embeddings/region01_dinov2_vits14_224.meta.json": "b182703ccbc50e7c311664888d18408933fc16211ee71efeec0d9d7152f9f234",
+  "datasets/cache/embeddings/region02_dinov2_vits14_224.meta.json": "99815e52ad61de86f4c23cbff73273dbad3e393194d086ae85d01a34578fdf01",
+  "datasets/cache/embeddings/region03_dinov2_vits14_224.meta.json": "30b025b363c8647fbab8acfa454af637f90715402a9313be0af75625ded64c43",
+  "datasets/cache/embeddings/region04_dinov2_vits14_224.meta.json": "e4abada9dc066fdb8e532a6f5c1ead521f3a892090924c4a7f80200412fc56e3",
+  "datasets/cache/embeddings/region05_dinov2_vits14_224.meta.json": "585e3aa14fb6aa1360ec9633ae854ca4d90a2b815cb0e3c9903da579dd384c00",
+  "datasets/cache/embeddings/region06_dinov2_vits14_224.meta.json": "25db61c6ae784ab46c791d35d8e88362a38e1785bff9e9940281a26875d6f8c8",
+  "datasets/cache/embeddings/region08_dinov2_vits14_224.meta.json": "4c746239b2c4f0efbcb1f7457e5e5159344514b3df03e6a59ad353eb65b88f15",
+  "datasets/cache/embeddings/region09_dinov2_vits14_224.meta.json": "5266fa801dc1599d87db6f18086dc9df5fd2b15b91639d4d083eb0e08068223d",
+  "datasets/cache/embeddings/region10_dinov2_vits14_224.meta.json": "ad897758281d503e99cc9091461dc7060e78667c47f87dfcda039e7e943a7fda",
+  "datasets/cache/embeddings/region11_dinov2_vits14_224.meta.json": "2d98757f9708a646f9bf43d299cde084753f8029701dd13f686e8b7b81cfa37a",
+  "results/full/mac_cpu_run_100pct_seed20261014/features_real/features.csv": "f0ca860e4f17c24f944e48020bd70753451e983c86e6bfdaae92a3493425309f",
+  "results/full/mac_cpu_run_100pct_seed20261014/features_real/run_manifest.json": "3571ae0cf7b85362529fc118c668f5868439ca30a9fda05ca538a0e41b883fbf",
+  "results/recal_v1/splits.csv": "0de1f909db7cecf550fda816faca874a1d518011a133c105870d0e92d5c5e5a0"
+}

@@ -1,0 +1,244 @@
+{
+  "accept_rule": "patch_20",
+  "distance": "WGS84",
+  "endpoint_m": 100,
+  "forecast_support_labels": 0,
+  "primary": {
+    "equal_site": {
+      "accepted": 35,
+      "accepted_correct": 7,
+      "accepted_incorrect": 28,
+      "ambiguous": 0,
+      "attempts": 1215,
+      "comparator_brier": 0.25,
+      "contrast_range": [
+        -0.20980600843952896,
+        -0.20980600843952896
+      ],
+      "direction": "comparator",
+      "photos": 135,
+      "point_contrast": -0.20980600843952896,
+      "rejection_reasons": {
+        "below_20": 1180,
+        "empty_window": 0,
+        "tile_center_fallback": 0
+      },
+      "rejections": 1180,
+      "software_failures": 0,
+      "texture_brier_range": [
+        0.45980600843952896,
+        0.45980600843952896
+      ]
+    },
+    "leave_one_site_out": {
+      "vufflens": {
+        "contrast_range": [
+          -0.20289520400925304,
+          -0.20289520400925304
+        ],
+        "direction": "comparator",
+        "retained": "yverdon"
+      },
+      "yverdon": {
+        "contrast_range": [
+          -0.21671681286980488,
+          -0.21671681286980488
+        ],
+        "direction": "comparator",
+        "retained": "vufflens"
+      }
+    },
+    "radius_multiplier": 1,
+    "radius_range_m": [
+      5.0,
+      5.0
+    ],
+    "sites": {
+      "vufflens": {
+        "accepted": 30,
+        "accepted_correct": 5,
+        "accepted_incorrect": 25,
+        "ambiguous": 0,
+        "attempts": 990,
+        "comparator_brier": 0.25,
+        "contrast_range": [
+          -0.21671681286980488,
+          -0.21671681286980488
+        ],
+        "direction": "comparator",
+        "photos": 110,
+        "point_contrast": -0.21671681286980488,
+        "rejection_reasons": {
+          "below_20": 960,
+          "empty_window": 0,
+          "tile_center_fallback": 0
+        },
+        "rejections": 960,
+        "software_failures": 0,
+        "texture_brier_range": [
+          0.4667168128698049,
+          0.4667168128698049
+        ]
+      },
+      "yverdon": {
+        "accepted": 5,
+        "accepted_correct": 2,
+        "accepted_incorrect": 3,
+        "ambiguous": 0,
+        "attempts": 225,
+        "comparator_brier": 0.25,
+        "contrast_range": [
+          -0.20289520400925304,
+          -0.20289520400925304
+        ],
+        "direction": "comparator",
+        "photos": 25,
+        "point_contrast": -0.20289520400925304,
+        "rejection_reasons": {
+          "below_20": 220,
+          "empty_window": 0,
+          "tile_center_fallback": 0
+        },
+        "rejections": 220,
+        "software_failures": 0,
+        "texture_brier_range": [
+          0.45289520400925304,
+          0.45289520400925304
+        ]
+      }
+    }
+  },
+  "private_ledger_sha256": "edbef6c2168e463b7f3cb940e7764617d2664cb9f63710e1159696a729f5db30",
+  "receipts": {
+    "fixes": {
+      "completed_utc": "2026-12-20T22:08:29.265453Z",
+      "count": 1215,
+      "forecasts_sha256": "af11b7fa85b4a9ff3e1e5a05d0066fc40c58a1dd690d763021576536ce60e610",
+      "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+      "p0_lock_sha256": "1cf658f72d1dc8e5c25e87f68b666c71c2ff116615f74577803282471aa1f4e7",
+      "sha256": "19bb479a55146f9f2534dfe971c16d0d0c6195f662c78e53983fa737bc086c2d"
+    },
+    "fixes_start": {
+      "forecasts_sha256": "af11b7fa85b4a9ff3e1e5a05d0066fc40c58a1dd690d763021576536ce60e610",
+      "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+      "started_utc": "2026-12-20T21:12:52.770148Z"
+    },
+    "forecasts": {
+      "completed_utc": "2026-12-20T21:09:53.194963Z",
+      "count": 1215,
+      "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+      "p0_lock_sha256": "1cf658f72d1dc8e5c25e87f68b666c71c2ff116615f74577803282471aa1f4e7",
+      "sha256": "af11b7fa85b4a9ff3e1e5a05d0066fc40c58a1dd690d763021576536ce60e610"
+    },
+    "forecasts_start": {
+      "forecasts_sha256": null,
+      "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+      "started_utc": "2026-12-20T21:09:40.301871Z"
+    }
+  },
+  "sensitivity": {
+    "equal_site": {
+      "accepted": 35,
+      "accepted_correct": 7,
+      "accepted_incorrect": 28,
+      "ambiguous": 0,
+      "attempts": 1215,
+      "comparator_brier": 0.25,
+      "contrast_range": [
+        -0.20980600843952896,
+        -0.20980600843952896
+      ],
+      "direction": "comparator",
+      "photos": 135,
+      "point_contrast": -0.20980600843952896,
+      "rejection_reasons": {
+        "below_20": 1180,
+        "empty_window": 0,
+        "tile_center_fallback": 0
+      },
+      "rejections": 1180,
+      "software_failures": 0,
+      "texture_brier_range": [
+        0.45980600843952896,
+        0.45980600843952896
+      ]
+    },
+    "leave_one_site_out": {
+      "vufflens": {
+        "contrast_range": [
+          -0.20289520400925304,
+          -0.20289520400925304
+        ],
+        "direction": "comparator",
+        "retained": "yverdon"
+      },
+      "yverdon": {
+        "contrast_range": [
+          -0.21671681286980488,
+          -0.21671681286980488
+        ],
+        "direction": "comparator",
+        "retained": "vufflens"
+      }
+    },
+    "radius_multiplier": 2,
+    "radius_range_m": [
+      10.0,
+      10.0
+    ],
+    "sites": {
+      "vufflens": {
+        "accepted": 30,
+        "accepted_correct": 5,
+        "accepted_incorrect": 25,
+        "ambiguous": 0,
+        "attempts": 990,
+        "comparator_brier": 0.25,
+        "contrast_range": [
+          -0.21671681286980488,
+          -0.21671681286980488
+        ],
+        "direction": "comparator",
+        "photos": 110,
+        "point_contrast": -0.21671681286980488,
+        "rejection_reasons": {
+          "below_20": 960,
+          "empty_window": 0,
+          "tile_center_fallback": 0
+        },
+        "rejections": 960,
+        "software_failures": 0,
+        "texture_brier_range": [
+          0.4667168128698049,
+          0.4667168128698049
+        ]
+      },
+      "yverdon": {
+        "accepted": 5,
+        "accepted_correct": 2,
+        "accepted_incorrect": 3,
+        "ambiguous": 0,
+        "attempts": 225,
+        "comparator_brier": 0.25,
+        "contrast_range": [
+          -0.20289520400925304,
+          -0.20289520400925304
+        ],
+        "direction": "comparator",
+        "photos": 25,
+        "point_contrast": -0.20289520400925304,
+        "rejection_reasons": {
+          "below_20": 220,
+          "empty_window": 0,
+          "tile_center_fallback": 0
+        },
+        "rejections": 220,
+        "software_failures": 0,
+        "texture_brier_range": [
+          0.45289520400925304,
+          0.45289520400925304
+        ]
+      }
+    }
+  }
+}

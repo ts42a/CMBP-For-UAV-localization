@@ -1,0 +1,310 @@
+{
+  "arms": {
+    "A0": {
+      "associated": {
+        "accepted_correct": 430,
+        "accepted_incorrect": 63,
+        "attempts": 2952,
+        "rejected": 2459
+      },
+      "original": {
+        "accepted_correct": 336,
+        "accepted_incorrect": 122,
+        "attempts": 3006,
+        "rejected": 2548
+      },
+      "quarantine": {
+        "accepted_correct": 330,
+        "accepted_incorrect": 36,
+        "attempts": 2205,
+        "rejected": 1839
+      },
+      "same_associated": {
+        "accepted_correct": 100,
+        "accepted_incorrect": 27,
+        "attempts": 747,
+        "rejected": 620
+      },
+      "same_original": {
+        "accepted_correct": 6,
+        "accepted_incorrect": 54,
+        "attempts": 747,
+        "rejected": 687
+      }
+    },
+    "A1": {
+      "associated": {
+        "accepted_correct": 1737,
+        "accepted_incorrect": 20,
+        "attempts": 2952,
+        "rejected": 1195
+      },
+      "original": {
+        "accepted_correct": 1321,
+        "accepted_incorrect": 236,
+        "attempts": 3006,
+        "rejected": 1449
+      },
+      "quarantine": {
+        "accepted_correct": 1320,
+        "accepted_incorrect": 13,
+        "attempts": 2205,
+        "rejected": 872
+      },
+      "same_associated": {
+        "accepted_correct": 417,
+        "accepted_incorrect": 7,
+        "attempts": 747,
+        "rejected": 323
+      },
+      "same_original": {
+        "accepted_correct": 1,
+        "accepted_incorrect": 189,
+        "attempts": 747,
+        "rejected": 557
+      }
+    },
+    "A2": {
+      "associated": {
+        "accepted_correct": 1737,
+        "accepted_incorrect": 20,
+        "attempts": 2952,
+        "rejected": 1195
+      },
+      "original": {
+        "accepted_correct": 1321,
+        "accepted_incorrect": 236,
+        "attempts": 3006,
+        "rejected": 1449
+      },
+      "quarantine": {
+        "accepted_correct": 1320,
+        "accepted_incorrect": 13,
+        "attempts": 2205,
+        "rejected": 872
+      },
+      "same_associated": {
+        "accepted_correct": 417,
+        "accepted_incorrect": 7,
+        "attempts": 747,
+        "rejected": 323
+      },
+      "same_original": {
+        "accepted_correct": 1,
+        "accepted_incorrect": 189,
+        "attempts": 747,
+        "rejected": 557
+      }
+    },
+    "M-GSD": {
+      "associated": {
+        "accepted_correct": 1011,
+        "accepted_incorrect": 5,
+        "attempts": 2952,
+        "rejected": 1936
+      },
+      "original": {
+        "accepted_correct": 821,
+        "accepted_incorrect": 107,
+        "attempts": 3006,
+        "rejected": 2078
+      },
+      "quarantine": {
+        "accepted_correct": 821,
+        "accepted_incorrect": 2,
+        "attempts": 2205,
+        "rejected": 1382
+      },
+      "same_associated": {
+        "accepted_correct": 190,
+        "accepted_incorrect": 3,
+        "attempts": 747,
+        "rejected": 554
+      },
+      "same_original": {
+        "accepted_incorrect": 85,
+        "attempts": 747,
+        "rejected": 662
+      }
+    },
+    "M-TOL": {
+      "associated": {
+        "accepted_correct": 2200,
+        "accepted_incorrect": 343,
+        "attempts": 2952,
+        "rejected": 409
+      },
+      "original": {
+        "accepted_correct": 1693,
+        "accepted_incorrect": 681,
+        "attempts": 3006,
+        "rejected": 632
+      },
+      "quarantine": {
+        "accepted_correct": 1646,
+        "accepted_incorrect": 256,
+        "attempts": 2205,
+        "rejected": 303
+      },
+      "same_associated": {
+        "accepted_correct": 554,
+        "accepted_incorrect": 87,
+        "attempts": 747,
+        "rejected": 106
+      },
+      "same_original": {
+        "accepted_correct": 47,
+        "accepted_incorrect": 391,
+        "attempts": 747,
+        "rejected": 309
+      }
+    },
+    "S0.89": {
+      "associated": {
+        "accepted_correct": 1270,
+        "accepted_incorrect": 5,
+        "attempts": 2952,
+        "rejected": 1677
+      },
+      "original": {
+        "accepted_correct": 946,
+        "accepted_incorrect": 153,
+        "attempts": 3006,
+        "rejected": 1907
+      },
+      "quarantine": {
+        "accepted_correct": 946,
+        "accepted_incorrect": 2,
+        "attempts": 2205,
+        "rejected": 1257
+      },
+      "same_associated": {
+        "accepted_correct": 324,
+        "accepted_incorrect": 3,
+        "attempts": 747,
+        "rejected": 420
+      },
+      "same_original": {
+        "accepted_incorrect": 137,
+        "attempts": 747,
+        "rejected": 610
+      }
+    },
+    "S1.33": {
+      "associated": {
+        "accepted_correct": 1717,
+        "accepted_incorrect": 8,
+        "attempts": 2952,
+        "rejected": 1227
+      },
+      "original": {
+        "accepted_correct": 1300,
+        "accepted_incorrect": 223,
+        "attempts": 3006,
+        "rejected": 1483
+      },
+      "quarantine": {
+        "accepted_correct": 1300,
+        "accepted_incorrect": 8,
+        "attempts": 2205,
+        "rejected": 897
+      },
+      "same_associated": {
+        "accepted_correct": 417,
+        "attempts": 747,
+        "rejected": 330
+      },
+      "same_original": {
+        "accepted_incorrect": 184,
+        "attempts": 747,
+        "rejected": 563
+      }
+    },
+    "S2": {
+      "associated": {
+        "accepted_correct": 430,
+        "accepted_incorrect": 43,
+        "attempts": 2952,
+        "rejected": 2479
+      },
+      "original": {
+        "accepted_correct": 336,
+        "accepted_incorrect": 106,
+        "attempts": 3006,
+        "rejected": 2564
+      },
+      "quarantine": {
+        "accepted_correct": 330,
+        "accepted_incorrect": 21,
+        "attempts": 2205,
+        "rejected": 1854
+      },
+      "same_associated": {
+        "accepted_correct": 100,
+        "accepted_incorrect": 22,
+        "attempts": 747,
+        "rejected": 625
+      },
+      "same_original": {
+        "accepted_correct": 6,
+        "accepted_incorrect": 53,
+        "attempts": 747,
+        "rejected": 688
+      }
+    },
+    "S3": {
+      "associated": {
+        "accepted_incorrect": 25,
+        "attempts": 2952,
+        "rejected": 2927
+      },
+      "original": {
+        "accepted_incorrect": 21,
+        "attempts": 3006,
+        "rejected": 2985
+      },
+      "quarantine": {
+        "accepted_incorrect": 20,
+        "attempts": 2205,
+        "rejected": 2185
+      },
+      "same_associated": {
+        "accepted_incorrect": 5,
+        "attempts": 747,
+        "rejected": 742
+      },
+      "same_original": {
+        "accepted_incorrect": 1,
+        "attempts": 747,
+        "rejected": 746
+      }
+    },
+    "S4.5": {
+      "associated": {
+        "accepted_incorrect": 3,
+        "attempts": 2952,
+        "rejected": 2949
+      },
+      "original": {
+        "accepted_incorrect": 3,
+        "attempts": 3006,
+        "rejected": 3003
+      },
+      "quarantine": {
+        "accepted_incorrect": 3,
+        "attempts": 2205,
+        "rejected": 2202
+      },
+      "same_associated": {
+        "attempts": 747,
+        "rejected": 747
+      },
+      "same_original": {
+        "attempts": 747,
+        "rejected": 747
+      }
+    }
+  },
+  "direct_baseline_reproduced": 747,
+  "scope": "06 only, historical crop cohort and bank selection, post hoc, benchmark agreement"
+}

@@ -1,0 +1,250 @@
+{
+  "scope": "Retrospective development sample only. No Swiss re-evaluation.",
+  "paired_intervals": "Stratified photograph bootstrap, 10000 draws, conditional on three regions",
+  "contrasts": "RootSIFT minus DINOv2. Brier reduction is 0.25 minus loss with fixed M1_texture.",
+  "run": {
+    "protocol": "7071f84b2247c93b47da8ae0caccde78ad00f86cb628071aa2d5710df1840bd4",
+    "code": "1b27c3822dd86c3d027920283206a37d0507817fbabec7e26da7732795dfeb8a",
+    "images": "9b3620c9ea63b1341f15134503f40d584a25fd87e5425f8119609129fa4a6913",
+    "selection": "1bc11abcfde348fc644b321bd13fcfb36baa803f03dd028ec10dbeae51d8ae62",
+    "cv2": "4.13.0",
+    "numpy": "2.4.6",
+    "python": "3.14.8",
+    "controls": "positive, blank and empty passed"
+  },
+  "private_sha256": {
+    "plan": "941a208efa342fe8755afa402886076b633df278fa7eeff77178ad7b5c2b332b",
+    "estimates": "328264c21f851738ee9b5e1807af76e79f0ef803095c0af296aeb05da321bffd",
+    "dino": "4fecf6bcc4888984b1ebf57d962c62bca78f448564e082f864e20d7faf106724",
+    "forecast": "170e8c18a6f87ade9c4984b0c6d904c4d6fb9b50ae6dc4228500bc4c23e2ef5d"
+  },
+  "decisions": {
+    "accepted": 36,
+    "empty": 3,
+    "few_matches": 101,
+    "outside": 1,
+    "weak_fit": 291
+  },
+  "results": {
+    "01": {
+      "photographs": 16,
+      "attempts": 144,
+      "mean_forecast": 0.7409532279625979,
+      "dino": {
+        "accepted": 34,
+        "correct": 30,
+        "wrong": 4,
+        "rejected": 110
+      },
+      "rootsift": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 144
+      },
+      "joint_correct": {
+        "both": 0,
+        "dino_only": 30,
+        "rootsift_only": 0,
+        "neither": 114
+      },
+      "estimates": {
+        "dino_success_rate": {
+          "value": 0.20833333333333334,
+          "low95": 0.04861111111111111,
+          "high95": 0.40277777777777773
+        },
+        "rootsift_success_rate": {
+          "value": 0.0,
+          "low95": 0.0,
+          "high95": 0.0
+        },
+        "success_delta": {
+          "value": -0.20833333333333334,
+          "low95": -0.40277777777777773,
+          "high95": -0.04861111111111111
+        },
+        "dino_brier_reduction": {
+          "value": -0.20095077143138462,
+          "low95": -0.29150850711194803,
+          "high95": -0.10262777286560174
+        },
+        "rootsift_brier_reduction": {
+          "value": -0.30503102303103474,
+          "low95": -0.3499816675369743,
+          "high95": -0.2609595591775549
+        },
+        "reduction_delta": {
+          "value": -0.10408025159965031,
+          "low95": -0.20127825922411263,
+          "high95": -0.023646951075449014
+        }
+      }
+    },
+    "05": {
+      "photographs": 16,
+      "attempts": 144,
+      "mean_forecast": 0.4863527945217052,
+      "dino": {
+        "accepted": 16,
+        "correct": 16,
+        "wrong": 0,
+        "rejected": 128
+      },
+      "rootsift": {
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 144
+      },
+      "joint_correct": {
+        "both": 0,
+        "dino_only": 16,
+        "rootsift_only": 0,
+        "neither": 128
+      },
+      "estimates": {
+        "dino_success_rate": {
+          "value": 0.1111111111111111,
+          "low95": 0.0,
+          "high95": 0.2777777777777778
+        },
+        "rootsift_success_rate": {
+          "value": 0.0,
+          "low95": 0.0,
+          "high95": 0.0
+        },
+        "success_delta": {
+          "value": -0.1111111111111111,
+          "low95": -0.2777777777777778,
+          "high95": 0.0
+        },
+        "dino_brier_reduction": {
+          "value": 0.01286588947598978,
+          "low95": -0.0031575017335876087,
+          "high95": 0.028002659390678298
+        },
+        "rootsift_brier_reduction": {
+          "value": 0.010644881053798249,
+          "low95": -0.005668120228956301,
+          "high95": 0.026295347098154336
+        },
+        "reduction_delta": {
+          "value": -0.0022210084221915257,
+          "low95": -0.00877741780386768,
+          "high95": 0.0021143925372931046
+        }
+      }
+    },
+    "11": {
+      "photographs": 16,
+      "attempts": 144,
+      "mean_forecast": 0.4509287129468765,
+      "dino": {
+        "accepted": 126,
+        "correct": 125,
+        "wrong": 1,
+        "rejected": 18
+      },
+      "rootsift": {
+        "accepted": 36,
+        "correct": 36,
+        "wrong": 0,
+        "rejected": 108
+      },
+      "joint_correct": {
+        "both": 36,
+        "dino_only": 89,
+        "rootsift_only": 0,
+        "neither": 19
+      },
+      "estimates": {
+        "dino_success_rate": {
+          "value": 0.8680555555555556,
+          "low95": 0.7291666666666667,
+          "high95": 0.9652777777777778
+        },
+        "rootsift_success_rate": {
+          "value": 0.25,
+          "low95": 0.13194444444444442,
+          "high95": 0.37500000000000006
+        },
+        "success_delta": {
+          "value": -0.6180555555555556,
+          "low95": -0.7708333333333334,
+          "high95": -0.46527777777777773
+        },
+        "dino_brier_reduction": {
+          "value": -0.0481597831762994,
+          "low95": -0.10042920991623888,
+          "high95": 0.009016055455831562
+        },
+        "rootsift_brier_reduction": {
+          "value": -0.010070123115468786,
+          "low95": -0.089286845534968,
+          "high95": 0.04675606960629525
+        },
+        "reduction_delta": {
+          "value": 0.03808966006083062,
+          "low95": -0.08222900212396006,
+          "high95": 0.12171766896367425
+        }
+      }
+    },
+    "equal_regions": {
+      "photographs": 48,
+      "attempts": 432,
+      "mean_forecast": 0.5594115784770598,
+      "dino": {
+        "accepted": 176,
+        "correct": 171,
+        "wrong": 5,
+        "rejected": 256
+      },
+      "rootsift": {
+        "accepted": 36,
+        "correct": 36,
+        "wrong": 0,
+        "rejected": 396
+      },
+      "joint_correct": {
+        "both": 36,
+        "dino_only": 135,
+        "rootsift_only": 0,
+        "neither": 261
+      },
+      "estimates": {
+        "dino_success_rate": {
+          "value": 0.3958333333333333,
+          "low95": 0.31018518518518523,
+          "high95": 0.4861111111111111
+        },
+        "rootsift_success_rate": {
+          "value": 0.08333333333333333,
+          "low95": 0.043981481481481476,
+          "high95": 0.12500000000000003
+        },
+        "success_delta": {
+          "value": -0.3125,
+          "low95": -0.40740740740740744,
+          "high95": -0.224537037037037
+        },
+        "dino_brier_reduction": {
+          "value": -0.07874822171056471,
+          "low95": -0.11446694674412142,
+          "high95": -0.04120044428129137
+        },
+        "rootsift_brier_reduction": {
+          "value": -0.1014854216975683,
+          "low95": -0.13144724135518954,
+          "high95": -0.07538348895473063
+        },
+        "reduction_delta": {
+          "value": -0.02273719998700372,
+          "low95": -0.07354835799130456,
+          "high95": 0.018491426105595742
+        }
+      }
+    }
+  }
+}

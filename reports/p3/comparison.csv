@@ -1,0 +1,7 @@
+id,method,inputs,timing,reference,geography,labels,outcome
+li,Li et al.,Reference patch,Pre-query,Simulated warps,Regional 80/20 split,Simulated source pairs,Match fraction
+yang,Yang et al.,Reference image,Map preparation,Unverified,Unverified,Level masks,Matchability map
+ye,Ye et al.,Query vehicles and map,Post-query,Refined poses,Across datasets,No local refit stated,Scale and fixes
+gunel,Günel (day),Frames and true tiles,Trial matches,Benchmark track,10 flights,Known positions,Flight error
+gunel_night,Günel (night),Paired map tile,Pre-match,Aligned pairs,One dataset,No labels to score,Fix ranking
+ours,This study,Noisy prior and map,Pre-query,Checked projections,China to two Swiss sites,Zero target labels,Fix probability

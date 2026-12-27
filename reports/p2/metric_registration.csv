@@ -1,0 +1,8 @@
+region,scene,windows,passed,rotated_passed,qualified,median_east_m,median_north_m,max_m,map_screen
+06,S2A_T49SCR_20240217T033854_L2A,12,11,0,True,0.0,0.0,10.0,small
+06,S2B_T49SCR_20240412T033328_L2A,12,10,0,True,0.0,0.0,0.0,small
+06,S2A_T49SCR_20241230T032135_L2A,12,11,0,True,0.0,0.0,10.0,small
+10,S2A_T50TLK_20241008T031151_L2A,12,5,1,False,0.0,0.0,0.0,unresolved
+10,S2B_T50TLK_20241122T030942_L2A,12,2,0,False,0.0,-10.0,10.0,unresolved
+11,S2A_T47SPD_20240807T041626_L2A,12,11,0,True,0.0,0.0,10.0,small
+11,S2B_T47SPD_20240521T040248_L2A,12,10,0,True,0.0,0.0,0.0,small

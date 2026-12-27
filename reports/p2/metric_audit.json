@@ -1,0 +1,136 @@
+{
+  "archive": {
+    "results/crop_policy_v1/m4/frames_m4.json": "c5e2b6034e13ae2d999cc1f2d29ce4d4406d817f33fb8e37ee7def2dfde84679",
+    "results/crop_policy_v1/m4/ladder/candidates.csv": "9908339d936d356f9d9f334c34c767e3028dab81d9e30068ce30e52416a133ce",
+    "results/crop_policy_v1/m4/ladder/outcomes_S1.33.csv": "aa1cf05f9857f79ecbbc4414a4854286126684248c6b976515017edb5c51953c",
+    "results/crop_policy_v1/m4/ladder/outcomes_S2.csv": "9e571aa771cb700951efbdbd22d1e9c3128e502d11214897b821373ac1e054bc",
+    "results/crop_policy_v1/m4/ladder/outcomes_S3.csv": "2d69ed39512ef091e20e3cf67135a0c416897558fe6387faf757390ee982e5c5",
+    "results/crop_policy_v1/m4/ladder/outcomes_S4.5.csv": "f538576dcb1d39479bf0afec8b0a8f607bade11a8d7860660c1203fa779b2c98",
+    "scripts/p2/metric_score.py": "deb2a8a059f1b601d15673bc837d528f42ebd5d9867f9e1f13fc6a7b744876e3"
+  },
+  "regions": {
+    "06": {
+      "attempts": 2205,
+      "candidate_disagreements": 0,
+      "completed_sha256": "1b52105c587cffe1724234bce596b331dc4d61ff50dea3a1717e8c3358ec3c80",
+      "empty": 8,
+      "fixed_pairs": 18491298,
+      "inlier_disagreements": 0,
+      "label_disagreements": 0,
+      "location_disagreements_over_mm": 0,
+      "metric_order_changed": 1533,
+      "metric_set_changed": 696,
+      "outcomes": 4410,
+      "patch_fits": 4394,
+      "photos": 245,
+      "rotation_sets": 189744,
+      "run": {
+        "inputs": {
+          "code": {
+            "build/p2/metric/similarity.dylib": "f4ad5d338064b85317ec97c2f2d10c666df33b1699652fc00113cf1d17bac85c",
+            "configs/preregistration_v1.yaml": "763ed630c06a56b81f81bb0e52e25cd9f93d3b3ffb2082474be5ce8f16ec57b5",
+            "experiments/crop_policy_v1/candidates.py": "d39fde4828af25368555258af7135b3c8808e6ce5be893bb699320400c4285d9",
+            "experiments/crop_policy_v1/priors.py": "bb70caf6f8a5329ad9d37008d94ce166037b667dd712499bfc9bb727149e721e",
+            "scripts/label_windowed.py": "06eef83c2d30f559118fe24ca0623b2a6c3b7dd6a89dfbd8ea39a6cc4b5add7c",
+            "scripts/localization/frozen_matcher.py": "3245d783cd4d2feb7294f5fdf0a60d29f37449e7ed8c2ea9e373a8bc1118f5e8",
+            "scripts/p2/metric_fit.py": "aad6935bc744b0317d9d6208273a88ed16117c1cdfcbe56f2d883f0154aed59b",
+            "scripts/p2/metric_maps.py": "6dfba5d0b957c7fc4d06b47fa2073fb226d3e8ed6770779027407ce8350bb262",
+            "scripts/p2/metric_run.py": "07cdfed4cd005d1c52af3b6e3c7cbbcbf92eccc9d9bcd4bacf1d12972a49c702",
+            "scripts/p2/similarity.cpp": "601de1f33a89eb45f1d3235d989c2eef7de5584a935369c051713f4d8586967c"
+          },
+          "map_sha256": "78389f4a30860996d06a44abbef90711418e91656e6cacba206aca8ce97c0e52",
+          "region": "06"
+        },
+        "started": "2026-12-21T01:35:31.763894+00:00",
+        "workers": 5
+      },
+      "scored_sha256": "ad06e79cc82e2cf6e4e9cb7372d5cca51a911fd894bf0881ef2f2c426d64a390",
+      "single_rows": 46305,
+      "static_receipt_sha256": "78389f4a30860996d06a44abbef90711418e91656e6cacba206aca8ce97c0e52",
+      "status_disagreements": 0,
+      "tile_disagreements": 0
+    },
+    "10": {
+      "attempts": 1206,
+      "candidate_disagreements": 0,
+      "completed_sha256": "af5aff9db2177411ae6d21b818f9d458ddd96f389a2d06d0df3f485f6634d7b6",
+      "empty": 43,
+      "fixed_pairs": 7444454,
+      "inlier_disagreements": 0,
+      "label_disagreements": 0,
+      "location_disagreements_over_mm": 0,
+      "metric_order_changed": 835,
+      "metric_set_changed": 339,
+      "outcomes": 2412,
+      "patch_fits": 2326,
+      "photos": 134,
+      "rotation_sets": 88768,
+      "run": {
+        "inputs": {
+          "code": {
+            "build/p2/metric/similarity.dylib": "f4ad5d338064b85317ec97c2f2d10c666df33b1699652fc00113cf1d17bac85c",
+            "configs/preregistration_v1.yaml": "763ed630c06a56b81f81bb0e52e25cd9f93d3b3ffb2082474be5ce8f16ec57b5",
+            "experiments/crop_policy_v1/candidates.py": "d39fde4828af25368555258af7135b3c8808e6ce5be893bb699320400c4285d9",
+            "experiments/crop_policy_v1/priors.py": "bb70caf6f8a5329ad9d37008d94ce166037b667dd712499bfc9bb727149e721e",
+            "scripts/label_windowed.py": "06eef83c2d30f559118fe24ca0623b2a6c3b7dd6a89dfbd8ea39a6cc4b5add7c",
+            "scripts/localization/frozen_matcher.py": "3245d783cd4d2feb7294f5fdf0a60d29f37449e7ed8c2ea9e373a8bc1118f5e8",
+            "scripts/p2/metric_fit.py": "aad6935bc744b0317d9d6208273a88ed16117c1cdfcbe56f2d883f0154aed59b",
+            "scripts/p2/metric_maps.py": "6dfba5d0b957c7fc4d06b47fa2073fb226d3e8ed6770779027407ce8350bb262",
+            "scripts/p2/metric_run.py": "07cdfed4cd005d1c52af3b6e3c7cbbcbf92eccc9d9bcd4bacf1d12972a49c702",
+            "scripts/p2/similarity.cpp": "601de1f33a89eb45f1d3235d989c2eef7de5584a935369c051713f4d8586967c"
+          },
+          "map_sha256": "d638f2a51e081aefa7a75bbf0a491c6c18d520385a8953521d5dc70a59e8d9b2",
+          "region": "10"
+        },
+        "started": "2026-12-21T01:27:37.262693+00:00",
+        "workers": 4
+      },
+      "scored_sha256": "dd4851337043ed9e22ea856ddb5b3fd4240b4acac8bae59bc6ab625504e5a15d",
+      "single_rows": 25326,
+      "static_receipt_sha256": "d638f2a51e081aefa7a75bbf0a491c6c18d520385a8953521d5dc70a59e8d9b2",
+      "status_disagreements": 0,
+      "tile_disagreements": 0
+    },
+    "11": {
+      "attempts": 5220,
+      "candidate_disagreements": 0,
+      "completed_sha256": "4babd2fa61d08f18d5de03f3e8bd1967bd364253d78e30ae740fd3c5a2bef681",
+      "empty": 11,
+      "fixed_pairs": 96792373,
+      "inlier_disagreements": 0,
+      "label_disagreements": 0,
+      "location_disagreements_over_mm": 0,
+      "metric_order_changed": 3742,
+      "metric_set_changed": 1707,
+      "outcomes": 20880,
+      "patch_fits": 20836,
+      "photos": 580,
+      "rotation_sets": 994048,
+      "run": {
+        "inputs": {
+          "code": {
+            "build/p2/metric/similarity.dylib": "f4ad5d338064b85317ec97c2f2d10c666df33b1699652fc00113cf1d17bac85c",
+            "configs/preregistration_v1.yaml": "763ed630c06a56b81f81bb0e52e25cd9f93d3b3ffb2082474be5ce8f16ec57b5",
+            "experiments/crop_policy_v1/candidates.py": "d39fde4828af25368555258af7135b3c8808e6ce5be893bb699320400c4285d9",
+            "experiments/crop_policy_v1/priors.py": "bb70caf6f8a5329ad9d37008d94ce166037b667dd712499bfc9bb727149e721e",
+            "scripts/label_windowed.py": "06eef83c2d30f559118fe24ca0623b2a6c3b7dd6a89dfbd8ea39a6cc4b5add7c",
+            "scripts/localization/frozen_matcher.py": "3245d783cd4d2feb7294f5fdf0a60d29f37449e7ed8c2ea9e373a8bc1118f5e8",
+            "scripts/p2/metric_fit.py": "aad6935bc744b0317d9d6208273a88ed16117c1cdfcbe56f2d883f0154aed59b",
+            "scripts/p2/metric_maps.py": "6dfba5d0b957c7fc4d06b47fa2073fb226d3e8ed6770779027407ce8350bb262",
+            "scripts/p2/metric_run.py": "07cdfed4cd005d1c52af3b6e3c7cbbcbf92eccc9d9bcd4bacf1d12972a49c702",
+            "scripts/p2/similarity.cpp": "601de1f33a89eb45f1d3235d989c2eef7de5584a935369c051713f4d8586967c"
+          },
+          "map_sha256": "c8d438a3ab831856bee21168f114e240cb125455e102f37ccc57148bd81fb98d",
+          "region": "11"
+        },
+        "started": "2026-12-21T02:01:03.003295+00:00",
+        "workers": 6
+      },
+      "scored_sha256": "7c7a8a93fb4ff29ff9935503f1a7f86c12810198b7bb637b5cbd4801ff1eaeba",
+      "single_rows": 187920,
+      "static_receipt_sha256": "c8d438a3ab831856bee21168f114e240cb125455e102f37ccc57148bd81fb98d",
+      "status_disagreements": 0,
+      "tile_disagreements": 0
+    }
+  }
+}

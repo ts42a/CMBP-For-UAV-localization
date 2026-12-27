@@ -1,0 +1,15 @@
+{
+  "scope": "Retained development ledger against recorded poses and priors. Absolute reference accuracy remains unknown.",
+  "frames": 6744,
+  "counts": {
+    "predictions": 60349,
+    "unrounded_boundary_changes": 0,
+    "rejected": 30850,
+    "attempts": 60696,
+    "accepted_correct": 28940,
+    "accepted_incorrect": 906
+  },
+  "max_recorded_error_rounding_m": 0.0004998945555279022,
+  "max_centre_distance_rounding_m": 0.0004999916351380307,
+  "cache_pairs": 10
+}

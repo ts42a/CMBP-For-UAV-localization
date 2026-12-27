@@ -1,0 +1,83 @@
+{
+  "evaluation_sha256": "3add7ebe334eceee6e4b0488786fa7832fc79abfdbf36a7d7776df8208a843a8",
+  "method": {
+    "scope": "Post hoc, conditional on two fixed surveys and their observed photographs",
+    "bootstrap_unit": "Whole photograph, retaining all nine paired attempts",
+    "within_site": "Sample the original number of photos with replacement",
+    "across_sites": "Arithmetic mean of the two site losses in each replicate",
+    "reduction": "0.25 minus texture model Brier loss",
+    "site_order": [
+      "yverdon",
+      "vufflens"
+    ],
+    "photo_order": "First appearance in the sealed adjudication ledger",
+    "numpy": "2.4.6",
+    "rng": "default_rng",
+    "seed": 20261227,
+    "replicates": 10000,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "interpolation": "linear"
+  },
+  "results": {
+    "yverdon": {
+      "photos": 25,
+      "any_success": 1,
+      "successes": 2,
+      "worse_than_half": 25,
+      "photo_loss_range": [
+        0.37701487944167755,
+        0.49119066189759253
+      ],
+      "brier": 0.452895204009253,
+      "brier_percentiles": [
+        0.44239982689883894,
+        0.462319356136777
+      ],
+      "reduction": -0.20289520400925298,
+      "reduction_percentiles": [
+        -0.212319356136777,
+        -0.19239982689883894
+      ]
+    },
+    "vufflens": {
+      "photos": 110,
+      "any_success": 1,
+      "successes": 5,
+      "worse_than_half": 110,
+      "photo_loss_range": [
+        0.38532978614251834,
+        0.49933161613221283
+      ],
+      "brier": 0.4667168128698049,
+      "brier_percentiles": [
+        0.46265196451869206,
+        0.47046356792695426
+      ],
+      "reduction": -0.21671681286980488,
+      "reduction_percentiles": [
+        -0.22046356792695426,
+        -0.21265196451869203
+      ]
+    },
+    "equal_sites": {
+      "brier": 0.4598060084395289,
+      "brier_percentiles": [
+        0.4542106955435828,
+        0.46497449957887516
+      ],
+      "reduction": -0.2098060084395289,
+      "reduction_percentiles": [
+        -0.21497449957887518,
+        -0.2042106955435828
+      ],
+      "omit_one_photo_brier_range": [
+        0.45900818640018853,
+        0.46138684853468676
+      ],
+      "smallest_reweighted_brier": 0.38117233279209795
+    }
+  }
+}

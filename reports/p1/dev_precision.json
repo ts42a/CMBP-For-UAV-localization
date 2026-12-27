@@ -1,0 +1,150 @@
+{
+  "texture_minus_half": {
+    "site_sd": 0.08246812846658275,
+    "flight_rms_sd": 0.05223107016817367,
+    "photo_rms_sd": 0.10075912610688818,
+    "paired_flight_groups": 3,
+    "plans": [
+      {
+        "flights": null,
+        "photos_per_flight": null,
+        "within_flight_correlation": null,
+        "planning_sd": 0.08246812846658275,
+        "size": {
+          "0.01": 264,
+          "0.02": 68
+        }
+      },
+      {
+        "flights": 1,
+        "photos_per_flight": 100,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.10066352265133578,
+        "size": {
+          "0.01": 392,
+          "0.02": 100
+        }
+      },
+      {
+        "flights": 2,
+        "photos_per_flight": 100,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.09201667513379515,
+        "size": {
+          "0.01": 328,
+          "0.02": 84
+        }
+      },
+      {
+        "flights": 4,
+        "photos_per_flight": 500,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.08726248217241662,
+        "size": {
+          "0.01": 295,
+          "0.02": 76
+        }
+      }
+    ]
+  },
+  "texture_minus_geometry": {
+    "site_sd": 0.049534165362077824,
+    "flight_rms_sd": 0.05936710910057073,
+    "photo_rms_sd": 0.08488493268510608,
+    "paired_flight_groups": 3,
+    "plans": [
+      {
+        "flights": null,
+        "photos_per_flight": null,
+        "within_flight_correlation": null,
+        "planning_sd": 0.049534165362077824,
+        "size": {
+          "0.01": 97,
+          "0.02": 27
+        }
+      },
+      {
+        "flights": 1,
+        "photos_per_flight": 100,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.08004256094725831,
+        "size": {
+          "0.01": 249,
+          "0.02": 64
+        }
+      },
+      {
+        "flights": 2,
+        "photos_per_flight": 100,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.06655991699631705,
+        "size": {
+          "0.01": 173,
+          "0.02": 45
+        }
+      },
+      {
+        "flights": 4,
+        "photos_per_flight": 500,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.05855115443714947,
+        "size": {
+          "0.01": 135,
+          "0.02": 36
+        }
+      }
+    ]
+  },
+  "wrong_fraction": {
+    "site_sd": 0.007413669811266822,
+    "flight_rms_sd": 0.01360688089209025,
+    "photo_rms_sd": 0.06873074054138101,
+    "paired_flight_groups": 3,
+    "plans": [
+      {
+        "flights": null,
+        "photos_per_flight": null,
+        "within_flight_correlation": null,
+        "planning_sd": 0.007413669811266822,
+        "size": {
+          "0.005": 11,
+          "0.01": 5
+        }
+      },
+      {
+        "flights": 1,
+        "photos_per_flight": 100,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.022829424698321565,
+        "size": {
+          "0.005": 83,
+          "0.01": 23
+        }
+      },
+      {
+        "flights": 2,
+        "photos_per_flight": 100,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.016972700611965433,
+        "size": {
+          "0.005": 47,
+          "0.01": 14
+        }
+      },
+      {
+        "flights": 4,
+        "photos_per_flight": 500,
+        "within_flight_correlation": 0.05,
+        "planning_sd": 0.012749199784525845,
+        "size": {
+          "0.005": 28,
+          "0.01": 9
+        }
+      }
+    ]
+  },
+  "all_zero_site_event_design": {
+    "0.01": 299,
+    "0.05": 59
+  }
+}

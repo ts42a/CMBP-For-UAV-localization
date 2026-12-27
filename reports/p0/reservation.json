@@ -1,0 +1,198 @@
+{
+  "record": "10.5281/zenodo.24082148",
+  "evaluation_authorized": false,
+  "site_groups": [
+    {
+      "flights": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "reserved": [
+        "14"
+      ],
+      "development_gap_m_lower": 71310,
+      "other_site_gap_m_lower": 309871
+    },
+    {
+      "flights": [
+        "16",
+        "17"
+      ],
+      "reserved": [],
+      "development_gap_m_lower": 0
+    },
+    {
+      "flights": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "reserved": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "development_gap_m_lower": 28225,
+      "other_site_gap_m_lower": 309871
+    }
+  ],
+  "duplicate_queries": 0,
+  "development_frames_checked": 6774,
+  "flights": {
+    "14": {
+      "archive": "complete",
+      "queries": 514,
+      "query_headers": [
+        [
+          1876,
+          1876,
+          "RGB"
+        ]
+      ],
+      "unique_capture_times": 514,
+      "attitude_records": 514,
+      "reference_tiles_total": 14720,
+      "reference_tiles_local": 14720,
+      "chip_coverage": {
+        "raster_pixels": 1357082580,
+        "uncovered_pixels": 10322580,
+        "regular_grid_right_gap_px": 24,
+        "regular_grid_bottom_gap_px": 245,
+        "edge_chip_only_centres": 0,
+        "uncovered_centres": 0,
+        "centred_squares_lost_to_chipping": {
+          "1024": 0,
+          "3072": 2
+        }
+      },
+      "central_reference": {
+        "width_px": 10500,
+        "height_px": 9600,
+        "width_m_lower": 2690,
+        "height_m_lower": 2846,
+        "frames_interior": 128,
+        "frames_with_700m_margin": 47
+      }
+    },
+    "18": {
+      "archive": "complete",
+      "queries": 305,
+      "query_headers": [
+        [
+          1876,
+          1876,
+          "RGB"
+        ]
+      ],
+      "unique_capture_times": 0,
+      "attitude_records": 0,
+      "reference_tiles_total": 1977,
+      "reference_tiles_local": 1977,
+      "chip_coverage": {
+        "raster_pixels": 9059040,
+        "uncovered_pixels": 319465,
+        "regular_grid_right_gap_px": 57,
+        "regular_grid_bottom_gap_px": 50,
+        "edge_chip_only_centres": 2,
+        "uncovered_centres": 0,
+        "centred_squares_lost_to_chipping": {
+          "1024": 5,
+          "3072": 0
+        }
+      }
+    },
+    "19": {
+      "archive": "complete",
+      "queries": 352,
+      "query_headers": [
+        [
+          1876,
+          1876,
+          "RGB"
+        ]
+      ],
+      "unique_capture_times": 0,
+      "attitude_records": 0,
+      "reference_tiles_total": 1140,
+      "reference_tiles_local": 1140,
+      "chip_coverage": {
+        "raster_pixels": 12226656,
+        "uncovered_pixels": 136656,
+        "regular_grid_right_gap_px": 39,
+        "regular_grid_bottom_gap_px": 4,
+        "edge_chip_only_centres": 0,
+        "uncovered_centres": 0,
+        "centred_squares_lost_to_chipping": {
+          "1024": 3,
+          "3072": 0
+        }
+      }
+    },
+    "20": {
+      "archive": "complete",
+      "queries": 350,
+      "query_headers": [
+        [
+          1876,
+          1876,
+          "RGB"
+        ]
+      ],
+      "unique_capture_times": 0,
+      "attitude_records": 0,
+      "reference_tiles_total": 2442,
+      "reference_tiles_local": 2442,
+      "chip_coverage": {
+        "raster_pixels": 10901695,
+        "uncovered_pixels": 144845,
+        "regular_grid_right_gap_px": 32,
+        "regular_grid_bottom_gap_px": 15,
+        "edge_chip_only_centres": 0,
+        "uncovered_centres": 0,
+        "centred_squares_lost_to_chipping": {
+          "1024": 4,
+          "3072": 0
+        }
+      }
+    },
+    "21": {
+      "archive": "complete",
+      "queries": 300,
+      "query_headers": [
+        [
+          1876,
+          1876,
+          "RGB"
+        ]
+      ],
+      "unique_capture_times": 300,
+      "attitude_records": 300,
+      "reference_tiles_total": 3809,
+      "reference_tiles_local": 3809,
+      "chip_coverage": {
+        "raster_pixels": 1051713018,
+        "uncovered_pixels": 28282758,
+        "regular_grid_right_gap_px": 448,
+        "regular_grid_bottom_gap_px": 441,
+        "edge_chip_only_centres": 1,
+        "uncovered_centres": 0,
+        "centred_squares_lost_to_chipping": {
+          "1024": 2,
+          "3072": 2
+        }
+      },
+      "central_reference": {
+        "width_px": 10200,
+        "height_px": 9180,
+        "width_m_lower": 2564,
+        "height_m_lower": 2722,
+        "frames_interior": 82,
+        "frames_with_700m_margin": 23
+      }
+    }
+  }
+}

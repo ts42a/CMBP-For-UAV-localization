@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "vufflens": 990,
+    "yverdon": 225
+  },
+  "forecasts": {
+    "completed_utc": "2026-12-20T21:09:53.194963Z",
+    "count": 1215,
+    "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+    "p0_lock_sha256": "1cf658f72d1dc8e5c25e87f68b666c71c2ff116615f74577803282471aa1f4e7",
+    "sha256": "af11b7fa85b4a9ff3e1e5a05d0066fc40c58a1dd690d763021576536ce60e610"
+  },
+  "forecasts_start": {
+    "forecasts_sha256": null,
+    "input_sha256": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+    "started_utc": "2026-12-20T21:09:40.301871Z"
+  },
+  "maximum_absolute_probability_difference": 7.771561172376096e-16,
+  "scripts": {
+    "check_gate.py": "43cda6bf12b27ff48170f88f74c10b07822cc5366c5d60e7ce9fdbcf796b9c04",
+    "scalar.py": "d89646add43efb41771b06fb94f7cc03a1c25e7a8bef2d830f315fbfb6602c80"
+  },
+  "verified_utc": "2026-12-20T21:10:19.082945+00:00"
+}

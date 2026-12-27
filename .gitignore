@@ -1,0 +1,196 @@
+# --- Data (UAV-VisLoc has no stated licence: never commit it) -------------
+datasets/raw/
+datasets/sample/
+datasets/full/
+# tile embeddings and SRTM tiles (rebuilt by scripts)
+datasets/cache/
+
+# --- Third-party material fetched for the literature review (copyright) ---
+sources/
+
+# --- AI workflow, internal plans and progress notes (kept locally) -------
+A_help/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.continue/
+.codex/
+.github/copilot-instructions.md
+*.prompt.md
+prompts/
+
+# --- Secrets and credentials ---------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+access_token
+.kaggle/
+
+# --- Personal account data and machine-specific outputs ------------------
+reports/stage10_kaggle_quota.json
+reports/stage10_kaggle_transfer.json
+
+# --- Logs, caches, build outputs ------------------------------------------
+*.log
+results/logs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+*.zip
+*.part
+*.tmp
+
+# --- Full-scale outputs: archived with scripts/protocol/archive_outputs.py -
+results/full/
+figures/full/
+
+# --- Environments and editors ---------------------------------------------
+.venv/
+.bootstrap/
+.ruff_cache/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Kaggle benchmark run log: /kaggle paths only, kept as evidence
+!results/stage10/kaggle_bench/runner.log
+
+# UAV-VisLoc imagery (drone frames, Google Earth-derived satellite crops): not cleared for
+# redistribution; panels are rebuilt locally from the dataset. Charts without imagery stay published.
+figures/h1_examples/
+figures/region03_validation/
+figures/sample_audit/
+figures/stage3a/example_*
+figures/stage3b/
+figures/stage3b_gate_v2/
+figures/stage5_pilot/
+figures/stage5_pilot_correct_sample/
+figures/stage5_pilot_incorrect/
+figures/verifier_cmp/
+
+# UAV-VisLoc per-frame metadata and anything carrying its coordinates or annotation values
+# (positions, heights, attitudes, map bounds): not cleared for redistribution. Kept locally;
+# scripts/protocol/package_kaggle.py adds the manifests to the private Kaggle code bundle.
+datasets/manifests/*.csv
+results/**/outcomes.csv
+results/**/*outcomes*.csv
+results/**/features.csv
+results/**/*.npz
+results/pilot/per_query_results*.csv
+results/stage5/pilot_*.csv
+reports/flight_stats.csv
+reports/footprint_validation.md
+reports/region_independence.md
+reports/region_stats.csv
+reports/sample_audit.md
+reports/sample_audit_raw_summary.json
+reports/stage2c_summary.json
+reports/stage3a_pilot_results.csv
+reports/stage3b_compare_dinov2_c2f.csv
+reports/stage3b_compare_dinov2_global.csv
+reports/stage3b_val_dinov2_c2f.csv
+reports/stage3b_val_dinov2_global.csv
+figures/regions_and_tracks.png
+figures/region03_footprints_overview.png
+
+# Kaggle kernel discovery: lists the private /kaggle/input paths, which carry the account name
+results/stage10/**/kernel_discovery.json
+
+# Local/full launcher runs contain frame positions, live replay states and private data.
+results/local/
+results/full/run_*/
+
+# Local paper evidence, frozen inputs, and document render intermediates
+paper/results/
+paper/frozen/
+paper/logs/
+paper/qa/
+paper/draft_extracted.txt
+# Author review materials and private machine-specific notes stay on the SSD.
+paper/p3/article.txt
+paper/p3/declarations.json
+output/pdf/P3/
+reports/p3/editorial.md
+reports/p0/independent.md
+results/analysis/
+
+# Downloaded articles and text extracted from the same files stay local.
+/tmp/pdfs/*.pdf
+/tmp/pdfs/*.txt
+
+# New localization products may contain annotations and map positions.
+/results/crop_policy_v1/**/candidates.csv
+/results/crop_policy_v1/**/diagnostics_*.csv
+/results/crop_policy_v1/**/derived*.csv
+/results/crop_policy_v1/**/derived/*.csv
+/results/crop_policy_v1/**/run_manifest.json
+/results/recal_v1/splits.csv
+
+# Historical launchers are source snapshots. Keep their runtime products private.
+/research/mac/final_run/**
+!/research/mac/final_run/*.py
+!/research/mac/final_run/development/
+!/research/mac/final_run/development/fresh.py
+!/research/mac/final_run/README.md
+!/research/mac/final_run/SHA256SUMS
+!/research/mac/final_run/benchmark.json
+/research/second_matcher/private/
+/research/second_matcher/estimates.csv
+/research/second_matcher/plan.json
+/research/second_matcher/sealed.json
+
+# Keep manuscripts, source imagery, sensitive records and controlled outputs off GitHub.
+/paper_revision_v1/
+/paper/submission/
+/paper/figures/
+/output/
+/tmp/
+/figures/
+/literature/
+/datasets/
+/reports/research_review_*/
+/reports/sample_frame_issues.csv
+*.docx
+*.pdf
+*.png
+*.jpg
+*.JPG
+*.tif
+*.tiff
+*.doc
+*.rtf
+*.tex
+*.jsonl
+**/private/
+**/predictions*.csv
+**/estimates.csv
+**/outcomes.csv
+/results/**
+!/results/stage5/
+!/results/stage5/pilot/
+!/results/stage5/pilot/run_manifest.json
+!/results/stage8/
+!/results/stage8/pilot_v3/
+!/results/stage8/pilot_v3/run_manifest.json
+!/research/mac/final_run/completion.json
+!/research/mac/final_run/v4/
+!/research/mac/final_run/v5/
+!/research/mac/final_run/v4/metrics_per_fold.csv
+!/research/mac/final_run/v4/metrics_per_fold_all_frames.csv
+!/research/mac/final_run/v5/metrics_per_fold.csv
+!/research/mac/final_run/v5/metrics_per_fold_all_frames.csv

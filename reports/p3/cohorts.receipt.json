@@ -1,0 +1,26 @@
+{
+  "scope": "UAV-VisLoc original development records only",
+  "private_coverage_sha256": "5ace11a274bea6518a76f48a4583fb67fd7151ad6551b8b81fc1e256bf072ccb",
+  "attempts": 59796,
+  "methods": {
+    "winner_tile": 35848,
+    "archive": 18872,
+    "retrieval_replay": 3993,
+    "unavoidable": 475,
+    "empty": 340,
+    "no_eligible_tile": 268
+  },
+  "photos_retrieved": 2004,
+  "eligible_crops": "2 and 3 tile contexts on up to 20 retrieved candidates",
+  "score_and_gap_tolerance": 6e-06,
+  "full_command": "python -B -m scripts.p3.cohorts",
+  "cached_command": "python -B -m scripts.p3.cohorts --cached-coverage",
+  "private_input_list_sha256": "7e107a2a173d3348c80ea40d8f4daafa71c629ad8bd268567fc25bc3d9c193db",
+  "private_input_count": 2050,
+  "private_case_sha256": "8048f07e307c4d88df35c67cc8669f8b1611d30e59c8807712a543542053fe6f",
+  "reliability_draws": 2000,
+  "seed": [
+    20261221,
+    "group number"
+  ]
+}

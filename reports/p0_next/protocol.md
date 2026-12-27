@@ -1,0 +1,33 @@
+# Swiss transfer protocol, version 2
+
+Internal decision of 20 December 2026, after reading the original results, source documentation, Swiss reference measurements and preliminary geometry checks. No Swiss query has been matched, scored or used to train or choose a localization or forecasting model in this study. This is separate from [version 1](../p0/transfer.md), which stays closed. No revised number for the Chinese flights follows from testing in Switzerland.
+
+## Population and stopping rule
+
+Use one distinct survey at each of two sites. Count a site once regardless of the number of captures, tracks or draws. Include every photo that qualifies under the [Yverdon plan](yverdon_plan.md) in HEIG-VD 0045. Use the [Vufflens checks](navigation.md) for EPFL IGN6, restricted further to exposures with all observed markers outside the IGN8 calibration marker set and spatially distinct from those marks. This last restriction was added after learning how calibration was done and inspecting survey residuals. It is a deliberate conservative choice. Treat the whole IGN8 flight as calibration. No pooling across the two sites before estimating the two contrasts.
+
+Fix sample size to those two complete sets before outcomes, expecting up to 25 and 110 photos respectively after metadata checks. Missing selected images, incomplete coverage, empty cohorts, duplicate source photos, failed integrity checks or unresolved flight identities block release of the pair. No recruitment, retuning, redrawing priors or exclusions after an outcome. The survey checks select a restricted sample with known ground visibility, not a random sample of flights.
+
+## Comparison
+
+Estimate the change in Brier score for predicting acceptance within 100 m of the ground projection of the geometric image centre. Use the exact [fixed models and development procedure](../p0/transfer.md#frozen-forecasts-and-analysis) selected on the quarantined development set. The comparator is 0.5. Use the twelve allowed numeric search geometry and map texture features. Use no support labels, identity, image metadata, locations, histories, clock or measured outcomes as model inputs. No online training or label delivery is necessary. Use one perturbed prior and radius at a time to extract features. The forecaster never receives the query image. Freeze all probabilities and their digest before any fixes or labels are released.
+
+For this retrospective task only, use the 2023 SWISSIMAGE aerial orthophotos, including where acquisition postdates the flight. Form a WGS84 north-up grid at nominal 20 cm ground spacing on each map, using complete surrounding LV95 coverage. These are independent reference acquisitions with different sensors, seasons, dates and resolution from development. They do not recreate a satellite service or the information available to the aircraft on its flight date. No claim of live forecasting, safe navigation or operational utility.
+
+The simulator uses the unrounded version 1 offset and shift functions, seed 20260927, flight keys 0045 and ign6, source basenames with original case, radii 100, 300 and 1000 m, and zero-based draws 0 through 2. The custodian alone keeps those keys, true centres, capture records, reference checks and uncertainty. Strip image metadata, preserve native sample values, replicate grey into RGB and keep native orientation. Use the [fixed DINOv2 localizer](../../configs/matcher_stage4_frozen.yaml), 1024 pixel tiles on a 512 pixel stride, context scales 2 and 3 and patch_20. No changes after seeing results. Rejections including empty searches score zero. Software failure or missing output invalidates the pair.
+
+## Interpretation and uncertainty
+
+Distance is WGS84 geodesic distance in metres. Include a sensitivity radius of at least 5 m per image, increased if the sum of its geometry sensitivity, a 1 m map allowance and a 0.5 m coordinate allowance exceeds 5 m. These conservative engineering choices have no specified probability coverage. For an accepted fix at distance d with radius u, assign 1 only if d + u ≤ 100, assign 0 only if d − u > 100, and retain both possibilities otherwise. Never discard uncertain rows. With ambiguity, withhold the single primary score and report the range over both possible labels per ambiguous row. Use the same label for both predictions. Repeat at twice the radius as sensitivity.
+
+Subtract texture squared error from comparator squared error. Average nine draws within photo, all photos within site, then the two sites equally. Prespecify zero as the directional boundary. A range containing zero does not determine direction. Show both sites, both extremes, rejection and ambiguity counts and all failures. There is no operational margin or population significance test. This small, heterogeneous comparison cannot establish a generalization rate.
+
+Keep evaluation closed at P0. A separate evaluator must confirm the locked inputs and run the frozen procedure in isolation. Neither model gets file access to the private ledger or the other attempts. Local checksums detect changes against a trusted copy of the lock. They provide no external timestamp or proof of independent custody.
+
+## Pre-outcome amendment on grid spacing
+
+20 December 2026, before creating either search map or running a model. The preceding protocol text had SHA-256 `5c217355c00eb7094f02aac212ad79d0f2d700b217bb87d35068046f5bbb3880`. During independent review a projection of the camera footprint through the fixed 448-pixel resize revealed an incompatibility with the minimum accepted similarity scale of 0.25. On a 20 cm grid the local scale at the centre of a correct 2× crop is about 0.126–0.150 in Yverdon. The 3× crop makes it smaller. At Vufflens many 2× crops also fall below the threshold. This geometric check used no localization outputs.
+
+**Use 10 cm nominal grid spacing on both sites.** Use the same 20 cm overview everywhere, including the cores. Sample directly onto the 10 cm grid by bilinear interpolation. This restores the nominal spacing of SWISSIMAGE, without restoring any lost detail. The physical widths of 2× and 3× crops become 204.8 and 307.2 m. The new estimated 2× scales are 0.252–0.301 and 0.425–0.655 respectively. Yverdon remains close to the limit and the 3× crop remains disadvantaged there. Retain both scales and every qualifying photo. This is an adaptation to the camera geometries and narrows inference to this preprocessing. Do not optimize over scales after outcomes.
+
+Construct a fresh retrieval index per attempt or clear its full cache before and after each call. The frozen verification cache contains per-query results keyed by Python object identity, which a later query could reuse.

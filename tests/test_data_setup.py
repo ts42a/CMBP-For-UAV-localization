@@ -256,12 +256,16 @@ class FrameExclusionTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 load_frame_exclusions('custom_missing_exclusions.csv', root)
 
-    def test_committed_reference_has_all_eligible_pilot_frames(self):
-        sys.path.insert(0, str(ROOT / 'scripts/localization'))
-        from frame_exclusions import load_frame_exclusions, PILOT_PREDICTIONS
-        keys, _ = load_frame_exclusions(PILOT_PREDICTIONS, ROOT)
-        self.assertEqual(len(keys), 100)
-        self.assertEqual({r for r, _ in keys}, {'01','02','03','04','05','06','08','09','10','11'})
+    def test_public_pilot_totals_cover_the_eligible_regions(self):
+        import csv
+        with (ROOT / "reports/p3/cohorts.csv").open(encoding="utf-8", newline="") as f:
+            rows = [r for r in csv.DictReader(f) if r["cohort"] == "pilot"]
+        regions = {"01", "02", "03", "04", "05", "06", "08", "09", "10", "11"}
+        self.assertEqual(len(rows), 11)
+        self.assertEqual({r["region"] for r in rows}, regions | {"all"})
+        for row in rows:
+            frames = 100 if row["region"] == "all" else 10
+            self.assertEqual((int(row["frames"]), int(row["attempts"])), (frames, 9 * frames))
 
 
 class TerrainTests(unittest.TestCase):

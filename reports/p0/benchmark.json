@@ -1,0 +1,67 @@
+{
+  "scope": "development benchmark only, A0, M0 raw and M1-M3 fixed-effects calibration",
+  "verified_navigation_positions": 0,
+  "test_outcome_access": false,
+  "evidence_sha256": "7ef74b7b98580471b64695c3b87ef250460acb45f131c718edccde3caf6c564d",
+  "ledger_sha256": "117fbe0a0c7ed4570b93badc26aad8e2b655e22d77535e72247f0b64677cfa0a",
+  "original_metric_rows_reproduced": 70,
+  "original_vs_associated_scored_photos_in_common_interval": 83,
+  "runs": {
+    "original": {
+      "all_attempts": 60696,
+      "scored_attempts": 59796,
+      "scored_outcomes": {
+        "rejected": 30401,
+        "accepted_correct": 28498,
+        "accepted_incorrect": 897
+      },
+      "scored_on_83_nonpilot_reassigned_photos": {
+        "rejected": 687,
+        "accepted_incorrect": 54,
+        "accepted_correct": 6
+      },
+      "macro_brier": {
+        "M0_constant": 0.28092120010385063,
+        "M1_texture": 0.26010438338148134,
+        "M2_dino": 0.2983177400503998,
+        "M3_dino_distinct": 0.2971181187436605
+      }
+    },
+    "quarantine": {
+      "all_attempts": 59868,
+      "scored_attempts": 58995,
+      "scored_outcomes": {
+        "rejected": 29692,
+        "accepted_correct": 28492,
+        "accepted_incorrect": 811
+      },
+      "scored_on_83_nonpilot_reassigned_photos": {},
+      "macro_brier": {
+        "M0_constant": 0.282046759628628,
+        "M1_texture": 0.26168567334128806,
+        "M2_dino": 0.3015553101870143,
+        "M3_dino_distinct": 0.3003820333634117
+      }
+    },
+    "associated": {
+      "all_attempts": 60642,
+      "scored_attempts": 59742,
+      "scored_outcomes": {
+        "rejected": 30312,
+        "accepted_correct": 28592,
+        "accepted_incorrect": 838
+      },
+      "scored_on_83_nonpilot_reassigned_photos": {
+        "rejected": 620,
+        "accepted_correct": 100,
+        "accepted_incorrect": 27
+      },
+      "macro_brier": {
+        "M0_constant": 0.2811250324699072,
+        "M1_texture": 0.26115897048133574,
+        "M2_dino": 0.30031266879695845,
+        "M3_dino_distinct": 0.29888483306170044
+      }
+    }
+  }
+}
