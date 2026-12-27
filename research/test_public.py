@@ -9,6 +9,12 @@ import study
 
 
 class PublicChecks(unittest.TestCase):
+    def test_article_tables(self):
+        rows = study.article_tables()
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(sum(len(row) for table in rows for row in table), 387)
+        self.assertEqual(rows[-1][-1][-3:], ["−0.01923", "−0.01015", "−0.02937"])
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

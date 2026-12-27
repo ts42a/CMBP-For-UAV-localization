@@ -46,21 +46,28 @@ def same_prior(a: dict, b: dict) -> bool:
 
 
 def timing(rs: list[dict]) -> dict:
-    by_r = {}
-    for R in sorted({int(r["radius_m"]) for r in rs}):
-        v = np.array([float(r["runtime_s"]) for r in rs if int(r["radius_m"]) == R])
-        by_r[str(R)] = {"median_s": round(float(np.median(v)), 3), "mean_s": round(float(v.mean()), 3)}
-    frames = {}
-    for r in rs:
-        frames.setdefault((r["region"], r["filename"]), float(r["frame_setup_s"]))
-    per_frame = {}
-    for r in rs:
-        k = (r["region"], r["filename"])
-        per_frame[k] = per_frame.get(k, frames[k]) + float(r["runtime_s"])
-    pf = np.array(list(per_frame.values()))
-    return {"attempt_wall_by_radius": by_r, "attempt_wall_mean_s": round(float(np.mean([float(r["runtime_s"]) for r in rs])), 3),
-            "frame_setup_mean_s": round(float(np.mean(list(frames.values()))), 3),
-            "frame_total_mean_s": round(float(pf.mean()), 2), "frame_total_median_s": round(float(np.median(pf)), 2)}
+    # Keep input order and count the first setup time only once per photograph.
+    setup, totals, by_radius = {}, {}, {}
+    durations = []
+    for row in rs:
+        frame = (row["region"], row["filename"])
+        if frame not in setup:
+            setup[frame] = totals[frame] = float(row["frame_setup_s"])
+        wall = float(row["runtime_s"])
+        totals[frame] += wall
+        by_radius.setdefault(int(row["radius_m"]), []).append(wall)
+        durations.append(wall)
+    frame_times = list(totals.values())
+    return {
+        "attempt_wall_by_radius": {
+            str(radius): {"median_s": round(float(np.median(group)), 3), "mean_s": round(float(np.mean(group)), 3)}
+            for radius, group in sorted(by_radius.items())
+        },
+        "attempt_wall_mean_s": round(float(np.mean(durations)), 3),
+        "frame_setup_mean_s": round(float(np.mean(list(setup.values()))), 3),
+        "frame_total_mean_s": round(float(np.mean(frame_times)), 2),
+        "frame_total_median_s": round(float(np.median(frame_times)), 2),
+    }
 
 
 def main() -> int:

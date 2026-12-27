@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import argparse
 import hashlib
+import json
 import math
 import statistics
 import zipfile
@@ -33,6 +34,13 @@ for p in (FULL, REPORTS, MANIFESTS):
     p.mkdir(parents=True, exist_ok=True)
 
 
+def record_issue(issues, region, code, item, evidence, *, severity="definite"):
+    issues.append({
+        "severity": severity, "reason_code": code, "region": region,
+        "item": item, "evidence": evidence,
+    })
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -49,12 +57,13 @@ def haversine_m(lat1, lon1, lat2, lon2) -> float:
 def sha256_file(path: Path, chunk: int = 8 * 1024 * 1024) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
-        while True:
-            b = f.read(chunk)
-            if not b:
-                break
-            h.update(b)
+        for block in iter(lambda: f.read(chunk), b""):
+            h.update(block)
     return h.hexdigest().upper()
+
+
+def region_folders(root):
+    return [p for p in root.iterdir() if p.is_dir() and p.name.isdigit()]
 
 
 def find_extract_root() -> Path | None:
@@ -62,104 +71,68 @@ def find_extract_root() -> Path | None:
     for base in (FULL_EXTRACT, FULL):
         if not base.is_dir():
             continue
-        candidates = [base]
-        for child in base.iterdir():
-            if child.is_dir():
-                candidates.append(child)
+        candidates = [base, *(child for child in base.iterdir() if child.is_dir())]
         for c in candidates:
             if (c / "01").is_dir() and (c / "11").is_dir():
                 return c
         for c in candidates:
-            nums = [p.name for p in c.iterdir() if p.is_dir() and p.name.isdigit()]
-            if len(nums) >= 5:
+            if len(region_folders(c)) >= 5:
                 return c
     return None
 
 
 def list_range_csv(root: Path) -> Path | None:
-    hits = list(root.glob("satellite*coordinates*range*.csv"))
-    return hits[0] if hits else None
+    return next(root.glob("satellite*coordinates*range*.csv"), None)
+
+
+# A missing or malformed raster must retain the same column order as a valid one.
+SATELLITE_FIELDS = (
+    "shape_h", "shape_w", "bands", "dtype", "tiled", "tile_w", "tile_h", "nodata",
+    "crs_epsg", "geo_ascii", "gt_raster_type", "pixel_is_area", "tiepoint", "pixel_scale",
+    "bounds_west", "bounds_east", "bounds_north", "bounds_south",
+    "csv_LT_lat", "csv_LT_lon", "csv_RB_lat", "csv_RB_lon", "csv_vs_tif_delta_max",
+    "georef_status", "error",
+)
 
 
 def inspect_satellite(path: Path, range_row: dict | None) -> dict:
+    exists = path.exists()
     out = {
-        "satellite_path": str(path),
-        "filename": path.name,
-        "size_bytes": path.stat().st_size if path.exists() else "",
-        "exists": path.exists(),
-        "shape_h": "",
-        "shape_w": "",
-        "bands": "",
-        "dtype": "",
-        "tiled": "",
-        "tile_w": "",
-        "tile_h": "",
-        "nodata": "",
-        "crs_epsg": "",
-        "geo_ascii": "",
-        "gt_raster_type": "",
-        "pixel_is_area": "",
-        "tiepoint": "",
-        "pixel_scale": "",
-        "bounds_west": "",
-        "bounds_east": "",
-        "bounds_north": "",
-        "bounds_south": "",
-        "csv_LT_lat": "",
-        "csv_LT_lon": "",
-        "csv_RB_lat": "",
-        "csv_RB_lon": "",
-        "csv_vs_tif_delta_max": "",
-        "georef_status": "",
-        "error": "",
+        "satellite_path": str(path), "filename": path.name,
+        "size_bytes": path.stat().st_size if exists else "", "exists": exists,
+        **dict.fromkeys(SATELLITE_FIELDS, ""),
     }
-    if not path.exists():
+    if not exists:
         out["georef_status"] = "missing_file"
         return out
     try:
         with tifffile.TiffFile(path) as tif:
             page = tif.pages[0]
             shape = page.shape
-            if len(shape) == 3:
-                h, w, bands = shape
-            elif len(shape) == 2:
-                h, w, bands = shape[0], shape[1], 1
-            else:
-                h, w, bands = shape[0], shape[1] if len(shape) > 1 else 1, 1
-            out.update(
-                {
-                    "shape_h": h,
-                    "shape_w": w,
-                    "bands": bands,
-                    "dtype": str(page.dtype),
-                    "tiled": page.is_tiled,
-                    "tile_w": page.tilewidth,
-                    "tile_h": page.tilelength,
-                }
-            )
+            h = shape[0]
+            w = shape[1] if len(shape) > 1 else 1
+            bands = shape[2] if len(shape) == 3 else 1
+            out.update(shape_h=h, shape_w=w, bands=bands, dtype=str(page.dtype),
+                       tiled=page.is_tiled, tile_w=page.tilewidth, tile_h=page.tilelength)
             tags = page.tags
             if "GDAL_NODATA" in tags:
                 out["nodata"] = tags["GDAL_NODATA"].value
-            if "ModelTiepointTag" in tags:
-                out["tiepoint"] = str(tags["ModelTiepointTag"].value)
-            if "ModelPixelScaleTag" in tags:
-                out["pixel_scale"] = str(tags["ModelPixelScaleTag"].value)
-            if "GeoAsciiParamsTag" in tags:
-                out["geo_ascii"] = str(tags["GeoAsciiParamsTag"].value)
+            for tag, field in (("ModelTiepointTag", "tiepoint"), ("ModelPixelScaleTag", "pixel_scale"),
+                               ("GeoAsciiParamsTag", "geo_ascii")):
+                if tag in tags:
+                    out[field] = str(tags[tag].value)
             if "GeoKeyDirectoryTag" in tags:
                 keys = tags["GeoKeyDirectoryTag"].value
-                # GeoKey directory: [version, rev, numkeys, ...] then triples
+                # The header and each directory entry contain four unsigned shorts.
                 try:
                     arr = list(keys)
-                    i = 4
-                    while i + 3 < len(arr):
+                    for i in range(4, len(arr) - 3, 4):
                         key, loc, count, val = arr[i : i + 4]
                         if key == 2048:  # GeographicTypeGeoKey
                             out["crs_epsg"] = val
                         if key == 1025:  # GTRasterTypeGeoKey
                             out["gt_raster_type"] = val
                             out["pixel_is_area"] = val == 1
-                        i += 4
                 except Exception as e:
                     out["error"] = f"geokey_parse:{e}"
             # bounds from tiepoint + scale + dims (PixelIsArea edge)
@@ -170,32 +143,20 @@ def inspect_satellite(path: Path, range_row: dict | None) -> dict:
                 west = float(tp[3])
                 north = float(tp[4])
                 sx, sy = float(sc[0]), float(sc[1])
-                east = west + sx * w
-                south = north - sy * h
-                out.update(
-                    {
-                        "bounds_west": west,
-                        "bounds_east": east,
-                        "bounds_north": north,
-                        "bounds_south": south,
-                        "georef_status": "embedded_geotiff",
-                    }
-                )
+                out.update(bounds_west=west, bounds_east=west + sx * w,
+                           bounds_north=north, bounds_south=north - sy * h,
+                           georef_status="embedded_geotiff")
             else:
                 out["georef_status"] = "no_model_tags"
         if range_row:
-            out["csv_LT_lat"] = range_row.get("LT_lat_map", "")
-            out["csv_LT_lon"] = range_row.get("LT_lon_map", "")
-            out["csv_RB_lat"] = range_row.get("RB_lat_map", "")
-            out["csv_RB_lon"] = range_row.get("RB_lon_map", "")
+            corners = {"west": "LT_lon", "north": "LT_lat", "east": "RB_lon", "south": "RB_lat"}
+            for corner in corners.values():
+                out[f"csv_{corner}"] = range_row.get(f"{corner}_map", "")
             try:
-                deltas = [
-                    abs(float(out["bounds_west"]) - float(out["csv_LT_lon"])),
-                    abs(float(out["bounds_north"]) - float(out["csv_LT_lat"])),
-                    abs(float(out["bounds_east"]) - float(out["csv_RB_lon"])),
-                    abs(float(out["bounds_south"]) - float(out["csv_RB_lat"])),
-                ]
-                out["csv_vs_tif_delta_max"] = max(deltas)
+                out["csv_vs_tif_delta_max"] = max(
+                    abs(float(out[f"bounds_{edge}"]) - float(out[f"csv_{corner}"]))
+                    for edge, corner in corners.items()
+                )
             except Exception:
                 out["csv_vs_tif_delta_max"] = "compare_failed"
     except Exception as e:
@@ -225,6 +186,15 @@ def parse_ts(s: str):
     return None
 
 
+def measure_summary(values):
+    """Reuse one median calculation per variable across the flight and region reports."""
+    return {
+        "min": min(values, default=""),
+        "median": statistics.median(values) if values else "",
+        "max": max(values, default=""),
+    }
+
+
 def inventory_region(region_id: str, region_dir: Path, range_by_map: dict, issues: list) -> dict:
     drone_dir = region_dir / "drone"
     csv_path = region_dir / f"{region_id}.csv"
@@ -242,189 +212,79 @@ def inventory_region(region_id: str, region_dir: Path, range_by_map: dict, issue
             headers = list(reader.fieldnames or [])
             rows = list(reader)
     else:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "missing_region_csv",
-                "region": region_id,
-                "item": str(csv_path),
-                "evidence": "expected XX.csv absent",
-            }
-        )
+        record_issue(issues, region_id, "missing_region_csv", str(csv_path), "expected XX.csv absent")
 
     # mapname alias: try 03.tif and satellite03.tif
     range_row = range_by_map.get(f"{region_id}.tif") or range_by_map.get(f"satellite{region_id}.tif")
     region_label = (range_row or {}).get("region", "")
 
     # correspondence
-    csv_names = [r.get("filename", "").strip() for r in rows]
-    csv_set = {n.upper() for n in csv_names if n}
-    jpg_set = set(jpgs)
-    missing = sorted(csv_set - jpg_set)
-    orphans = sorted(jpg_set - csv_set)
-    dup_counts = Counter(n.upper() for n in csv_names if n)
+    names = (r.get("filename", "").strip().upper() for r in rows)
+    dup_counts = Counter(name for name in names if name)
+    missing = sorted(dup_counts.keys() - jpgs.keys())
+    orphans = sorted(jpgs.keys() - dup_counts.keys())
     dups = [k for k, v in dup_counts.items() if v > 1]
     for name in missing:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "missing_image_for_csv_row",
-                "region": region_id,
-                "item": name,
-                "evidence": f"listed in {csv_path.name} but no matching file under drone/",
-            }
-        )
+        record_issue(issues, region_id, "missing_image_for_csv_row", name,
+                     f"listed in {csv_path.name} but no matching file under drone/")
     for name in orphans:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "orphan_image",
-                "region": region_id,
-                "item": name,
-                "evidence": "JPG present without CSV row",
-            }
-        )
+        record_issue(issues, region_id, "orphan_image", name, "JPG present without CSV row")
     for name in dups:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "duplicate_csv_filename",
-                "region": region_id,
-                "item": name,
-                "evidence": f"filename appears {dup_counts[name]} times in CSV",
-            }
-        )
+        record_issue(issues, region_id, "duplicate_csv_filename", name,
+                     f"filename appears {dup_counts[name]} times in CSV")
 
-    # numeric validity
-    lats, lons, heights, omegas, kappas, phi1s, phi2s = [], [], [], [], [], [], []
-    dates = []
-    invalid = 0
-    usable_meta = 0
-    manifest_rows = []
+    measures = {key: [] for key in ("height", "Omega", "Kappa", "Phi1", "Phi2")}
+    lats, lons, dates, ordered, manifest_rows = [], [], [], [], []
+    invalid = usable_meta = 0
     for r in rows:
         fn = (r.get("filename") or "").strip()
         img = jpgs.get(fn.upper())
-        exists = img is not None
+        valid_coords = False
         try:
-            lat = float(r["lat"])
-            lon = float(r["lon"])
-            height = float(r["height"])
-            omega = float(r.get("Omega", "nan"))
-            kappa = float(r.get("Kappa", "nan"))
-            phi1 = float(r.get("Phi1", "nan"))
-            phi2 = float(r.get("Phi2", "nan"))
-            ok_coords = math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180
-            if not ok_coords:
-                invalid += 1
-                issues.append(
-                    {
-                        "severity": "definite",
-                        "reason_code": "invalid_coordinates",
-                        "region": region_id,
-                        "item": fn,
-                        "evidence": f"lat={r.get('lat')} lon={r.get('lon')}",
-                    }
-                )
-            else:
+            lat, lon = float(r["lat"]), float(r["lon"])
+            valid_coords = -90 <= lat <= 90 and -180 <= lon <= 180
+            # Timing uses all finite pairs, even if a separate metadata field fails.
+            ts = parse_ts(r.get("date", ""))
+            if ts is not None and math.isfinite(lat) and math.isfinite(lon):
+                ordered.append((ts, lat, lon, r.get("filename", "")))
+            values = {"height": float(r["height"])}
+            values.update({key: float(r.get(key, "nan")) for key in measures if key != "height"})
+        except (KeyError, TypeError, ValueError) as e:
+            invalid += 1
+            record_issue(issues, region_id, "unparseable_metadata_row", fn, str(e))
+        else:
+            if valid_coords:
                 lats.append(lat)
                 lons.append(lon)
-                if exists:
-                    usable_meta += 1
-            if math.isfinite(height):
-                heights.append(height)
+                usable_meta += int(img is not None)
             else:
-                issues.append(
-                    {
-                        "severity": "investigate",
-                        "reason_code": "nonfinite_height",
-                        "region": region_id,
-                        "item": fn,
-                        "evidence": r.get("height"),
-                    }
-                )
-            for name, val, bucket in [
-                ("Omega", omega, omegas),
-                ("Kappa", kappa, kappas),
-                ("Phi1", phi1, phi1s),
-                ("Phi2", phi2, phi2s),
-            ]:
-                if math.isfinite(val):
-                    bucket.append(val)
+                invalid += 1
+                record_issue(issues, region_id, "invalid_coordinates", fn,
+                             f"lat={r.get('lat')} lon={r.get('lon')}")
+            for key, value in values.items():
+                if math.isfinite(value):
+                    measures[key].append(value)
+                elif key == "height":
+                    record_issue(issues, region_id, "nonfinite_height", fn, r[key], severity="investigate")
             dates.append(r.get("date", ""))
-        except Exception as e:
-            invalid += 1
-            issues.append(
-                {
-                    "severity": "definite",
-                    "reason_code": "unparseable_metadata_row",
-                    "region": region_id,
-                    "item": fn,
-                    "evidence": str(e),
-                }
-            )
-            lat = lon = height = omega = kappa = phi1 = phi2 = ""
-        manifest_rows.append(
-            {
-                "region_folder": region_id,
-                "map_id": region_id,
-                "flight_id": region_id,  # README: one flight per map folder; relationship recorded explicitly
-                "num": r.get("num", ""),
-                "filename": fn,
-                "image_path": str(img) if img else "",
-                "image_exists": exists,
-                "date": r.get("date", ""),
-                "lat": r.get("lat", ""),
-                "lon": r.get("lon", ""),
-                "height": r.get("height", ""),
-                "Omega": r.get("Omega", ""),
-                "Kappa": r.get("Kappa", ""),
-                "Phi1": r.get("Phi1", ""),
-                "Phi2": r.get("Phi2", ""),
-                "region_label_from_range_csv": region_label,
-                "metadata_valid_coords": bool(lats and fn and exists) if False else "",  # filled below
-            }
-        )
 
-    # fix metadata_valid_coords properly
-    for i, r in enumerate(rows):
-        try:
-            lat = float(r["lat"])
-            lon = float(r["lon"])
-            ok = math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180
-            exists = jpgs.get((r.get("filename") or "").strip().upper()) is not None
-            manifest_rows[i]["metadata_valid_coords"] = ok and exists
-            # note: valid coords != verified localization GT
-        except Exception:
-            manifest_rows[i]["metadata_valid_coords"] = False
+        # Coordinate validity is independent of orientation and does not certify ground truth.
+        manifest_rows.append({
+            "region_folder": region_id, "map_id": region_id, "flight_id": region_id,
+            "num": r.get("num", ""), "filename": fn,
+            "image_path": str(img) if img else "", "image_exists": img is not None,
+            **{field: r.get(field, "") for field in ("date", "lat", "lon", *measures)},
+            "region_label_from_range_csv": region_label,
+            "metadata_valid_coords": valid_coords and img is not None,
+        })
 
-    # temporal / spacing
-    ordered = []
-    for r in rows:
-        ts = parse_ts(r.get("date", ""))
-        try:
-            lat = float(r["lat"])
-            lon = float(r["lon"])
-        except Exception:
-            continue
-        if ts is None or not (math.isfinite(lat) and math.isfinite(lon)):
-            continue
-        ordered.append((ts, lat, lon, r.get("filename", "")))
     ordered.sort(key=lambda x: x[0])
     dt_s, dist_m = [], []
     for a, b in zip(ordered, ordered[1:]):
         dt_s.append((b[0] - a[0]).total_seconds())
         dist_m.append(haversine_m(a[1], a[2], b[1], b[2]))
 
-    def summ(vals):
-        if not vals:
-            return {"min": "", "median": "", "max": "", "n": 0}
-        return {
-            "min": min(vals),
-            "median": statistics.median(vals),
-            "max": max(vals),
-            "n": len(vals),
-        }
-
+    timing = measure_summary(dt_s)
     q_dist = quantiles(dist_m)
     # large gaps: > q99 or > 5x median
     med = q_dist.get("q50") or (statistics.median(dist_m) if dist_m else None)
@@ -439,65 +299,38 @@ def inventory_region(region_id: str, region_dir: Path, range_by_map: dict, issue
     sat_meta_list = []
     canonical = region_dir / f"satellite{region_id}.tif"
     if not sat_paths:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "missing_satellite_tif",
-                "region": region_id,
-                "item": f"satellite{region_id}.tif",
-                "evidence": "no satellite*.tif under region folder",
-            }
-        )
+        record_issue(issues, region_id, "missing_satellite_tif", f"satellite{region_id}.tif",
+                     "no satellite*.tif under region folder")
     elif not canonical.exists() and len(sat_paths) > 1:
-        issues.append(
-            {
-                "severity": "investigate",
-                "reason_code": "multi_tile_satellite_map",
-                "region": region_id,
-                "item": ",".join(p.name for p in sat_paths),
-                "evidence": f"canonical {canonical.name} absent; {len(sat_paths)} tile GeoTIFFs present",
-            }
-        )
+        record_issue(issues, region_id, "multi_tile_satellite_map", ",".join(p.name for p in sat_paths),
+                     f"canonical {canonical.name} absent; {len(sat_paths)} tile GeoTIFFs present", severity="investigate")
     for sp in sat_paths:
         sm = inspect_satellite(sp, range_row)
         sat_meta_list.append(sm)
         if sm.get("georef_status") not in {"embedded_geotiff"}:
-            issues.append(
-                {
-                    "severity": "investigate",
-                    "reason_code": "satellite_georef_incomplete",
-                    "region": region_id,
-                    "item": sp.name,
-                    "evidence": sm.get("georef_status") or sm.get("error"),
-                }
-            )
-        elif sm.get("csv_vs_tif_delta_max") not in ("", None) and isinstance(
-            sm.get("csv_vs_tif_delta_max"), (int, float)
-        ):
-            if float(sm["csv_vs_tif_delta_max"]) > 1e-6:
-                issues.append(
-                    {
-                        "severity": "investigate",
-                        "reason_code": "satellite_bounds_csv_mismatch",
-                        "region": region_id,
-                        "item": sp.name,
-                        "evidence": f"max_abs_delta={sm['csv_vs_tif_delta_max']} (tile may be chip not full map)",
-                    }
-                )
+            record_issue(issues, region_id, "satellite_georef_incomplete", sp.name,
+                         sm.get("georef_status") or sm.get("error"), severity="investigate")
+        else:
+            delta = sm.get("csv_vs_tif_delta_max")
+            if isinstance(delta, (int, float)) and delta > 1e-6:
+                record_issue(issues, region_id, "satellite_bounds_csv_mismatch", sp.name,
+                             f"max_abs_delta={delta} (tile may be chip not full map)", severity="investigate")
     sat_meta = sat_meta_list[0] if sat_meta_list else inspect_satellite(canonical, range_row)
 
-    # platform/camera unknown from files (sample had no EXIF); record unknown unless docs map region
-    platform = "unknown"
-    camera = "unknown"
-
+    satellite_file = "|".join(p.name for p in sat_paths)
+    measure_fields = {
+        f"{field}_{stat}": value
+        for field, values in measures.items()
+        for stat, value in measure_summary(values).items()
+    }
     flight_stats = {
         "flight_id": region_id,
         "region_folder": region_id,
         "map_id": region_id,
         "region_label": region_label,
         "relationship_note": "README/Fig.2: one satellite map encompasses images from a single drone flight; folder id shared across map/flight/CSV",
-        "platform": platform,
-        "camera": camera,
+        "platform": "unknown",
+        "camera": "unknown",
         "platform_camera_evidence": "not stated per-region in release files; paper: mix of fixed-wing and multi-rotor; sample JPGs had no EXIF",
         "n_csv_rows": len(rows),
         "n_jpg": len(jpgs),
@@ -512,65 +345,43 @@ def inventory_region(region_id: str, region_dir: Path, range_by_map: dict, issue
         "timezone": "unresolved",
         "height_col": "height",
         "height_ref": "unresolved (AGL/AMSL/ellipsoid not stated)",
-        "height_min": summ(heights)["min"],
-        "height_median": summ(heights)["median"],
-        "height_max": summ(heights)["max"],
-        "Omega_min": summ(omegas)["min"],
-        "Omega_median": summ(omegas)["median"],
-        "Omega_max": summ(omegas)["max"],
-        "Kappa_min": summ(kappas)["min"],
-        "Kappa_median": summ(kappas)["median"],
-        "Kappa_max": summ(kappas)["max"],
-        "Phi1_min": summ(phi1s)["min"],
-        "Phi1_median": summ(phi1s)["median"],
-        "Phi1_max": summ(phi1s)["max"],
-        "Phi2_min": summ(phi2s)["min"],
-        "Phi2_median": summ(phi2s)["median"],
-        "Phi2_max": summ(phi2s)["max"],
+        **measure_fields,
         "phi_convention_note": "Paper footnote: Phi is drone heading; 0=due east; north positive; south negative; range [-180,180]. CSV has Phi1/Phi2; Phi1 preferred per README. Units degrees per paper.",
-        "lat_min": min(lats) if lats else "",
-        "lat_max": max(lats) if lats else "",
-        "lon_min": min(lons) if lons else "",
-        "lon_max": max(lons) if lons else "",
-        "temporal_dt_median_s": summ(dt_s)["median"],
-        "temporal_dt_max_s": summ(dt_s)["max"],
+        "lat_min": min(lats, default=""),
+        "lat_max": max(lats, default=""),
+        "lon_min": min(lons, default=""),
+        "lon_max": max(lons, default=""),
+        "temporal_dt_median_s": timing["median"],
+        "temporal_dt_max_s": timing["max"],
         "ground_spacing_median_m": q_dist.get("q50", ""),
         "ground_spacing_q90_m": q_dist.get("q90", ""),
         "ground_spacing_q95_m": q_dist.get("q95", ""),
         "ground_spacing_q99_m": q_dist.get("q99", ""),
-        "ground_spacing_max_m": max(dist_m) if dist_m else "",
+        "ground_spacing_max_m": max(dist_m, default=""),
         "n_large_ground_gaps": len(large_gaps),
         "large_gap_examples": "; ".join(f"{a}->{b}:{d:.1f}m" for a, b, d in large_gaps[:5]),
-        "satellite_file": "|".join(p.name for p in sat_paths) if sat_paths else "",
+        "satellite_file": satellite_file,
         "csv_headers": "|".join(headers),
     }
 
     region_stats = {
-        "region_folder": region_id,
-        "map_id": region_id,
-        "flight_id": region_id,
-        "region_label": region_label,
-        "n_jpg": len(jpgs),
-        "n_csv_rows": len(rows),
-        "n_usable_metadata_coords": usable_meta,
+        **{key: flight_stats[key] for key in (
+            "region_folder", "map_id", "flight_id", "region_label",
+            "n_jpg", "n_csv_rows", "n_usable_metadata_coords",
+        )},
         "satellite_exists": bool(sat_paths),
         "satellite_georef_status": "|".join(sm.get("georef_status", "") for sm in sat_meta_list),
         "satellite_crs_epsg": sat_meta.get("crs_epsg", "") if sat_meta_list else "",
         "satellite_bounds_delta_max": "|".join(str(sm.get("csv_vs_tif_delta_max", "")) for sm in sat_meta_list),
-        "lat_min": flight_stats["lat_min"],
-        "lat_max": flight_stats["lat_max"],
-        "lon_min": flight_stats["lon_min"],
-        "lon_max": flight_stats["lon_max"],
-        "height_min": flight_stats["height_min"],
-        "height_median": flight_stats["height_median"],
-        "height_max": flight_stats["height_max"],
-        "date_min": flight_stats["date_min"],
-        "date_max": flight_stats["date_max"],
+        **{key: flight_stats[key] for key in (
+            "lat_min", "lat_max", "lon_min", "lon_max", "height_min", "height_median",
+            "height_max", "date_min", "date_max",
+        )},
     }
 
     rel = {
         "region_folder": region_id,
-        "map_file": "|".join(p.name for p in sat_paths) if sat_paths else "",
+        "map_file": satellite_file,
         "flight_id": region_id,
         "pose_csv": csv_path.name if csv_path.exists() else "",
         "range_csv_mapname": (range_row or {}).get("mapname", ""),
@@ -606,112 +417,69 @@ def walk_inventory(root: Path) -> list[dict]:
 def compare_sample_region03(full_root: Path, issues: list) -> list[dict]:
     """Hash-compare sample vs full region 03 for CSV and a few images; size-compare satellite."""
     out = []
-    s_dir = SAMPLE / "03"
-    f_dir = full_root / "03"
-    pairs = [
-        ("03.csv", s_dir / "03.csv", f_dir / "03.csv"),
-        ("03_0001.JPG", s_dir / "drone" / "03_0001.JPG", f_dir / "drone" / "03_0001.JPG"),
-        ("03_0385.JPG", s_dir / "drone" / "03_0385.JPG", f_dir / "drone" / "03_0385.JPG"),
-        ("03_0768.JPG", s_dir / "drone" / "03_0768.JPG", f_dir / "drone" / "03_0768.JPG"),
-    ]
-    for label, a, b in pairs:
-        row = {"item": label, "sample_exists": a.exists(), "full_exists": b.exists()}
-        if a.exists() and b.exists():
-            sa, sb = a.stat().st_size, b.stat().st_size
-            row["sample_size"] = sa
-            row["full_size"] = sb
-            if sa == sb and sa < 50_000_000:
-                ha, hb = sha256_file(a), sha256_file(b)
-                row["sample_sha256"] = ha
-                row["full_sha256"] = hb
-                row["identical"] = ha == hb
-            else:
-                row["identical"] = sa == sb
-                row["note"] = "size_compare_only" if sa >= 50_000_000 else ""
-        else:
-            row["identical"] = False
-        out.append(row)
-        if a.exists() and b.exists() and row.get("identical") is False:
-            issues.append(
-                {
-                    "severity": "investigate",
-                    "reason_code": "sample_vs_full_region03_differs",
-                    "region": "03",
-                    "item": label,
-                    "evidence": str(row),
-                }
-            )
-    # satellite: size + optional partial hash of first 16MB
-    sa, sb = s_dir / "satellite03.tif", f_dir / "satellite03.tif"
-    row = {"item": "satellite03.tif", "sample_exists": sa.exists(), "full_exists": sb.exists()}
-    if sa.exists() and sb.exists():
-        row["sample_size"] = sa.stat().st_size
-        row["full_size"] = sb.stat().st_size
-        row["identical"] = row["sample_size"] == row["full_size"]
-        # quick prefix hash
-        def prefix_hash(p: Path, n=16 * 1024 * 1024):
-            h = hashlib.sha256()
-            with p.open("rb") as f:
-                h.update(f.read(n))
-            return h.hexdigest().upper()
+    def prefix_hash(path):
+        with path.open("rb") as f:
+            return hashlib.sha256(f.read(16 * 1024 * 1024)).hexdigest().upper()
 
-        row["sample_prefix16mb_sha256"] = prefix_hash(sa)
-        row["full_prefix16mb_sha256"] = prefix_hash(sb)
-        row["prefix_identical"] = row["sample_prefix16mb_sha256"] == row["full_prefix16mb_sha256"]
-        if not row["identical"] or not row["prefix_identical"]:
-            issues.append(
-                {
-                    "severity": "investigate",
-                    "reason_code": "sample_vs_full_satellite03_differs",
-                    "region": "03",
-                    "item": "satellite03.tif",
-                    "evidence": str(row),
-                }
-            )
-    out.append(row)
+    for label in ("03.csv", "03_0001.JPG", "03_0385.JPG", "03_0768.JPG", "satellite03.tif"):
+        rel = Path("03", "drone", label) if label.endswith(".JPG") else Path("03", label)
+        a, b = SAMPLE / rel, full_root / rel
+        row = {"item": label, "sample_exists": a.exists(), "full_exists": b.exists()}
+        out.append(row)
+        satellite = label.endswith(".tif")
+        if not (row["sample_exists"] and row["full_exists"]):
+            if not satellite:
+                row["identical"] = False
+            continue
+
+        sa, sb = a.stat().st_size, b.stat().st_size
+        row.update(sample_size=sa, full_size=sb)
+        if satellite:
+            # Large raster comparison checks size and the first 16 MiB only.
+            row["identical"] = sa == sb
+            row["sample_prefix16mb_sha256"] = prefix_hash(a)
+            row["full_prefix16mb_sha256"] = prefix_hash(b)
+            row["prefix_identical"] = row["sample_prefix16mb_sha256"] == row["full_prefix16mb_sha256"]
+        elif sa == sb and sa < 50_000_000:
+            row.update(sample_sha256=sha256_file(a), full_sha256=sha256_file(b))
+            row["identical"] = row["sample_sha256"] == row["full_sha256"]
+        else:
+            row.update(identical=sa == sb, note="size_compare_only" if sa >= 50_000_000 else "")
+        if not row["identical"] or not row.get("prefix_identical", True):
+            code = "sample_vs_full_satellite03_differs" if satellite else "sample_vs_full_region03_differs"
+            record_issue(issues, "03", code, label, str(row), severity="investigate")
     return out
 
 
 def flatten_issues(issues: list[dict]) -> list[dict]:
-    out = []
-    for i in issues:
-        out.append(
-            {
-                "severity": i.get("severity", ""),
-                "category": i.get("category", i.get("reason_code", "")),
-                "reason_code": i.get("reason_code", ""),
-                "region": i.get("region", ""),
-                "item": i.get("item", ""),
-                "detail": i.get("detail", i.get("evidence", "")),
-                "evidence": i.get("evidence", ""),
-            }
-        )
-    return out
+    return [
+        {
+            "severity": i.get("severity", ""),
+            "category": i.get("category", i.get("reason_code", "")),
+            "reason_code": i.get("reason_code", ""),
+            "region": i.get("region", ""),
+            "item": i.get("item", ""),
+            "detail": i.get("detail", i.get("evidence", "")),
+            "evidence": i.get("evidence", ""),
+        }
+        for i in issues
+    ]
 
 
 def verify_github_release_layout(root: Path, issues: list) -> dict:
     """Distinguish IntelliSensing GitHub layout from Zenodo tile-release."""
     markers = list(root.rglob("UAV-image")) + list(root.rglob("satellite-tile"))
-    ok = (
-        (root / "README_dataset.txt").exists()
-        and not markers
-        and len([p for p in root.iterdir() if p.is_dir() and p.name.isdigit()]) == 11
-    )
+    has_readme = (root / "README_dataset.txt").exists()
+    regions = len(region_folders(root))
+    ok = has_readme and not markers and regions == DOCUMENTED_MAPS
     if markers:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "zenodo_layout_detected",
-                "region": "ALL",
-                "item": "folder layout",
-                "evidence": "UAV-image or satellite-tile paths found",
-            }
-        )
+        record_issue(issues, "ALL", "zenodo_layout_detected", "folder layout",
+                     "UAV-image or satellite-tile paths found")
     return {
         "release_class": "github_intellisensing" if ok else "unknown_or_mixed",
-        "readme_present": (root / "README_dataset.txt").exists(),
+        "readme_present": has_readme,
         "zenodo_markers": len(markers),
-        "region_folders": len([p for p in root.iterdir() if p.is_dir() and p.name.isdigit()]),
+        "region_folders": regions,
     }
 
 
@@ -754,88 +522,59 @@ def main() -> int:
     else:
         archive_info["note"] = "local integrity SHA256 skipped — zip not present; using manual extract only"
     range_path = list_range_csv(root)
-    range_by_map = {}
     range_rows = []
     if range_path:
         with range_path.open(encoding="utf-8", newline="") as f:
             range_rows = list(csv.DictReader(f))
-            for r in range_rows:
-                range_by_map[r.get("mapname", "").strip()] = r
     else:
         print("NO_RANGE_CSV")
 
+    range_by_map = {r.get("mapname", "").strip(): r for r in range_rows}
     issues = []
     layout = verify_github_release_layout(root, issues)
-    manifest_all = []
-    flight_stats = []
-    region_stats = []
-    relationships = []
-    sat_metas = []
-    total_jpg = 0
+    regions = []
+    for folder in sorted(region_folders(root), key=lambda p: int(p.name)):
+        print("REGION", folder.name, flush=True)
+        regions.append(inventory_region(folder.name, folder, range_by_map, issues))
 
-    region_dirs = sorted(
-        [p for p in root.iterdir() if p.is_dir() and p.name.isdigit()],
-        key=lambda p: int(p.name),
-    )
-    for rd in region_dirs:
-        rid = rd.name
-        print("REGION", rid, flush=True)
-        res = inventory_region(rid, rd, range_by_map, issues)
-        manifest_all.extend(res["manifest_rows"])
-        flight_stats.append(res["flight_stats"])
-        region_stats.append(res["region_stats"])
-        relationships.append(res["relationship"])
-        sat_metas.extend(res.get("sat_meta_list") or [res["sat_meta"]])
-        total_jpg += res["n_jpg"]
-
+    manifest_all = [row for r in regions for row in r["manifest_rows"]]
+    sat_metas = [meta for r in regions for meta in (r["sat_meta_list"] or [r["sat_meta"]])]
+    total_jpg = sum(r["n_jpg"] for r in regions)
+    region_stats = [r["region_stats"] for r in regions]
     file_inv = walk_inventory(root)
     sample_cmp = compare_sample_region03(root, issues)
 
     # capture date comparison: flight CSV dates vs satellite (unknown acquisition)
-    capture_rows = []
-    for rs in region_stats:
-        capture_rows.append(
-            {
-                "region_folder": rs["region_folder"],
-                "flight_date_min": rs["date_min"],
-                "flight_date_max": rs["date_max"],
-                "flight_date_source": "pose CSV date column (capture metadata per README)",
-                "flight_timezone": "unresolved",
-                "satellite_acquisition_date": "not documented in README/sample/release CSV",
-                "satellite_date_source": "none found in release files; paper does not provide per-map acquisition dates",
-                "file_mtime_note": "filesystem mtime is download/extract time — not used as acquisition date",
-                "comparison": "cannot compare flight vs satellite acquisition dates — satellite acquisition date absent",
-            }
-        )
+    capture_rows = [
+        {
+            "region_folder": rs["region_folder"],
+            "flight_date_min": rs["date_min"],
+            "flight_date_max": rs["date_max"],
+            "flight_date_source": "pose CSV date column (capture metadata per README)",
+            "flight_timezone": "unresolved",
+            "satellite_acquisition_date": "not documented in README/sample/release CSV",
+            "satellite_date_source": "none found in release files; paper does not provide per-map acquisition dates",
+            "file_mtime_note": "filesystem mtime is download/extract time — not used as acquisition date",
+            "comparison": "cannot compare flight vs satellite acquisition dates — satellite acquisition date absent",
+        }
+        for rs in region_stats
+    ]
 
     # counts check
-    n_maps = len(region_dirs)
+    n_maps = len(regions)
     if total_jpg != DOCUMENTED_UAV:
-        issues.append(
-            {
-                "severity": "investigate" if abs(total_jpg - DOCUMENTED_UAV) < 50 else "definite",
-                "reason_code": "uav_count_mismatch_vs_docs",
-                "region": "ALL",
-                "item": "jpg_count",
-                "evidence": f"actual={total_jpg} documented={DOCUMENTED_UAV}",
-            }
-        )
+        record_issue(issues, "ALL", "uav_count_mismatch_vs_docs", "jpg_count",
+                     f"actual={total_jpg} documented={DOCUMENTED_UAV}",
+                     severity="investigate" if abs(total_jpg - DOCUMENTED_UAV) < 50 else "definite")
     if n_maps != DOCUMENTED_MAPS:
-        issues.append(
-            {
-                "severity": "definite",
-                "reason_code": "map_count_mismatch_vs_docs",
-                "region": "ALL",
-                "item": "region_folders",
-                "evidence": f"actual={n_maps} documented={DOCUMENTED_MAPS}",
-            }
-        )
+        record_issue(issues, "ALL", "map_count_mismatch_vs_docs", "region_folders",
+                     f"actual={n_maps} documented={DOCUMENTED_MAPS}")
 
     write_csv(MANIFESTS / "manifest.csv", manifest_all)
     write_csv(MANIFESTS / "full_file_inventory.csv", file_inv)
-    write_csv(MANIFESTS / "flight_map_relationships.csv", relationships)
+    write_csv(MANIFESTS / "flight_map_relationships.csv", [r["relationship"] for r in regions])
     write_csv(MANIFESTS / "satellite_metadata.csv", sat_metas)
-    write_csv(REPORTS / "flight_stats.csv", flight_stats)
+    write_csv(REPORTS / "flight_stats.csv", [r["flight_stats"] for r in regions])
     write_csv(REPORTS / "region_stats.csv", region_stats)
     write_csv(REPORTS / "full_frame_issues.csv", flatten_issues(issues))
     write_csv(REPORTS / "capture_date_comparison.csv", capture_rows)
@@ -859,7 +598,7 @@ def main() -> int:
         "manifest_rows": len(manifest_all),
     }
     (REPORTS / "full_audit_summary.json").write_text(
-        __import__("json").dumps(summary, indent=2), encoding="utf-8"
+        json.dumps(summary, indent=2), encoding="utf-8"
     )
     print("SUMMARY", summary)
     return 0

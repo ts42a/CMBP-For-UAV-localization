@@ -35,6 +35,30 @@ class WorkflowGuards(unittest.TestCase):
         ):
             return stage10_compare.main()
 
+    def test_setup_cost_is_charged_once_per_frame(self):
+        rows = [
+            dict(region=region, filename="f", radius_m=radius, runtime_s=wall, frame_setup_s=setup)
+            for region, radius, wall, setup in [("b", 300, 2, 3), ("a", 100, 4, 1), ("b", 100, 1, 3)]
+        ]
+        summary = stage10_compare.timing(rows)
+        self.assertEqual(summary["frame_total_mean_s"], 5.5)
+        self.assertEqual(summary["frame_setup_mean_s"], 2)
+        self.assertEqual(summary["attempt_wall_by_radius"]["100"]["median_s"], 2.5)
+
+    def test_pilot_check_retains_all_registered_predictions(self):
+        (self.base / "predictions.csv").write_text("model,region,p,protocol_sha256\na,01,0.4,old\n")
+        out = self.base / "eval"
+        out.mkdir()
+        file = out / "predictions.csv"
+        with patch.object(verify, "V3_DIR", self.base), patch.object(verify, "evaluate", return_value=(out, {})):
+            file.write_text("model,region,p,protocol_sha256\na,01,0.4,new\nb,01,0.5,new\n")
+            verify._pilot_evaluation(self.base, "v5_pilot", {})
+            with self.assertRaises(verify.Fail):
+                verify._pilot_evaluation(self.base, "v4_half", {})
+            file.write_text("model,region,p,protocol_sha256\na,01,0.2,new\n")
+            with self.assertRaises(verify.Fail):
+                verify._pilot_evaluation(self.base, "v5_pilot", {})
+
     def test_cpu_report_needs_no_gpu_bundle(self):
         rows = benchmark_fixture()[0]
         self.assertEqual(self.report(rows, rows), 0)

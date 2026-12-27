@@ -4,6 +4,7 @@ import argparse
 import csv
 from hashlib import sha256
 import io
+from itertools import chain
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ import sys
 import tarfile
 
 from research import robustness, utility
+from scripts.localization.integrity import sha256 as digest
 from scripts.p3.tables import build
 
 ROOT = Path(__file__).resolve().parent
@@ -23,14 +25,6 @@ CODE = (".py", ".cpp", ".sh")
 def check(ok, message):
     if not ok:
         raise ValueError(message)
-
-
-def digest(path):
-    h = sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def verify(root, name, expected):
@@ -53,13 +47,10 @@ def checked_public_files():
     # P2's original checksum list includes software retired to the full edition.
     # Verify that software against the snapshot only in history mode.
     verify(ROOT, "research/inputs.sha256", INPUTS)
-    active = manifest("research/inputs.sha256")
-    for path, expected in active.items():
-        verify(ROOT, path, expected)
     historical = {}
-    for phase in ("p1", "p2"):
-        for name, expected in manifest(f"reports/{phase}/SHA256SUMS").items():
-            if phase == "p2" and name.endswith(CODE):
+    for entry in ("research/inputs.sha256", "reports/p1/SHA256SUMS", "reports/p2/SHA256SUMS"):
+        for name, expected in manifest(entry).items():
+            if entry == "reports/p2/SHA256SUMS" and name.endswith(CODE):
                 historical[name] = expected
             else:
                 verify(ROOT, name, expected)
@@ -67,6 +58,26 @@ def checked_public_files():
         f"Verified public evidence and active inputs. {len(historical)} P2 source pins require the separate archive."
     )
     return historical
+
+
+def article_tables():
+    """Rebuild the eight manuscript tables from public aggregates."""
+    from research.extension500.table import table as extension
+    from research.second_matcher.table import table as initial
+    from research.regional.audit import render
+
+    data = json.loads(render(ROOT))
+    rows = [["Comparison", "Units", "Mean gain", "Extra gain", "Total Δ"]]
+    for key, name, unit in [
+        ("swiss", "Swiss surveys · DINOv2", "sites"),
+        ("development", "Chinese development · DINOv2", "groups"),
+        ("dino", "500 photographs · DINOv2", "regions"),
+        ("rootsift", "500 photographs · RootSIFT", "regions"),
+    ]:
+        group = data[key]
+        gains = [f"{v:+.5f}".replace("-", "−") for v in group["equal_weights"]]
+        rows.append([name, f"{len(group['units'])} {unit}", *gains])
+    return [*build(), initial(), extension(), rows]
 
 
 def publication():
@@ -123,16 +134,14 @@ def source_snapshot(repository, revision=FULL):
 
 
 def size(files, include_tests=True):
-    if not include_tests:
-        files = {
-            name: data
-            for name, data in files.items()
-            if not name.startswith("tests/") and not Path(name).name.startswith("test_")
-        }
+    sources = [
+        data for name, data in files.items()
+        if include_tests or not (name.startswith("tests/") or Path(name).name.startswith("test_"))
+    ]
     return {
-        "files": len(files),
-        "lines": sum(len(data.splitlines()) for data in files.values()),
-        "bytes": sum(map(len, files.values())),
+        "files": len(sources),
+        "lines": sum(len(data.splitlines()) for data in sources),
+        "bytes": sum(map(len, sources)),
     }
 
 
@@ -158,16 +167,12 @@ def history(p2, repository):
         "Incomplete frozen source snapshot",
     )
     inputs = json.loads((ROOT / "reports/p3/reproduction.source.json").read_bytes())
-    for batch in (inputs, p2):
-        for name, expected in batch.items():
-            if name.endswith(CODE):
-                check(
-                    fingerprints.get(name) == expected,
-                    f"Frozen source changed at {name}",
-                )
-            else:
-                verify(ROOT, name, expected)
-                files[name] = (ROOT / name).read_bytes()
+    for name, expected in chain(inputs.items(), p2.items()):
+        if name.endswith(CODE):
+            check(fingerprints.get(name) == expected, f"Frozen source changed at {name}")
+        else:
+            verify(ROOT, name, expected)
+            files[name] = (ROOT / name).read_bytes()
     print(
         f"Verified all {len(fingerprints)} historical source files, {len(inputs)} original inputs and {len(p2)} P2 source pins."
     )
@@ -218,6 +223,7 @@ def local_replay(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="command", required=True)
+    actions.add_parser("tables", help="Print all eight article tables as JSON")
     size_parser = actions.add_parser("size", help="Compare public and archived source sizes")
     audit = actions.add_parser("check", help="Verify public evidence using Python alone")
     recover = actions.add_parser("restore", help="Restore verified private source and inputs")
@@ -231,6 +237,9 @@ def main():
         "--ssd", type=Path, metavar="PRIVATE_STUDY", help="Check 180 private file pairs"
     )
     args = parser.parse_args()
+    if args.command == "tables":
+        print(json.dumps(article_tables(), ensure_ascii=False, indent=2))
+        return
     if args.command == "size":
         compare_size(args.history)
         return

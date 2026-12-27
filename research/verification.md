@@ -11,6 +11,7 @@ The analyses answer different questions. Repeating the computations on the same 
 | [Swiss sensitivity](swiss_sensitivity/README.md) | A post hoc analysis resamples whole photographs and preserves equal site weights. Its ranges condition on the two observed surveys. |
 | [First paired matcher comparison](second_matcher/README.md) | The first 48 development photographs supplied 432 paired attempts from three groups. One region supplied every RootSIFT acceptance. |
 | [Expanded matcher comparison](extension500/README.md) | The supplementary design selects 500 additional photographs in five Chinese development groups for 4,500 paired attempts. These are separate from the 48 original photographs. The comparison supplies no new Swiss evidence. |
+| [Regional analysis](regional/README.md) | The score decomposition and geographic reweighting use fixed predictions and existing aggregates. No test images were reopened. |
 
 ## Public verification
 
@@ -18,6 +19,10 @@ Use Python 3.10 or newer. The following checks require no study images. The dist
 
 ```sh
 python3 -B study.py check
+python3 -B study.py tables
+python3 -B research/regional/audit.py | cmp - research/regional/results.json
+python3 -B research/regional/test_regional.py
+(cd research/regional && shasum -a 256 -c SHA256SUMS)
 python3 -B research/swiss_sensitivity/audit.py
 python3 -B research/second_matcher/table.py
 python3 -B research/extension500/table.py
@@ -45,6 +50,21 @@ python -B -m unittest discover -s tests
 ```
 
 The workflow suite checks public pilot counts by region and exercises the exclusion routine on fixtures. Checking the exact 100-photo membership requires the withheld pilot prediction table. The separate test in `tests/test_private_exclusions.py` verifies its digest and keys in controlled storage. Without those inputs and two other private P1 fixtures, three tests skip. The contracts verifier treats skipped tests as incomplete.
+
+## Review checkout
+
+For a smaller working directory dedicated to paper review, start a separate clone. This materialises the analyses, reports and the two source modules required to reproduce the article tables. The complete history remains available locally. No private study material is needed.
+
+```sh
+git clone --no-checkout https://github.com/ts42a/CMBP-For-UAV-localization.git uav-review
+cd uav-review
+git sparse-checkout set --no-cone '/README.md' '/.git*' '/LICENSE' '/DATA_STATEMENT.md' '/reports/' '/research/' '/configs/' '/results/' '/study.py' '/scripts/p3/tables.py' '/scripts/localization/integrity.py'
+git checkout main
+python3 -B study.py tables
+python3 -B research/regional/test_regional.py
+```
+
+This view supports the paper tables and aggregate analyses. For the full manifest check, contracts, image processing or development work, restore the rest of the checkout with `git sparse-checkout disable` before running the checks above. The full manifest verifier deliberately fails if required files are missing.
 
 ## Controlled source and evidence
 

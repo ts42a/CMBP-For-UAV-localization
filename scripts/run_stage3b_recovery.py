@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from itertools import product
 from pathlib import Path
 
 import cv2
@@ -55,6 +56,13 @@ OUT_FROZEN = ROOT / "configs" / "matcher_stage3b_frozen.yaml"
 REPORTS = ROOT / "reports"
 FIGS = ROOT / "figures" / "stage3b"
 THRESHOLDS = (100, 500)
+MODES = ("dinov2_global", "dinov2_c2f")
+FINE_PARAMS = {
+    "query_max_long_edge": 768,
+    "ratio_test": 0.75,
+    "min_inliers": 12,
+    "ransac_reproj_threshold_px": 3.0,
+}
 
 
 def sat_row(meta_rows, region: str) -> dict:
@@ -81,13 +89,7 @@ def load_splits() -> dict:
 
 def rows_from_split(manifest: list[dict], entries: list[dict]) -> list[dict]:
     by_fn = {r["filename"]: r for r in manifest}
-    out = []
-    for e in entries:
-        fn = e["filename"]
-        if fn not in by_fn:
-            raise KeyError(fn)
-        out.append(by_fn[fn])
-    return out
+    return [by_fn[e["filename"]] for e in entries]
 
 
 def query_embeddings(embedder: DinoGlobalEmbedder, bgr: np.ndarray, rotations: tuple[int, ...]) -> np.ndarray:
@@ -222,45 +224,26 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 def tune_on_dev(tune_q, embedder, embs, tile_ids, tiles, sat, georef) -> tuple[dict, list]:
     """Hyperparameter grid on TUNE split only."""
     grid = []
-    fine_base = {
-        "query_max_long_edge": 768,
-        "ratio_test": 0.75,
-        "min_inliers": 12,
-        "ransac_reproj_threshold_px": 3.0,
-    }
-    for rotations in ((0,), (0, 90, 180, 270)):
-        for top_k in (10, 20):
-            for mode in ("dinov2_global", "dinov2_c2f"):
-                rows = []
-                for q in tune_q:
-                    path = DATASET_ROOT / "03" / "drone" / q["filename"]
-                    bgr = cv2.imread(str(path))
-                    if bgr is None:
-                        continue
-                    rows.append(
-                        run_one(
-                            bgr, q, embedder, embs, tile_ids, tiles, sat, georef,
-                            mode, top_k, rotations, fine_base,
-                        )
-                    )
-                s = summarize(rows, mode)
-                grid.append(
-                    {
-                        "mode": mode,
-                        "top_k": top_k,
-                        "rotations": list(rotations),
-                        "success_100m": s["success_100m"],
-                        "n": s["n"],
-                        "median_error_m": s["median_error_m"],
-                        "topk_recall": s["topk_recall"],
-                    }
-                )
-                print(
-                    f"  tune {mode} k={top_k} rot={rotations}: "
-                    f"s100={s['success_100m']}/{s['n']} med={s['median_error_m']:.0f} "
-                    f"R@{top_k}={s['topk_recall']:.2f}",
-                    flush=True,
-                )
+    fine_base = FINE_PARAMS.copy()
+    for rotations, top_k, mode in product(((0,), (0, 90, 180, 270)), (10, 20), MODES):
+        rows = eval_set(
+            tune_q, embedder, embs, tile_ids, tiles, sat, georef,
+            mode, top_k, rotations, fine_base, progress=False,
+        )
+        s = summarize(rows, mode)
+        grid.append({
+            "mode": mode,
+            "top_k": top_k,
+            "rotations": list(rotations),
+            **{k: s[k] for k in ("success_100m", "n", "median_error_m", "topk_recall")},
+        })
+        print(
+            f"  tune {mode} k={top_k} rot={rotations}: "
+            f"s100={s['success_100m']}/{s['n']} med={s['median_error_m']:.0f} "
+            f"R@{top_k}={s['topk_recall']:.2f}",
+            flush=True,
+        )
+
     # Prefer useful mix (>=2 successes) then success count then recall then median
     def key(g):
         return (
@@ -274,7 +257,10 @@ def tune_on_dev(tune_q, embedder, embs, tile_ids, tiles, sat, georef) -> tuple[d
     return grid[0], grid
 
 
-def eval_set(queries, embedder, embs, tile_ids, tiles, sat, georef, mode, top_k, rotations, fine_params):
+def eval_set(
+    queries, embedder, embs, tile_ids, tiles, sat, georef,
+    mode, top_k, rotations, fine_params, *, progress=True,
+):
     rows = []
     for i, q in enumerate(queries):
         path = DATASET_ROOT / "03" / "drone" / q["filename"]
@@ -284,7 +270,7 @@ def eval_set(queries, embedder, embs, tile_ids, tiles, sat, georef, mode, top_k,
         rows.append(
             run_one(bgr, q, embedder, embs, tile_ids, tiles, sat, georef, mode, top_k, rotations, fine_params)
         )
-        if (i + 1) % 10 == 0:
+        if progress and (i + 1) % 10 == 0:
             print(f"    {mode} {i+1}/{len(queries)}", flush=True)
     return rows
 
@@ -409,7 +395,8 @@ def main() -> int:
     west, north, sx, sy = georef_from_metadata(sat_meta)
     georef = (west, north, sx, sy)
     sat, (h, w) = load_sat_memmap(sat_path)
-    spec = TileSpec(int(proto["satellite_tiling"]["tile_size_px"]), int(proto["satellite_tiling"]["stride_px"]))
+    tiling = {k: int(proto["satellite_tiling"][k]) for k in ("tile_size_px", "stride_px")}
+    spec = TileSpec(tiling["tile_size_px"], tiling["stride_px"])
     tiles = build_tiles(h, w, west, north, sx, sy, spec)
     assert len(tiles) == len(embs)
 
@@ -417,7 +404,7 @@ def main() -> int:
     tune_q = rows_from_split(manifest, splits["tune_queries"])
     val_q = rows_from_split(manifest, splits["val_queries"])
     compare_fns = [e["filename"] for e in splits["compare_stage3a_queries"]]
-    compare_q = rows_from_split(manifest, [{"filename": f} for f in compare_fns])
+    compare_q = rows_from_split(manifest, splits["compare_stage3a_queries"])
 
     # Ensure no tune/val leakage
     assert not ({r["filename"] for r in tune_q} & {r["filename"] for r in val_q})
@@ -427,66 +414,41 @@ def main() -> int:
     best, grid = tune_on_dev(tune_q, embedder, embs, tile_ids, tiles, sat, georef)
     print("Selected on tune:", best, flush=True)
 
-    fine_params = {
-        "query_max_long_edge": 768,
-        "ratio_test": 0.75,
-        "min_inliers": 12,
-        "ransac_reproj_threshold_px": 3.0,
-    }
-
-    # Evaluate BOTH candidates on VAL with frozen hyperparams from best *per-mode* on tune
-    # Re-pick best hyperparams per mode from grid (still tune-only)
-    by_mode_best = {}
-    for mode in ("dinov2_global", "dinov2_c2f"):
-        cands = [g for g in grid if g["mode"] == mode]
-        cands.sort(
-            key=lambda g: (g["success_100m"], g["topk_recall"], -(g["median_error_m"] or 1e9)),
-            reverse=True,
-        )
-        by_mode_best[mode] = cands[0]
-
-    val_rows = {}
-    val_sum = {}
+    fine_params = FINE_PARAMS.copy()
+    # Freeze both candidates on tune alone. The grid is already ordered by
+    # successes, recall and median error (the >=2 threshold is monotone).
+    by_mode_best = {mode: next(g for g in grid if g["mode"] == mode) for mode in MODES}
     judgments = {}
-    for mode, hp in by_mode_best.items():
-        print(f"VAL eval {mode} k={hp['top_k']} rot={hp['rotations']}...", flush=True)
-        rows = eval_set(
-            val_q, embedder, embs, tile_ids, tiles, sat, georef,
-            mode, int(hp["top_k"]), tuple(hp["rotations"]), fine_params,
-        )
-        val_rows[mode] = rows
-        val_sum[mode] = summarize(rows, mode)
-        write_csv(REPORTS / f"stage3b_val_{mode}.csv", rows)
-        judgments[mode] = visual_verify(rows, sat, georef, f"val_{mode}")
-        write_csv(REPORTS / f"stage3b_val_{mode}_visual.csv", judgments[mode])
+    by_mode = {mode: {} for mode in MODES}
 
-    # Compare on Stage 3A query list (both candidates + baseline)
+    def evaluate_split(queries, split):
+        tag = "val" if split == "val" else "cmp"
+        summaries = {}
+        for mode, hp in by_mode_best.items():
+            if split == "val":
+                print(f"VAL eval {mode} k={hp['top_k']} rot={hp['rotations']}...", flush=True)
+            rows = eval_set(
+                queries, embedder, embs, tile_ids, tiles, sat, georef,
+                mode, hp["top_k"], tuple(hp["rotations"]), fine_params,
+            )
+            summaries[mode] = summarize(rows, mode)
+            write_csv(REPORTS / f"stage3b_{split}_{mode}.csv", rows)
+            visual = visual_verify(rows, sat, georef, f"{tag}_{mode}")
+            if split == "val":
+                judgments[mode] = visual
+                write_csv(REPORTS / f"stage3b_val_{mode}_visual.csv", visual)
+            else:
+                # Keep the first match per filename for the side-by-side report.
+                for row in rows:
+                    by_mode[mode].setdefault(row["filename"], row)
+        return summaries
+
+    val_sum = evaluate_split(val_q, "val")
     print("Compare on Stage 3A query set...", flush=True)
-    compare_rows = {}
-    compare_sum = {}
-    for mode, hp in by_mode_best.items():
-        rows = eval_set(
-            compare_q, embedder, embs, tile_ids, tiles, sat, georef,
-            mode, int(hp["top_k"]), tuple(hp["rotations"]), fine_params,
-        )
-        compare_rows[mode] = rows
-        compare_sum[mode] = summarize(rows, mode)
-        write_csv(REPORTS / f"stage3b_compare_{mode}.csv", rows)
-        judgments[f"compare_{mode}"] = visual_verify(rows, sat, georef, f"cmp_{mode}")
-
+    compare_sum = evaluate_split(compare_q, "compare")
     baseline = load_baseline_for(compare_fns)
     compare_sum["pyramid_ncc_rot4"] = summarize(
-        [
-            {
-                "geodesic_error_m": b["geodesic_error_m"],
-                "success_100m": b["success_100m"],
-                "success_500m": b["success_500m"],
-                "runtime_s": b["runtime_s"],
-                "recall_at_k": 0,
-            }
-            for b in baseline
-        ],
-        "pyramid_ncc_rot4",
+        [dict(row, recall_at_k=0) for row in baseline], "pyramid_ncc_rot4"
     )
     write_csv(REPORTS / "stage3b_compare_pyramid_ncc_rot4.csv", baseline)
 
@@ -498,19 +460,18 @@ def main() -> int:
         b = by_base.get(fn, {})
         row["baseline_error_m"] = b.get("geodesic_error_m", "")
         row["baseline_success_100m"] = b.get("success_100m", "")
-        for mode in ("dinov2_global", "dinov2_c2f"):
-            m = next((r for r in compare_rows[mode] if r["filename"] == fn), None)
-            if m:
-                row[f"{mode}_error_m"] = m["geodesic_error_m"]
-                row[f"{mode}_success_100m"] = m["success_100m"]
-                row[f"{mode}_recall_at_k"] = m["recall_at_k"]
-                row[f"{mode}_runtime_s"] = m["runtime_s"]
+        for mode, results in by_mode.items():
+            if fn in results:
+                row[f"{mode}_error_m"] = results[fn]["geodesic_error_m"]
+                for field in ("success_100m", "recall_at_k", "runtime_s"):
+                    row[f"{mode}_{field}"] = results[fn][field]
         joint.append(row)
     write_csv(REPORTS / "stage3b_comparison_per_query.csv", joint)
 
     # Candidate configs
     meta = embedder.meta()
-    for mode, path in (("dinov2_global", OUT_CFG_A), ("dinov2_c2f", OUT_CFG_B)):
+    candidates = {"dinov2_global": OUT_CFG_A, "dinov2_c2f": OUT_CFG_B}
+    for mode, path in candidates.items():
         hp = by_mode_best[mode]
         cfg = {
             "schema_version": "stage3b_candidate_v1",
@@ -532,7 +493,7 @@ def main() -> int:
             "fine_match": {
                 "enabled": mode == "dinov2_c2f",
                 "method": "akaze_ransac_homography",
-                **{k: (float(v) if isinstance(v, (float,)) else int(v) if isinstance(v, (int,)) else v) for k, v in fine_params.items()},
+                **fine_params,
             },
             "resources": {
                 "device": str(meta.device),
@@ -541,20 +502,9 @@ def main() -> int:
             },
             "tune_only": {
                 "split_file": str(SPLITS),
-                "selected_on_tune": {
-                    "mode": hp["mode"],
-                    "top_k": int(hp["top_k"]),
-                    "rotations": [int(x) for x in hp["rotations"]],
-                    "success_100m": int(hp["success_100m"]),
-                    "n": int(hp["n"]),
-                    "median_error_m": float(hp["median_error_m"]),
-                    "topk_recall": float(hp["topk_recall"]),
-                },
+                "selected_on_tune": dict(hp, rotations=list(hp["rotations"])),
             },
-            "tiling": {
-                "tile_size_px": int(proto["satellite_tiling"]["tile_size_px"]),
-                "stride_px": int(proto["satellite_tiling"]["stride_px"]),
-            },
+            "tiling": tiling,
         }
         path.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
 
@@ -586,27 +536,19 @@ def main() -> int:
 
     if ready:
         # Freeze winner
-        winner_cfg = yaml.safe_load(OUT_CFG_B.read_text(encoding="utf-8") if gate_mode == "dinov2_c2f" else OUT_CFG_A.read_text(encoding="utf-8"))
-        winner_cfg["matcher_selected"] = gate_mode
-        winner_cfg["gate"] = "READY"
-        winner_cfg["gate_basis"] = "untouched_val_visual_credible_mix_100m"
-        OUT_FROZEN.write_text(yaml.safe_dump(winner_cfg, sort_keys=False), encoding="utf-8")
+        frozen = yaml.safe_load(candidates[gate_mode].read_text(encoding="utf-8"))
+        frozen.update(matcher_selected=gate_mode, gate=decision, gate_basis="untouched_val_visual_credible_mix_100m")
     else:
-        OUT_FROZEN.write_text(
-            yaml.safe_dump(
-                {
-                    "schema_version": "stage3b_frozen_v1",
-                    "matcher_selected": None,
-                    "gate": "NOT READY",
-                    "frozen_at": datetime.now(timezone.utc).isoformat(),
-                    "reason": "No candidate produced a useful mix of visually credible @100m successes on untouched val.",
-                    "val_gate_detail": gate_detail,
-                    "baseline_preserved": "pyramid_ncc_rot4",
-                },
-                sort_keys=False,
-            ),
-            encoding="utf-8",
-        )
+        frozen = {
+            "schema_version": "stage3b_frozen_v1",
+            "matcher_selected": None,
+            "gate": decision,
+            "frozen_at": datetime.now(timezone.utc).isoformat(),
+            "reason": "No candidate produced a useful mix of visually credible @100m successes on untouched val.",
+            "val_gate_detail": gate_detail,
+            "baseline_preserved": "pyramid_ncc_rot4",
+        }
+    OUT_FROZEN.write_text(yaml.safe_dump(frozen, sort_keys=False), encoding="utf-8")
 
     summary = {
         "decision": decision,

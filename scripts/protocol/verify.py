@@ -85,9 +85,9 @@ def sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def run(cmd: list[str], log: Path) -> None:
+def run(cmd: list[str], log: Path, *, env=None) -> None:
     with log.open("w", encoding="utf-8") as f:
-        rc = subprocess.call(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+        rc = subprocess.call(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=env)
     if rc:
         tail = log.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-5:]
         raise Fail(f"exit {rc}: {' | '.join(tail)}  (log {log})")
@@ -125,37 +125,43 @@ def _installed(name: str) -> bool:
         return False
 
 
-def check_frozen_config(tmp: Path) -> str:
+def _verified_matcher() -> tuple[Path, str]:
     """Validate frozen settings using committed producer manifests, without local outcomes."""
     import yaml
     prereg = yaml.safe_load((ROOT / "configs/preregistration_v1.yaml").read_text(encoding="utf-8"))
     matcher = ROOT / prereg["inputs"]["frozen_matcher"]
     pilot_manifest = json.loads((ROOT / "results/stage5/pilot/run_manifest.json").read_text(encoding="utf-8"))
+    expected = sha256(matcher)
     if (pilot_manifest['config_path'] != prereg['inputs']['frozen_matcher']
-            or pilot_manifest['config_sha256'] != sha256(matcher)):
+            or pilot_manifest['config_sha256'] != expected):
         raise Fail(f"{matcher.name} differs from the committed pilot producer manifest")
     v3_manifest = json.loads((V3_DIR / "run_manifest.json").read_text(encoding="utf-8"))
     v3 = ROOT / v3_manifest["protocol_path"]
     if sha256(v3) != v3_manifest["protocol_sha256"]:
         raise Fail(f"{v3.name} changed since the v3 pilot run")
-    v4 = yaml.safe_load((ROOT / "configs/predictor_protocol_v4.yaml").read_text(encoding="utf-8"))
+    v4 = _protocol("v4")
     feat = ROOT / v4["inputs"]["features_protocol"]
     if sha256(feat) != v4["inputs"]["features_protocol_sha256"]:
         raise Fail(f"{feat.name} no longer matches features_protocol_sha256 in predictor_protocol_v4.yaml")
-    return "matcher config, predictor v3 and features protocol hashes unchanged"
+    return matcher, expected
+
+
+FROZEN_DETAIL = "matcher config, predictor v3 and features protocol hashes unchanged"
+
+
+def check_frozen_config(tmp: Path) -> str:
+    _verified_matcher()
+    return FROZEN_DETAIL
 
 
 def check_frozen(tmp: Path) -> str:
     import csv
-    import yaml
-    detail = check_frozen_config(tmp)
-    prereg = yaml.safe_load((ROOT / "configs/preregistration_v1.yaml").read_text(encoding="utf-8"))
-    matcher = ROOT / prereg["inputs"]["frozen_matcher"]
+    matcher, expected = _verified_matcher()
     with PILOT_OUT.open(encoding="utf-8", newline="") as f:
         cfg = {r["config_sha256"] for r in csv.DictReader(f)}
-    if cfg != {sha256(matcher)}:
-        raise Fail(f"{matcher.name} sha256 {sha256(matcher)[:12]} differs from the pilot rows {sorted(c[:12] for c in cfg)}")
-    return detail + "; local pilot outcome hashes agree"
+    if cfg != {expected}:
+        raise Fail(f"{matcher.name} sha256 {expected[:12]} differs from the pilot rows {sorted(c[:12] for c in cfg)}")
+    return FROZEN_DETAIL + "; local pilot outcome hashes agree"
 
 
 def check_splits(tmp: Path) -> str:
@@ -186,25 +192,39 @@ def check_predictor(tmp: Path) -> str:
     return f"v3 reproduced byte-for-byte; leakage control {lk['macro_mean']:.3f} PASS"
 
 
+def _protocol(version: str):
+    import yaml
+    return yaml.safe_load((ROOT / f"configs/predictor_protocol_{version}.yaml").read_bytes())
+
+
+def _pilot_evaluation(tmp, name, proto):
+    """Compare v4 or v5 registered rows with the complete v3 reference in the same order."""
+    import pandas as pd
+    import yaml
+    path = tmp / f"protocol_{name}.yaml"
+    path.write_text(yaml.safe_dump(proto, sort_keys=False), encoding="utf-8")
+    out, summary = evaluate(str(path), tmp, name)
+    actual, ref = (pd.read_csv(folder / "predictions.csv", dtype={"region": str}) for folder in (out, V3_DIR))
+    columns = ref.columns.drop("protocol_sha256", errors="ignore")
+    registered = actual
+    if name == "v5_pilot":
+        registered = actual[actual.model.isin(ref.model.unique())].reset_index(drop=True)
+    if not registered[columns].equals(ref[columns]):
+        raise Fail(f"{name} changed the registered models' predictions")
+    return out, summary, actual, ref
+
+
 def check_predictor_v4(tmp: Path) -> str:
     import numpy as np
     import pandas as pd
-    import yaml
     from sklearn.metrics import brier_score_loss, roc_auc_score
 
     frames = pd.read_csv(PILOT_OUT, dtype=str)[["region", "filename"]].drop_duplicates()
     half = frames[frames.groupby("region").cumcount() % 2 == 0]
     half.to_csv(tmp / "half_frames.csv", index=False)
-    proto = yaml.safe_load((ROOT / "configs/predictor_protocol_v4.yaml").read_text(encoding="utf-8"))
+    proto = _protocol("v4")
     proto["evaluation"]["headline_exclude_frames"] = str(tmp / "half_frames.csv")
-    (tmp / "protocol_v4_half.yaml").write_text(yaml.safe_dump(proto, sort_keys=False), encoding="utf-8")
-    out, s4 = evaluate(str(tmp / "protocol_v4_half.yaml"), tmp, "v4_half")
-
-    p4 = pd.read_csv(out / "predictions.csv", dtype={"region": str})
-    p3 = pd.read_csv(V3_DIR / "predictions.csv", dtype={"region": str})
-    cols = [c for c in p3.columns if c != "protocol_sha256"]
-    if not p4[cols].equals(p3[cols]):
-        raise Fail("v4 changed training: predictions differ from v3")
+    out, s4, p4, _ = _pilot_evaluation(tmp, "v4_half", proto)
     s3 = json.loads((ROOT / "reports/stage6_8_pilot_v3_summary.json").read_text(encoding="utf-8"))
     for key, v in s3["models"].items():
         for k in ("auroc", "brier", "log_loss", "ece"):
@@ -227,19 +247,9 @@ def check_predictor_v4(tmp: Path) -> str:
 
 
 def check_predictor_v5(tmp: Path) -> str:
-    import pandas as pd
-    import yaml
-
-    proto = yaml.safe_load((ROOT / "configs/predictor_protocol_v5.yaml").read_text(encoding="utf-8"))
+    proto = _protocol("v5")
     del proto["evaluation"]["headline_exclude_frames"]  # every pilot frame would be excluded
-    (tmp / "protocol_v5_pilot.yaml").write_text(yaml.safe_dump(proto, sort_keys=False), encoding="utf-8")
-    out, s5 = evaluate(str(tmp / "protocol_v5_pilot.yaml"), tmp, "v5_pilot")
-    p5 = pd.read_csv(out / "predictions.csv", dtype={"region": str})
-    p3 = pd.read_csv(V3_DIR / "predictions.csv", dtype={"region": str})
-    cols = [c for c in p3.columns if c != "protocol_sha256"]
-    reg = p5[p5.model.isin(p3.model.unique())].reset_index(drop=True)
-    if not reg[cols].equals(p3[cols]):
-        raise Fail("v5 changed the registered models' predictions")
+    _, _, p5, p3 = _pilot_evaluation(tmp, "v5_pilot", proto)
     diag = sorted(set(p5.model) - set(p3.model))
     if diag != sorted(proto["diagnostic_models"]["models"]):
         raise Fail(f"diagnostic models {diag} != protocol {proto['diagnostic_models']['models']}")
@@ -286,16 +296,8 @@ def test_suite(tmp: Path, name: str, args: list[str]) -> str:
     scratch = tmp / f"{name}-tmp"
     log = tmp / f"{name}.log"
     scratch.mkdir()
-    old = {k: os.environ.get(k) for k in ('TEMP', 'TMP')}
-    try:
-        os.environ.update(TEMP=str(scratch.resolve()), TMP=str(scratch.resolve()))
-        run([PY, '-m', 'unittest', *args, '-v'], log)
-    finally:
-        for k, v in old.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
+    env = dict(os.environ, TEMP=str(scratch.resolve()), TMP=str(scratch.resolve()))
+    run([PY, '-m', 'unittest', *args, '-v'], log, env=env)
     count = require_tests(log.read_text(encoding="utf-8", errors="replace"))
     return f"{count} {name} tests passed"
 
@@ -334,8 +336,7 @@ def main() -> int:
     sel = args.only.split(",") if args.only else list(CHECKS)
     skip = set(filter(None, args.skip.split(","))) | (set(SLOW) if args.quick else set())
     sel = [c for c in sel if c not in skip]
-    unknown = [c for c in sel if c not in AVAILABLE]
-    unknown += [c for c in skip if c not in AVAILABLE]
+    unknown = [c for c in (*sel, *skip) if c not in AVAILABLE]
     if unknown:
         ap.error(f"unknown check(s): {unknown}")
     if not sel:

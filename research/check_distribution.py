@@ -29,6 +29,8 @@ def fields(value):
         for key, nested in value.items():
             if key == "includes_predicted_raster_id" and isinstance(nested, bool):
                 continue
+            if key == "scripts/localization/tile_index.py" and re.fullmatch("[0-9a-f]{64}", str(nested)):
+                continue
             if key != "coordinate_serialization":
                 yield key
             yield from fields(nested)
@@ -39,8 +41,10 @@ def fields(value):
 
 def withheld(name):
     """Only text code, reports and two non-positional producer receipts belong here."""
+    original = name.as_posix()
+    name = Path(original.casefold())
     if name.parts[0] == "results":
-        return name.as_posix() not in {
+        return original not in {
             "results/stage5/pilot/run_manifest.json",
             "results/stage8/pilot_v3/run_manifest.json",
         }
@@ -48,32 +52,50 @@ def withheld(name):
                          "figures", "literature"}:
         return True
     if name.parts[0] == "paper":
-        return name.as_posix() not in {
+        return original not in {
             "paper/analyze.py", "paper/frozen_inputs.py", "paper/p3/requirements.txt",
         }
     if name.parts[:2] == ("reports", "research_review_2026-11-18"):
         return True
-    if "private" in name.parts or (name.suffix.lower() not in {".py", ".cpp", ".sh"} and name.stem.lower() in {
+    if "private" in name.parts or name.stem in ARTICLES:
+        return True
+    if name.suffix in {".py", ".cpp", ".sh"}:
+        return False
+    if name.stem in {
         "article", "declarations", "manuscript_text", "estimates", "predictions", "outcomes",
         "sample_frame_issues", "manuscript_tables", "fig2_groups_tracks",
-    }):
+    }:
         return True
-    return (name.name not in {"LICENSE", "SHA256SUMS", ".gitignore", ".gitattributes"}
-            and name.suffix.lower() not in {
-                ".py", ".cpp", ".sh", ".yaml", ".toml", ".csv", ".md", ".json", ".sha256", ".txt",
+    return (name.name not in {"license", "sha256sums", ".gitignore", ".gitattributes"}
+            and name.suffix not in {
+                ".yaml", ".toml", ".csv", ".md", ".json", ".sha256", ".txt",
             })
+
+
+def unique_object(pairs):
+    # Default JSON decoding can hide restricted fields behind a second copy of a key.
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return obj
 
 
 def check_content(name, data):
     if name.suffix.lower() == ".csv":
-        keys = next(csv.reader(io.StringIO(data.decode("utf-8-sig")), strict=True))
+        reader = csv.reader(io.StringIO(data.decode("utf-8-sig")), strict=True)
+        keys = next(reader, [])
+        if not keys or any(not k.strip() for k in keys):
+            raise ValueError(f"Missing CSV header in {name}")
+        if any(len(row) != len(keys) for row in reader if row):
+            raise ValueError(f"Uneven CSV columns in {name}")
     else:
-        record = json.loads(data)
-        if "crop_policy_v1" in name.parts and name.name == "run_manifest.json":
+        record = json.loads(data, object_pairs_hook=unique_object)
+        lower = Path(name.as_posix().casefold())
+        if "crop_policy_v1" in lower.parts and lower.name == "run_manifest.json":
             if "frames" in record["experiment"] or "public_projection" not in record:
                 raise ValueError(f"Unredacted frame manifest in {name}")
         keys = fields(record)
-    blocked = sorted({k for k in keys if COORD.search(k)})
+    blocked = sorted({k for k in keys if COORD.search(re.sub(r"[^A-Za-z0-9]+|(?<=[a-z0-9])(?=[A-Z])", "_", k))})
     if blocked:
         raise ValueError(f"Restricted fields in {name}: {blocked}")
 
@@ -124,7 +146,7 @@ def main():
         name = Path(filename.decode())
         if stage != "0" or mode not in ("100644", "100755"):
             raise ValueError(f"Unmerged file or unsupported type in {name}")
-        if name.stem.lower() in ARTICLES or withheld(name):
+        if withheld(name):
             raise ValueError(f"Restricted release path {name}")
         entries.append((name, oid))
     excluded = load_withheld(git("show", ":research/withheld.sha256"))

@@ -51,3 +51,20 @@ class DistributionTests(unittest.TestCase):
     def test_allows_relative_errors_and_metrics(self):
         check_content(Path("test.csv"), b"region,geodesic_error_m,log_loss,elapsed_s\n")
         check_content(Path("test.json"), b'{"coordinate_serialization":"format","wins":4}')
+
+    def test_case_and_separator_variants(self):
+        for name in ("RESULTS/archive/outcomes_extra.csv","Reports/Private/labels.csv","literature/LI2023_RSPNET.txt"):
+            self.assertTrue(withheld(Path(name)))
+        for header in (b"prior-lat", b"frame id", b"ground truth.longitude", b"query filename"):
+            with self.subTest(header=header), self.assertRaises(ValueError):
+                check_content(Path("scores.csv"),header+b",metric\n")
+        with self.assertRaises(ValueError):
+            check_content(Path("event.json"),b'{"meta":{"lat":1},"meta":{}}')
+
+
+    def test_bare_header_and_word_boundaries(self):
+        for content in (b"\nlat,lon", b"    \nlat,lon", b"header\nlat,lon", b"priorLat,predLon", b"droneFilename,frameId"):
+            with self.subTest(content=content), self.assertRaises(ValueError):
+                check_content(Path("scores.csv"), content)
+        with self.assertRaises(ValueError):
+            check_content(Path("event.json"), b'{"predictionLongitude":1}')

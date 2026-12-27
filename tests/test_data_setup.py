@@ -14,6 +14,26 @@ sys.path.insert(0, str(ROOT / 'scripts/audit'))
 from extract_full_release import extract_release
 
 
+class InventoryTests(unittest.TestCase):
+    def test_bad_pose_does_not_erase_coordinates_or_add_a_valid_observation(self):
+        from full_dataset_audit import inventory_region
+        with tempfile.TemporaryDirectory() as d:
+            region = Path(d)
+            (region / "drone").mkdir()
+            (region / "drone" / "frame.jpg").touch()
+            (region / "01.csv").write_text(
+                "filename,lat,lon,height,Phi1\nframe.jpg,1,2,100,bad\nmissing.jpg,2,3,40,0\n"
+            )
+            issues = []
+            record = inventory_region("01", region, {}, issues)
+            self.assertEqual([r["metadata_valid_coords"] for r in record["manifest_rows"]], [True, False])
+            self.assertEqual(record["region_stats"]["height_median"], 40)
+            self.assertEqual(record["flight_stats"]["n_usable_metadata_coords"], 0)
+            self.assertEqual([r["reason_code"] for r in issues], [
+                "missing_image_for_csv_row", "unparseable_metadata_row", "missing_satellite_tif"
+            ])
+
+
 class ExtractionTests(unittest.TestCase):
     def test_normalizes_wrapper_and_repairs_same_size_corruption(self):
         with tempfile.TemporaryDirectory() as folder:
