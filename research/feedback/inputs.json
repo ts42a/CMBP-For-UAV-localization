@@ -1,0 +1,31 @@
+{
+  "controlled": {
+    "adjudication.jsonl": "edbef6c2168e463b7f3cb940e7764617d2664cb9f63710e1159696a729f5db30",
+    "agreement": "0dfcfb6f989e08236cd421d33a6e18e9564c62cd56c20e36c995e61a16aa2780",
+    "attempts.csv": "1b5c96719853666ab7a080a2a3a4c05ac4ed540e468b9d4b849ac0c587b7ec9e",
+    "dev_manifest": "8540944c4895f1b65800a6f02b435bbe1b8a5da25d48385bd70a2d732dd54065",
+    "forecasts.jsonl": "af11b7fa85b4a9ff3e1e5a05d0066fc40c58a1dd690d763021576536ce60e610",
+    "fresh": "70708a5ca4a060496134a50c448249c631ce9eee1558f5e573e9933677d2a8d8",
+    "ledger.csv": "5541b737630d54ba47c0c74ff881f2cebdd689ce642127c6ccd79f0b837ef372",
+    "manifest": "3f2a1fa949ac552095a8f81fdc5a0392b72786622a75ce409ef7b9521038ec5f",
+    "original": "4fecf6bcc4888984b1ebf57d962c62bca78f448564e082f864e20d7faf106724",
+    "photos.csv": "8515744d12ecca91e11d5fc448d62f43779a5e9e54390c39102cdf9945dd6e08",
+    "predictions": "170e8c18a6f87ade9c4984b0c6d904c4d6fb9b50ae6dc4228500bc4c23e2ef5d",
+    "scores": "7452bcf9a27c98b326c0a3e54d08082b91c88e4be45617c1b5f350dbbd0a6ecb",
+    "strict.csv": "a9a0a52d3bf6a923507f62a87d4309d0b6f18779d0a00f568c406fe522191b22"
+  },
+  "methods": {
+    "CHINA-CONTROL.md": "f1f318b1ff3509bdaeabad9e6ad792599aad843461ece0595a8b443de0dd973e",
+    "CHINA-METHOD.md": "837603e91aa1a574bc5c747b1b4c0c092b5099149da7428e976b5b58ebed86f4",
+    "SWISS-METHOD.md": "49639d3c6be6628aac58f6afba60339c1a422f0cb46af9ddb41c84d3055c5567"
+  },
+  "public": {
+    "configs/p1_execution.json": "895f4bc1a4a07ec9ec726531d5d114b9053770d2002eefa765f2e75e7c5ba968",
+    "reports/p0/chronology.md": "ddf7c9764296875d3d0ace5ab32a780d024f1aff500c9ab210eb1319ba7736b9",
+    "reports/p1/dev_metrics.csv": "61e1aa2ead4f2a9a9ad97ab346722b9d574608335ec47ea3503704b06c523c2d",
+    "reports/p1/evaluation.json": "3add7ebe334eceee6e4b0488786fa7832fc79abfdbf36a7d7776df8208a843a8",
+    "reports/p2/local.md": "794dd868b56eaf3d2b783b716549e46007903657fa2aab201c7150584b9221e8",
+    "reports/p3/cohorts.csv": "d2e8c4f72f0e974918feebfca47f309d6ddc1f909b849ac0c2f3398d9f132267",
+    "reports/p3/regions.csv": "bd80bbbb41d4e97376a40415fd20dbd1cd9c18ae7824c8f7a091b104ee1e6312"
+  }
+}

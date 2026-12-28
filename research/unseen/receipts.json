@@ -1,0 +1,50 @@
+{
+  "stages": {
+    "LOCK": {
+      "utc": "2026-12-27T11:05:56.148743+00:00",
+      "sha256": "4fe849ff08da16bb4df815f8df20df89ef71789306ea5046389af28025a36f20"
+    },
+    "input-lock": {
+      "utc": "2026-12-27T11:14:06.892610+00:00",
+      "sha256": "d5a4b640856e61f28ea548fc09be1818bedacea35610488a3b045fab62e2d52f"
+    },
+    "forecast-lock": {
+      "utc": "2026-12-27T11:14:20.472140+00:00",
+      "sha256": "15580380d79141b616445da1832332c3c2adebbbb834948d421163010382c13f"
+    },
+    "match-lock": {
+      "utc": "2026-12-27T11:23:40.788451+00:00",
+      "sha256": "c01b49a97e7134ce174996a4a25815ff76a9535e8ae5b6457ac8957f4e8d11e4"
+    },
+    "prediction-lock": {
+      "utc": "2026-12-27T11:23:52.176540+00:00",
+      "sha256": "724b3d677aecd1de47f749f4508ea7875aa66a62cf309d6f7c4cff2a7af5c829"
+    },
+    "score-lock": {
+      "utc": "2026-12-27T11:23:52.231954+00:00",
+      "sha256": "dacaf99464bd74b913c8e0e29852cd3570c3fc7536592524724cbb463c7b139f"
+    }
+  },
+  "method_sha256": "f6801586106a4d63f13b7155d2e0e2c5f1dd367e821f5000fe7afccaed93e0f8",
+  "results_sha256": "77c3fc64d9d79e528b9f6225e78b4ddb90aa9e531cc0e577b8946ac4a520c1b8",
+  "coverage": {
+    "duration_s": {
+      "bellus": 319,
+      "caliterra": 124,
+      "waterbury": 234
+    },
+    "minimum_margin_px": 712,
+    "photos": 180,
+    "region_gap_m": 799679,
+    "unique": 180
+  },
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pillow": "12.2.0",
+    "pyproj": "3.8.0",
+    "scipy": "1.17.1",
+    "torch": "2.12.1",
+    "torchvision": "0.27.1"
+  }
+}

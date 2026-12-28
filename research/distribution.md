@@ -30,6 +30,11 @@ python3 -B research/check_distribution.py
 python3 -B research/check_distribution.py --history
 ```
 
-The first command reads the Git index, including staged file bytes. It checks file types, selected private paths, names of third-party papers, location and identifier fields in JSON and CSV, and the SHA-256 digest of each file. The second also scans objects reachable from all local Git references against the [149 distinct file digests](withheld.sha256) corresponding to the 190 paths above. A shallow clone cannot complete the historical scan. This historical check identifies exact copies even under a new name. It cannot detect all transformations, new types of personal information or objects outside the inspected references.
+The first command reads the Git index, including staged file bytes. It checks file types, selected private paths, names of third-party papers, location and identifier fields in JSON and CSV, and the SHA-256 digest of each file. The second also checks names, regular file modes, text content and CSV and JSON fields throughout each reachable revision. It scans the reachable file contents against the [149 distinct file digests](withheld.sha256) corresponding to the 190 paths above. A shallow clone cannot complete the historical scan. This historical check identifies exact copies even under a new name. It cannot detect all transformations, new types of personal information or objects outside the inspected references.
 
 The public history is a filtered record. Its revision identifiers differ from those in the preserved study environment. Archived input digests and source revision identifiers in the frozen records describe that earlier environment. Older links, internal paths and private dependencies in historical reports may require controlled access. Follow the [verification instructions](verification.md) for this release. Old clones, forks, saved downloads and cached objects can retain older material.
+
+
+## Delayed-feedback releases
+
+The feedback and US study folders distribute protocols, source code, checksums and group-level summaries. The US comparison omits several overlapping subsets and fine-grained bounds that could isolate a particular decision. Original images, location records, event ledgers, individual probabilities, decisions and unpublished papers stay outside the repository. The public checks cannot replace a controlled rerun of the original sensor or image data.

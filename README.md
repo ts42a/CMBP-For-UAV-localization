@@ -4,6 +4,20 @@ A logistic forecast based on map texture and search geometry overestimated succe
 
 A separate Chinese comparison produced a different pattern. The model beat the constant in three of five regions with both matchers. The constant had lower loss on average across the five. The [regional analysis](research/regional/README.md) shows how changing the region weights reverses that average even when every region remains represented.
 
+## Does the map help once feedback is available?
+
+The [retrospective feedback analysis](research/feedback/README.md) used 58,995 Chinese and 1,215 Swiss attempts. Updating the map forecast with the latest 20 available decisions reduced Brier loss in six of seven Chinese groups and both Swiss surveys. With a budget of one match per pair, the update left fewer positions within 100 m than the map rule in both datasets.
+
+The [three-region US replay](research/unseen/README.md) gave both forecasts the same history. The map helped in Bellus and Waterbury. The larger loss in Caliterra outweighed those gains. Only one of 180 attempts produced an accepted estimate within 100 m of the camera geotag.
+
+| Equal-region Brier loss, lower is better | Map + feedback | Feedback alone | Chinese mean + feedback |
+|---|---:|---:|---:|
+| All 180 attempts | 0.149175 | 0.129231 | 0.095852 |
+| First five per sequence | 0.249071 | 0.250000 | 0.157888 |
+| All 59 attempts before feedback | 0.270597 | 0.250000 | 0.163591 |
+
+Both studies assumed a 60-second delay for their primary comparison. The US [protocol](research/unseen/kit/PROTOCOL.md) required lower loss in every region. Neither the full comparison nor the first five attempts met that rule. Geotags and simulated priors limit what this replay can tell us about flight performance.
+
 ## Swiss transfer and error bars
 
 | Survey | Successes / attempts | Model loss | Reduction from 0.25 | Conditional 95% range for reduction |
@@ -39,6 +53,8 @@ Use Python 3.10 or newer and a clean Git checkout. The following checks use the 
 ```sh
 python3 -B study.py tables
 python3 -B study.py check
+python3 -B research/feedback/verify.py
+python3 -B research/unseen/verify.py
 python3 -B research/swiss_sensitivity/audit.py
 python3 -B research/second_matcher/table.py
 python3 -B research/extension500/table.py

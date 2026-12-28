@@ -1,0 +1,31 @@
+# Delayed acceptance feedback on the two Swiss surveys
+
+## Status and scope
+
+This is a separate retrospective analysis of archived predictions, exposure records and matcher decisions. The original Swiss zero-support comparison, Chinese development replay and all their scores remain frozen. We knew the Swiss outcomes, the two positive photographs, earlier sensitivity checks, the Chinese replay and the post hoc Chinese source rates before writing this method. We inspected time fields and roster sizes for feasibility. We have not computed the Swiss feedback scores before this local lock. The lock records a local time and SHA-256 hashes, without external registration. Treat every new result as exploratory. Do not match images, change a primary analysis, refit a model, open reserves or select a method in response to its score.
+
+## Question and data
+
+Can the Chinese primary update improve the probability assigned to a correct match at both Swiss sites, including cold starts? Separately, would it select better positions under a fixed budget? Use all 25 eligible Yverdon exposures and all 110 strict Vufflens exposures. Join each selected source digest to exactly one archived photograph, then the nine attempts (radius 100, 300 or 1000 m, draw 0–2) to the recorded map forecasts and adjudications. Validate source digests, sites, unique exposure times, complete joins, matching labels under both original location allowances, and agreement with the prior published scores and counts. Stop on inconsistencies. Use only existing evaluation ledgers, with no queries, new labels, or simulated draws.
+
+## Information boundary
+
+Use exact UTC exposure times to microseconds. Reset by survey and after gaps over 600 seconds between eligible exposures. Order by time, never by filename. Use nine separate streams per episode with a fixed radius and draw, one attempt per eligible photo per stream. The missing intervening images supply no history. At exposure time minus one second, allow returns from the same stream only if their exposure time plus an assumed 60 seconds is strictly earlier than the forecast. Use the actual acceptance bit, including wrong accepts. No self or sibling observations, future information, target correctness or measured errors enter forecasting. Delays are hypothetical and maps postdate the surveys. This replay does not reconstruct the flight hardware or the unselected exposures.
+
+## Forecasts and scoring
+
+Attempt every eligible opportunity. Let p be the stored map forecast, n the number of the most recent available returns up to 20, and s the sum of those bits. Preserve the Chinese primary update u = (2p+s)/(2+n) and compare with p. Compare against the seven-group Chinese nonpilot success rate c (equal group weights), the pooled Chinese training rate including pilots, 0.5, neutral history h = (1+s)/(2+n), neutral cumulative history (same rule using every available return), and a source-centred rule (2c+s)/(2+n). Include zero and an elapsed-history control 2p/(2+n) that assumes every earlier return was a rejection. This control needs no acceptance values and distinguishes a falling forecast due to elapsed opportunities from information in actual acceptances. No alternative replaces u.
+
+Use Brier loss on the original success label (accepted within 100 m of projected image centre). Score nine attempts per photo, average photos equally within survey and the surveys equally. Show both surveys, cold-start counts and loss by history availability. Call u an improvement on a comparator across the two surveys only if it scores strictly lower at each site at 60 s. Report this separately for p, c, h, cumulative history and the elapsed-history control. No selection by pooled loss. Repeat the forecast table at 0, 5 and 300 seconds as sensitivities, keeping strict delivery and all observations. No population test or uncertainty claim from two sites.
+
+## Concentration and label checks
+
+At 60 seconds compute paired loss differences (comparator minus update) against p, c, h, cumulative history and the elapsed-history control. Also contrast p with c (p loss minus c loss). Report photo wins, range of equal-site differences deleting one whole photo at a time, and the difference excluding both photos with successes from scoring. Keep the forecasts and histories fixed, reweight remaining photos within each site, and keep every repeated prior together. These are influence diagnostics only. For each contrast also give worst and best possible paired differences allowing every accepted fix to be right or wrong independently, keeping rejections at zero and all feedback fixed. Sum the row minima and maxima with the same weights. These are arithmetic bounds, not confidence intervals.
+
+## One match per pair
+
+Use the primary 60 s setting only. Within each stream and episode form nonoverlapping consecutive pairs, dropping an unpaired final position. Attempt the first if its forecast is at least 0.5, otherwise the second unconditionally. Simulate separate histories for p, u and h, each receiving only its own attempted returns. Include first, second, the exact expectation of a fair random choice and keeping all priors. On skip or rejection keep the recorded simulated prior. On acceptance replace it by the proposed fix. Evaluate within 100 m using the archived label and WGS84 geodesic distance to the archived projected centre for the prior. Report total within, rescues, spoils, wrong accepts per call and final fraction within tolerance. Average site fractions equally. For a positive decision result require u to strictly improve final fraction and not increase wrong accepts per call versus BOTH map and random, at each site and on the equal-site mean. No trajectory, safety or generalization claim. All records come from already examined surveys.
+
+## Verification
+
+Replay the earlier Chinese method under its own lock, including leave-group-out source comparisons and decision checks. Compare the new Swiss analysis with an independently coded reconstruction. Test strict delivery, skip masking, cold starts, window eviction, future and sibling invariance, and score bounds. Distribute only aggregate results and code. Record any deviation separately.

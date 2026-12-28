@@ -1,8 +1,9 @@
 import hashlib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from research.check_distribution import check_blob, check_content, load_withheld, withheld
+from research.check_distribution import check_blob, check_content, check_history, load_withheld, withheld
 
 
 class DistributionTests(unittest.TestCase):
@@ -25,6 +26,59 @@ class DistributionTests(unittest.TestCase):
         for field in ("filename", "frame_id", "photo_id", "lat", "prior_lon", "center_lat", "pred_lon", "tile_row0", "winner_tile_id"):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 check_content(Path("test.csv"), f"region,{field},score\n".encode())
+
+    def test_research_is_separate_from_drafts_and_working_files(self):
+        for name in (
+            "paper/p4/build_figures.py", "paper/paper1/README.md", "research/paper1/text.md",
+            "research/feedback/Author-Review.md", "research/unseen/author/notes.txt",
+            "research/feedback/manuscript.md", "research/feedback/build_manuscript.py",
+            "research/early-draft-v2.md", "research/early draft v2.md", "research/manuscriptV2.md",
+            "research/unseen/backup/score.py", "research/unseen/qa/trace.json",
+            "research/unseen/raw/inputs.json", "research/feedback/private_run/scores.csv",
+            "research/unseen/roster.json", "research/unseen/matches.json",
+            "research/unseen/forecast.json", "research/unseen/predictions-old.json",
+        ):
+            with self.subTest(name=name):
+                self.assertTrue(withheld(Path(name)))
+        for name in (
+            "paper/analyze.py", "paper/frozen_inputs.py", "paper/p3/requirements.txt",
+            "research/unseen/scores.csv", "research/feedback/inputs.json",
+            "research/feedback/china_decisions.csv", "research/feedback/test_swiss.py",
+        ):
+            with self.subTest(name=name):
+                self.assertFalse(withheld(Path(name)))
+
+    def test_portable_location_and_capture_fields(self):
+        for key in (
+            "lat0", "lon0", "priorLat1", "GPSLatitude", "LatLng", "geoTag", "coords",
+            "bbox", "fileName", "frameID", "frame-num", "capture_time", "photoKey", "image_path",
+            "GeoHash", "timestamp", "img_id", "filePath", "photoIndex", "query_file",
+            "captureID", "attemptKey", "queryId", "tileX", "tileRow", "prior_x",
+        ):
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, "Restricted fields"):
+                    check_content(Path("a.csv"), f"region,{key}\n".encode())
+                with self.assertRaisesRegex(ValueError, "Restricted fields"):
+                    check_content(Path("a.json"), ('[{"nested":{"%s":0}}]' % key).encode())
+
+    def test_historical_modes_and_restricted_paths(self):
+        for record in (
+            b"120000 blob abc\talias.py\0", b"160000 commit abc\tmodule\0",
+            b"100644 blob abc\tresearch/author/notes.md\0",
+        ):
+            with self.subTest(record=record), patch(
+                "research.check_distribution.git", side_effect=[b"false", b"old\n", record]
+            ), self.assertRaises(ValueError):
+                check_history(set())
+
+    def test_historical_blob_checked_under_each_name(self):
+        # A removed CSV may share its blob with a text file retained under another name.
+        with patch("research.check_distribution.git", side_effect=[
+            b"false", b"new\nold\n", b"100644 blob abc\tnote.txt\0",
+            b"100644 blob abc\tremoved.csv\0", b"abc\n",
+        ]), patch("research.check_distribution.blobs", return_value=[("abc", b"lat,lon\n")]):
+            with self.assertRaisesRegex(ValueError, "removed.csv"):
+                check_history(set())
 
     def test_blocks_nested_records_and_raw_manifests(self):
         with self.assertRaises(ValueError):

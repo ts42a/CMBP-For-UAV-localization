@@ -1,0 +1,75 @@
+{
+  "brier_by_group": {
+    "G1": {
+      "geometry": 0.31709665091857037,
+      "half": 0.25,
+      "prevalence": 0.31702989896631095,
+      "texture": 0.34379371045303303
+    },
+    "G2": {
+      "geometry": 0.36478058838588356,
+      "half": 0.25,
+      "prevalence": 0.364780634848381,
+      "texture": 0.3420092621672015
+    },
+    "G3": {
+      "geometry": 0.24837313933306945,
+      "half": 0.25,
+      "prevalence": 0.25413539480317865,
+      "texture": 0.246505517928711
+    },
+    "G4": {
+      "geometry": 0.24602765954324982,
+      "half": 0.25,
+      "prevalence": 0.24756709499229373,
+      "texture": 0.20545695322217844
+    },
+    "G5": {
+      "geometry": 0.2391968817174347,
+      "half": 0.25,
+      "prevalence": 0.24397303798304437,
+      "texture": 0.12665120569252844
+    },
+    "G6": {
+      "geometry": 0.2497633206221408,
+      "half": 0.25,
+      "prevalence": 0.2497633206630829,
+      "texture": 0.23360453049837956
+    },
+    "G7": {
+      "geometry": 0.2970779186918272,
+      "half": 0.25,
+      "prevalence": 0.2970779351441044,
+      "texture": 0.3337785334269843
+    }
+  },
+  "comparator": "half",
+  "development_sha256": "24b7a26070ce45f2fd88fe77f44cda6ec43b8db7c2df92b1720af242351b94a0",
+  "inputs": {
+    "geometry": [
+      "log_radius",
+      "n_window_tiles"
+    ],
+    "texture": [
+      "tex_near_entropy",
+      "tex_near_edge_density",
+      "tex_near_grad_mean",
+      "tex_near_lap_var",
+      "tex_near_valid_frac",
+      "tex_win_entropy",
+      "tex_win_edge_density",
+      "tex_win_grad_mean",
+      "tex_win_lap_var",
+      "tex_win_valid_frac",
+      "log_radius",
+      "n_window_tiles"
+    ]
+  },
+  "macro_brier": {
+    "geometry": 0.2803308798874537,
+    "half": 0.25,
+    "prevalence": 0.282046759628628,
+    "texture": 0.26168567334128806
+  },
+  "scope": "two-site descriptive transfer only"
+}

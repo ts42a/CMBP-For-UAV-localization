@@ -1,0 +1,9 @@
+{
+  "chain_sha256": "b7ee6d0d33fb8ff1d9c7a8bdc24ecc807d557dcf8216d530d5a8eddfeb47ee86",
+  "max_score_delta": 1.7763568394002505e-15,
+  "prediction_delta": 1.1102230246251565e-16,
+  "score_fields": 4870,
+  "score_receipt_sha256": "dacaf99464bd74b913c8e0e29852cd3570c3fc7536592524724cbb463c7b139f",
+  "score_sha256": "77c3fc64d9d79e528b9f6225e78b4ddb90aa9e531cc0e577b8946ac4a520c1b8",
+  "strict_checks": "PASS"
+}

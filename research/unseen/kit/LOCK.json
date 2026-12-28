@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-27T11:05:56.148743+00:00",
+  "method": "f6801586106a4d63f13b7155d2e0e2c5f1dd367e821f5000fe7afccaed93e0f8",
+  "model": {
+    "build/p0/transfer/frozen_model.json": "b92889d8889820eb0fceff9961932df75754c74bb628ab4353a524964c87a9b3",
+    "build/p0/transfer/selection.json": "76310e24890356ec224ced8a7350e5bb34f282835d7e5540d5f11346db7ff2a6",
+    "configs/dinov2_artifacts_v1.json": "40aea609fb3aa4bf36f45c1878e55b07df66bc79769998268dd2cd1c6e43e428",
+    "configs/matcher_stage4_frozen.yaml": "abfc07a4d6d3269ff40d20261ebfbfb0523b380943fd34ed71e3f43415a27f97",
+    "scripts/p0/transfer.py": "807dd6b0112365201819463c79905c7596eed2ec5768acd1125305afd3675a6f",
+    "scripts/p0_next/blind.py": "7e9e68f7d3544c91d011c4f72983d7663c3ceab185f64a98ba38efe891de49e6",
+    "scripts/label_windowed.py": "06eef83c2d30f559118fe24ca0623b2a6c3b7dd6a89dfbd8ea39a6cc4b5add7c",
+    "scripts/localization/patch_verify.py": "933f28c3f9376514bd434b5cc6c292b340c02bdb57e2b30d8871d7261e7fbd62",
+    "scripts/localization/windowed_matcher.py": "49803fabb70b7c573798c2f8a0018074bc0927eb6a8becbcaf5928fe85774478",
+    "scripts/localization/dino_embedder.py": "57c6e3e55ba14075cd14bfe08cdeddb2f346d83bc987b5920fdcb86220c63e56",
+    "scripts/localization/tile_index.py": "990f055d416701a79d95b8d945e03ee9431b6b28ef5008fefdf805e9fae37e4c",
+    "scripts/predictor/map_features.py": "09b5692a2f7dd5051be74ba9b5eb654320ca0370000366b674c37694728562ec"
+  },
+  "sources": {
+    "bellus": "d4e88e5878d02050d78a7002a2357523c0bbaac495b7e2f9fdca3b7a46665551",
+    "caliterra": "4a6e68c90ec9db49233d7c60bff43837d3f9f3ca49835b9ef237fb8a5c8c7b76",
+    "waterbury": "03386761905d938ce95fafdded4782e49fe4fe47e0624b1a784d6356275d1e62"
+  },
+  "acquisition": {
+    "flight_data.py": "909e2b81ae2d39a42129e229e97c6bfe91c1c176059e40379d43f0f99ec6a7d6",
+    "maps.py": "c15c8feb3d23d5f07cf2f30192843965dd6cc4b6d3265815c9395c3ddb4ff92b"
+  }
+}

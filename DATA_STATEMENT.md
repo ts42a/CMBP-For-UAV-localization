@@ -32,3 +32,14 @@ download or upload has been licensed. Public release of the dataset, imagery,
 coordinate tables or derived caches remains pending a source-specific rights check.
 The repository can distribute original code, protocols and aggregate research
 reports separately. DINOv2 source and weights retain their upstream terms.
+
+
+## US field-image replay
+
+The [study protocol](research/unseen/kit/PROTOCOL.md) identifies the public
+OpenDroneMap source revisions and the USGS NAIP Plus service used as map
+reference. The release contains the experimental procedure, software,
+fitted forecast coefficients and aggregate comparisons. Source photographs,
+geotags, orthophoto exports and derived map arrays are excluded. Obtain any
+source data from its provider under the applicable terms. The imagery
+service can change, so later downloads may differ from the locked inputs.

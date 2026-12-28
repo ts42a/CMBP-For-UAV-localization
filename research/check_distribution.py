@@ -1,4 +1,4 @@
-"""Check staged files for the forms of location and literature exposure found here."""
+"""Check staged files and optionally public history for restricted material."""
 import argparse
 import csv
 import hashlib
@@ -10,9 +10,22 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 COORD = re.compile(
-    r"(?:^|_)(?:lat|lon|lng|latitude|longitude|easting|northing|gps|wgs84|utm|"
-    r"coordinates?|filename|frame_id|photo_id|image_id|tile_id|tile_index|raster_id|tile_(?:row|col)[01]|offset_(?:east|north)_m)(?:_|$)",
+    r"(?:^|_)(?:(?:lat|lon|lng|latitude|longitude)\d*|lat(?:lon|lng)|"
+    r"easting|northing|gps|wgs_?84|utm|geo_?(?:tags?|location|hash)|exif|b_?box|"
+    r"coords?|coordinates?|file_?(?:name|path)|(?:capture|exposure)_?time|timestamp|"
+    r"(?:attempt|capture|frame|photo|image|img|query|tile|raster)_?(?:id|key|name|path)|"
+    r"(?:frame|photo|image|img|query)_?(?:num|number|index|file)|"
+    r"tile_(?:index|(?:row|col|x|y)\d*)|(?:prior|pred|reference)_[xy]|"
+    r"offset_(?:east|north)_m)(?:_|$)",
     re.I,
+)
+RESEARCH_PRIVATE = re.compile(
+    r"(?:^|[\s./_-])(?:(?:authors?|drafts?|manuscripts?|papers?)(?:v?\d+)?|"
+    r"submission|declarations|unpublished|private|raw|backup|cache|qa)(?:[\s./_-]|$)"
+)
+WORKING_DATA = re.compile(
+    r"(?:^|[._-])(?:roster|matches|forecasts?|predictions?|outcomes?|estimates?|"
+    r"positions?|embeddings|chain|coverage)(?:[._-]|$)"
 )
 ARTICLES = {"jiang2024_msas", "li2023_rspnet", "luo2026_semgeoframe"}
 REMOVALS = "14f7b1dfdf435789eda579bbe8336985082bf9c5044f1de771df7de8dd7f0975"
@@ -59,6 +72,11 @@ def withheld(name):
         return True
     if "private" in name.parts or name.stem in ARTICLES:
         return True
+    if name.parts[0] == "research":
+        if RESEARCH_PRIVATE.search(name.as_posix()):
+            return True
+        if name.suffix in {".json", ".csv"} and WORKING_DATA.search(name.stem):
+            return True
     if name.suffix in {".py", ".cpp", ".sh"}:
         return False
     if name.stem in {
@@ -95,7 +113,8 @@ def check_content(name, data):
             if "frames" in record["experiment"] or "public_projection" not in record:
                 raise ValueError(f"Unredacted frame manifest in {name}")
         keys = fields(record)
-    blocked = sorted({k for k in keys if COORD.search(re.sub(r"[^A-Za-z0-9]+|(?<=[a-z0-9])(?=[A-Z])", "_", k))})
+    words = r"[^A-Za-z0-9]+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])"
+    blocked = sorted({k for k in keys if COORD.search(re.sub(words, "_", k))})
     if blocked:
         raise ValueError(f"Restricted fields in {name}: {blocked}")
 
@@ -131,24 +150,57 @@ def check_blob(name, data, excluded):
             check_content(name, data)
 
 
+def checked_entries(records, *, historical):
+    """Validate each path and mode, even when several entries share a blob."""
+    if not records:
+        return
+    for line in records.rstrip(b"\0").split(b"\0"):
+        meta, filename = line.split(b"\t", 1)
+        if historical:
+            mode, kind, oid = meta.decode().split()
+            valid = kind == "blob"
+        else:
+            mode, oid, stage = meta.decode().split()
+            valid = stage == "0"
+        name = Path(filename.decode())
+        if not valid or mode not in ("100644", "100755"):
+            raise ValueError(f"Unmerged file or unsupported type in {name}")
+        if withheld(name):
+            raise ValueError(f"Restricted release path {name}")
+        yield name, oid
+
+
+def check_history(excluded):
+    if git("rev-parse", "--is-shallow-repository").strip() != b"false":
+        raise ValueError("Use a full clone for the historical scan")
+    aliases = {}
+    revisions = git("rev-list", "--all").decode().splitlines()
+    for revision in revisions:
+        tree = git("ls-tree", "-r", "-z", revision)
+        for name, oid in checked_entries(tree, historical=True):
+            aliases.setdefault(oid, set()).add(name)
+    ids = git("rev-list", "--objects", "--no-object-names", "--all").decode().splitlines()
+    checked = 0
+    for start in range(0, len(ids), 100):
+        for oid, data in blobs(ids[start:start + 100]):
+            # Retain the digest scan even for a blob referenced outside commit trees.
+            for name in aliases.pop(oid, (None,)):
+                check_blob(name, data, excluded)
+            checked += 1
+    if aliases or not checked:
+        raise ValueError("Incomplete history scan")
+    print(f"Checked {checked} reachable blobs across {len(revisions)} revisions "
+          f"against {len(excluded)} withheld file digests.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--history", action="store_true", help="Also check reachable file digests")
+    parser.add_argument("--history", action="store_true", help="Also check reachable history")
     args = parser.parse_args()
     if Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve() != ROOT:
         raise ValueError("Run in a checkout of this release")
     # Check staged bytes even if the working files have since changed.
-    index = git("ls-files", "-s", "-z")
-    entries = []
-    for line in index.rstrip(b"\0").split(b"\0"):
-        meta, filename = line.split(b"\t", 1)
-        mode, oid, stage = meta.decode().split()
-        name = Path(filename.decode())
-        if stage != "0" or mode not in ("100644", "100755"):
-            raise ValueError(f"Unmerged file or unsupported type in {name}")
-        if withheld(name):
-            raise ValueError(f"Restricted release path {name}")
-        entries.append((name, oid))
+    entries = list(checked_entries(git("ls-files", "-s", "-z"), historical=False))
     excluded = load_withheld(git("show", ":research/withheld.sha256"))
     count = 0
     for (_, data), (name, _) in zip(blobs([oid for _, oid in entries]), entries, strict=True):
@@ -158,17 +210,7 @@ def main():
         raise ValueError("No research files inspected")
     print(f"Verified {len(entries)} staged files including {count} CSV and JSON records.")
     if args.history:
-        if git("rev-parse", "--is-shallow-repository").strip() != b"false":
-            raise ValueError("Use a full clone for the historical scan")
-        ids = git("rev-list", "--objects", "--no-object-names", "--all").decode().splitlines()
-        checked = 0
-        for start in range(0, len(ids), 100):
-            for _, data in blobs(ids[start:start + 100]):
-                check_blob(None, data, excluded)
-                checked += 1
-        if not checked:
-            raise ValueError("No history to check")
-        print(f"Checked {checked} reachable blobs against {len(excluded)} withheld file digests.")
+        check_history(excluded)
 
 
 if __name__ == "__main__":

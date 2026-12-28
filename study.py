@@ -19,6 +19,10 @@ from scripts.p3.tables import build
 ROOT = Path(__file__).resolve().parent
 FULL = "e4b34f5eab4acdcfe543a0f562c120b8a93f3a0e"
 INPUTS = "92dcce85f9d91fc287d1a26f21c304cd5afd8ae7d5fb5f0580dd0532407a8063"
+SUPPLEMENTS = {
+    "feedback": "bf1a065e09ce12ff2781ccf03a2f600a4f6d022d2d8fab015e18768017d7e342",
+    "unseen": "097251948f0995aa31b14ad5b75ae2197b393d680ce79a0be56c53a72aede2c5",
+}
 CODE = (".py", ".cpp", ".sh")
 
 
@@ -47,6 +51,12 @@ def checked_public_files():
     # P2's original checksum list includes software retired to the full edition.
     # Verify that software against the snapshot only in history mode.
     verify(ROOT, "research/inputs.sha256", INPUTS)
+    for folder, pin in SUPPLEMENTS.items():
+        base = ROOT / "research" / folder
+        listing = f"research/{folder}/SHA256SUMS"
+        verify(ROOT, listing, pin)
+        for name, expected in manifest(listing).items():
+            verify(base, name, expected)
     historical = {}
     for entry in ("research/inputs.sha256", "reports/p1/SHA256SUMS", "reports/p2/SHA256SUMS"):
         for name, expected in manifest(entry).items():
